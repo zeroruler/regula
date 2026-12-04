@@ -2,7 +2,7 @@
 name: "탭"
 en: "Tap"
 category: "제스처"
-discover: 1
+level: 1
 use_when: "버튼, 링크, 목록 항목처럼 눈에 보이는 것을 눌러서 하는 기본 행동. 다른 제스처는 모두 이것의 지름길이다."
 avoid_when: "목표가 작을 때(44pt · 48dp 미만), 눌러서 무슨 일이 생길지 생김새로 알 수 없을 때."
 fits: "기본 — 키보드 Enter · Space, 화면 낭독기는 두 번 탭"

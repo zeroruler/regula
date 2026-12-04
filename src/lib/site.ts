@@ -59,73 +59,73 @@ export const topics: { name: string; path?: string; blurb: string }[] = [
   { name: '좋은 디자인', path: 'principles/rams/', blurb: 'Dieter Rams 10원칙, 덜어내기, 점검표' },
 ];
 // UI 패턴의 카테고리 순서. 카테고리마다 자기 페이지(path)가 있고, /patterns/는 입구만 둔다.
-// level은 카드와 눈금에 쓰는 1–9 값의 필드. level이 없는 카테고리(문구)는 카드 없이 실습만 있다.
+// levelName은 그 카테고리 패턴의 level(1–9)이 재는 것. levelName이 없는 카테고리(문구, 다크 패턴)는 카드 없이 실습만 있다.
 export const patternGroups: {
-  id: string; name: string; path: string; level?: 'intrusiveness' | 'emphasis' | 'effort' | 'scope' | 'wait' | 'block' | 'discover' | 'stage' | 'hide' | 'browse' | 'shown'; levelName?: string;
+  id: string; name: string; path: string; levelName?: string;
   title: string; intro: string; ends?: [string, string];
 }[] = [
   {
-    id: 'feedback', name: '알림', path: 'patterns/feedback/', level: 'intrusiveness', levelName: '방해 정도',
+    id: 'feedback', name: '알림', path: 'patterns/feedback/', levelName: '방해 정도',
     title: '사용자에게 알려주는 방법',
     intro: '릴스에서 본 9가지를 방해 정도 순으로 다시 놓았습니다. 왼쪽일수록 화면 구석에서 조용히 알리고, 오른쪽일수록 하던 일을 멈추게 합니다. 고를 때는 "이 메시지가 사용자의 흐름을 끊을 자격이 있나"부터 따져 보세요.',
     ends: ['조용함 · 지나쳐도 됨', '멈춤 · 응답해야 함'],
   },
   {
-    id: 'buttons', name: '버튼', path: 'patterns/buttons/', level: 'emphasis', levelName: '시각적 무게',
+    id: 'buttons', name: '버튼', path: 'patterns/buttons/', levelName: '시각적 무게',
     title: '버튼의 무게를 고르는 법',
     intro: '버튼은 생김새의 무게로 위계를 말합니다. 왼쪽일수록 가볍게 곁에 있고, 오른쪽일수록 화면에서 가장 먼저 눈에 띕니다. 무거운 버튼은 한 영역에 하나만 — 둘이면 서로 이기려고 다퉈요.',
     ends: ['가벼움 · 보조 행동', '무거움 · 화면의 주 행동'],
   },
   {
-    id: 'forms', name: '입력', path: 'patterns/forms/', level: 'effort', levelName: '입력 수고',
+    id: 'forms', name: '입력', path: 'patterns/forms/', levelName: '입력 수고',
     title: '답을 받는 방법',
     intro: '입력 컴포넌트를 사용자가 들이는 수고 순으로 놓았습니다. 왼쪽일수록 한 번 눌러 끝나고, 오른쪽일수록 직접 써야 합니다. 고를 수 있는 답이면 고르게 하고, 정말 자유로운 답만 쓰게 하세요.',
     ends: ['고르기만 · 한 번 누름', '직접 씀 · 오래 걸림'],
   },
   {
-    id: 'navigation', name: '내비게이션', path: 'patterns/navigation/', level: 'scope', levelName: '다루는 범위',
+    id: 'navigation', name: '내비게이션', path: 'patterns/navigation/', levelName: '다루는 범위',
     title: '길을 보여 주는 방법',
     intro: '내비게이션을 다루는 범위 순으로 놓았습니다. 왼쪽일수록 한 화면 안에서 움직이고, 오른쪽일수록 앱 전체를 오갑니다. 범위가 넓은 것일수록 늘 보이게 둘지, 숨길지가 중요해져요.',
     ends: ['화면 안 · 보기 전환', '앱 전체 · 최상위 목적지'],
   },
   {
-    id: 'loading', name: '로딩', path: 'patterns/states/', level: 'wait', levelName: '기다리는 시간',
+    id: 'loading', name: '로딩', path: 'patterns/states/', levelName: '기다리는 시간',
     title: '기다리게 하는 방법',
     intro: '로딩 표시를 기다리는 시간 순으로 놓았습니다. 왼쪽은 기다림을 아예 없애고, 오른쪽은 몇 분짜리 작업을 다른 일 하며 기다리게 합니다. 시간이 길수록 "얼마나 남았는지"를 알려 줘야 해요.',
     ends: ['기다림 없음 · 1초 안', '오래 걸림 · 몇 분'],
   },
   {
-    id: 'empty', name: '빈 상태', path: 'patterns/states/', level: 'block', levelName: '막힌 정도',
+    id: 'empty', name: '빈 상태', path: 'patterns/states/', levelName: '막힌 정도',
     title: '보여 줄 것이 없을 때',
     intro: '빈 화면을 사용자가 막힌 정도 순으로 놓았습니다. 왼쪽은 할 일을 다 끝낸 좋은 빈 화면이고, 오른쪽은 고장 나서 아무것도 할 수 없는 화면이에요. 어느 쪽이든 왜 비었는지와 다음에 할 일을 알려 줍니다.',
     ends: ['다 끝냄 · 잘된 일', '오류 · 막힘'],
   },
   {
-    id: 'gestures', name: '제스처', path: 'patterns/gestures/', level: 'discover', levelName: '알아채기 어려운 정도',
+    id: 'gestures', name: '제스처', path: 'patterns/gestures/', levelName: '알아채기 어려운 정도',
     title: '손짓으로 하는 일',
     intro: '제스처를 알아채기 어려운 순으로 놓았습니다. 왼쪽은 눈에 보이는 것을 누르기만 하면 되고, 오른쪽은 해 보기 전에는 있는 줄도 모릅니다. 오른쪽으로 갈수록 지름길로만 두고, 같은 일을 하는 보이는 버튼을 함께 둬요.',
     ends: ['보이는 대로 · 누구나', '숨어 있음 · 아는 사람만'],
   },
   {
-    id: 'layout', name: '화면 구성', path: 'patterns/layout/', level: 'hide', levelName: '가려진 정도',
+    id: 'layout', name: '화면 구성', path: 'patterns/layout/', levelName: '가려진 정도',
     title: '내용을 담고 펼치는 방법',
     intro: '같은 내용도 목록 · 표 · 카드로 늘어놓을 수 있고, 캐러셀 · 아코디언 · 팝오버 · 사이드 시트에 접어 둘 수 있습니다. 내용이 가려진 정도 순으로 놓았어요. 오른쪽으로 갈수록 화면은 깔끔해지지만, 사용자는 열어 보기 전까지 그 내용이 있는 줄 모릅니다.',
     ends: ['다 보임 · 훑어봄', '가려짐 · 열어야 보임'],
   },
   {
-    id: 'search', name: '찾기와 거르기', path: 'patterns/search/', level: 'browse', levelName: '둘러보는 정도',
+    id: 'search', name: '찾기와 거르기', path: 'patterns/search/', levelName: '둘러보는 정도',
     title: '찾고 좁히는 방법',
     intro: '검색창부터 패싯 필터까지, 많은 항목에서 원하는 것을 꺼내는 방법을 둘러보는 정도 순으로 놓았습니다. 왼쪽은 찾을 것의 이름을 아는 사람이 바로 치고 들어가는 방법이고, 오른쪽은 아직 무엇을 원하는지 모르는 사람이 조건을 하나씩 걸며 좁혀 가는 방법이에요.',
     ends: ['아는 것을 바로 찾음', '둘러보며 좁혀 감'],
   },
   {
-    id: 'keyboard', name: '키보드와 구조', path: 'patterns/keyboard/', level: 'shown', levelName: '화면에 보이는 정도',
+    id: 'keyboard', name: '키보드와 구조', path: 'patterns/keyboard/', levelName: '화면에 보이는 정도',
     title: '마우스 없이, 보지 않고도 쓰게',
     intro: '키보드만 쓰는 사람, 화면 낭독기로 듣는 사람이 페이지를 오가게 해 주는 장치를 화면에 보이는 정도 순으로 놓았습니다. 왼쪽은 코드에만 있어 눈에는 안 보이지만 보조 기술이 읽고, 오른쪽은 누구에게나 보입니다. 보이지 않는 쪽일수록 빠뜨리기 쉬워요.',
     ends: ['코드에만 · 보조 기술이 읽음', '화면에 · 누구나 봄'],
   },
   {
-    id: 'ai', name: 'AI 화면', path: 'patterns/ai/', level: 'stage', levelName: '대화의 시점',
+    id: 'ai', name: 'AI 화면', path: 'patterns/ai/', levelName: '대화의 시점',
     title: 'AI와 주고받는 화면',
     intro: '챗봇·AI 도우미 화면의 요소를 대화에서 쓰이는 시점 순으로 놓았습니다. 왼쪽은 묻기 전에 무엇을 할 수 있는지 알려 주고, 가운데는 기다리는 동안 무슨 일이 일어나는지, 오른쪽은 받은 답을 믿고 고치는 법을 줍니다.',
     ends: ['묻기 전', '답을 받은 뒤'],

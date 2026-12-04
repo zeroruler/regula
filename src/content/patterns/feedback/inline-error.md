@@ -2,7 +2,7 @@
 name: "인라인 오류"
 en: "Inline error"
 category: "알림"
-intrusiveness: 5
+level: 5
 use_when: "입력값이 틀렸을 때, 그 칸 바로 아래에."
 avoid_when: "페이지 전체 오류. 그건 배너로."
 dismiss: "고치면 사라짐"

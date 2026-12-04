@@ -2,7 +2,7 @@
 name: "추천 질문 칩"
 en: "Suggested prompts"
 category: "AI 화면"
-stage: 1
+level: 1
 use_when: "빈 대화창에서 무엇을 물을 수 있는지 모를 때. 실제로 잘 하는 일 서너 개를 눌러서 바로 보낼 수 있게."
 avoid_when: "잘 못 하는 일을 예시로 둘 때, 칩이 입력창을 가리거나 대화 중에도 계속 남을 때."
 fits: "대화를 시작하기 전"

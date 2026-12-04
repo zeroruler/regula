@@ -8,5 +8,5 @@ const { current = [] } = Astro.props;
 const groups = await patternsByGroup();
 ---
 {groups.map(({ group: g, items }) => (
-  <a href={href(g.path)} aria-current={current.includes(g.id) ? 'page' : undefined}>{g.level ? `${g.name} · ${items.length}` : g.name}</a>
+  <a href={href(g.path)} aria-current={current.includes(g.id) ? 'page' : undefined}>{g.levelName ? `${g.name} · ${items.length}` : g.name}</a>
 ))}

@@ -2,7 +2,7 @@
 name: "내비게이션 드로어"
 en: "Navigation drawer"
 category: "내비게이션"
-scope: 9
+level: 9
 use_when: "목적지가 많고 자주 오가지 않는 앱, 좁은 화면에서 사이드바를 접어 둘 때."
 avoid_when: "자주 쓰는 최상위 목적지를 숨길 때. 숨은 메뉴는 덜 쓰이고, 찾는 데 더 오래 걸린다."
 fits: "6곳 이상 · 자주 안 쓰는 곳"

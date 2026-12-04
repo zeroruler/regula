@@ -2,7 +2,7 @@
 name: "배너"
 en: "Banner"
 category: "알림"
-intrusiveness: 6
+level: 6
 use_when: "계속 알고 있어야 하는 상태 (마감, 오프라인, 점검)."
 avoid_when: "방금 한 행동의 결과."
 dismiss: "사용자가 닫을 때까지"

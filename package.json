@@ -12,7 +12,8 @@
     "sync-wcag": "node scripts/sync-wcag.mjs",
     "sync-govuk": "node scripts/sync-govuk.mjs",
     "sync-docs": "node scripts/sync-docs.mjs",
-    "measure-embeds": "node scripts/measure-embeds.mjs"
+    "measure-embeds": "node scripts/measure-embeds.mjs",
+    "postinstall": "node scripts/icloud-ignore.mjs"
   },
   "dependencies": {
     "astro": "^7.4.4",

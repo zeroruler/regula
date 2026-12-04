@@ -2,7 +2,7 @@
 name: "텍스트 입력"
 en: "Text input"
 category: "입력"
-effort: 7
+level: 7
 use_when: "이름, 이메일, 우편번호처럼 짧은 자유 답."
 avoid_when: "고를 수 있는 답. 칸 너비를 답 길이와 다르게 만들 때 — 우편번호 칸이 화면 끝까지 길면 무엇을 쓸지 헷갈린다."
 fits: "한 줄 · 칸 너비 = 답의 길이"

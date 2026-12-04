@@ -2,7 +2,7 @@
 name: "텍스트 버튼"
 en: "Text button"
 category: "버튼"
-emphasis: 2
+level: 2
 use_when: "덜 중요한 행동. 카드 안의 \"더 보기\", 다이얼로그의 \"취소\"."
 avoid_when: "화면의 주 행동. 또 페이지를 옮기기만 한다면 버튼이 아니라 링크를 쓴다."
 per_view: "제한 없음 · 한 묶음에 1–2개"

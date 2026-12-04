@@ -2,7 +2,7 @@
 name: "핀치"
 en: "Pinch to zoom"
 category: "제스처"
-discover: 4
+level: 4
 use_when: "사진, 지도, 문서처럼 크게 보고 싶은 내용을 두 손가락으로 확대 · 축소할 때."
 avoid_when: "웹 페이지에서 확대를 막을 때(user-scalable=no) — 글자를 키워 읽는 사람을 막는다. 두 손가락이 유일한 방법일 때."
 fits: "+ · − 버튼, 두 번 탭 확대"

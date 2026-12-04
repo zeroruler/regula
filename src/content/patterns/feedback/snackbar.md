@@ -2,7 +2,7 @@
 name: "스낵바"
 en: "Snackbar"
 category: "알림"
-intrusiveness: 4
+level: 4
 use_when: "되돌릴 수 있는 행동 직후. \"되돌리기\" 하나를 제공."
 avoid_when: "버튼이 두 개 이상 필요할 때."
 dismiss: "4–10초 (MDC Web 허용 범위 · Compose M3 짧게 4초 · 길게 10초) · 호버 · 포커스 중엔 멈춤 (어림)"

@@ -2,7 +2,7 @@
 name: "고쳐 묻기"
 en: "Edit and resend"
 category: "AI 화면"
-stage: 9
+level: 9
 use_when: "보낸 질문이 모자랐을 때 그 질문을 고쳐 다시 보낸다. 그 아래 대화는 새로 갈라진다."
 avoid_when: "고치면 뒤 대화가 사라진다는 걸 말하지 않을 때, 고치기 전 질문으로 돌아갈 수 없을 때."
 fits: "질문이 모자랐다는 걸 알았을 때"

@@ -2,7 +2,7 @@
 name: "길게 누르기"
 en: "Long press"
 category: "제스처"
-discover: 8
+level: 8
 use_when: "보조 메뉴, 미리보기, 여러 개 고르기 시작처럼 자주 쓰는 사람을 위한 지름길."
 avoid_when: "그 기능의 유일한 길일 때 — 길게 눌러 볼 생각을 하는 사람은 적다."
 fits: "⋯ 버튼, 편집 · 선택 모드"

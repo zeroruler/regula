@@ -2,7 +2,7 @@
 name: "위험 버튼"
 en: "Destructive button"
 category: "버튼"
-emphasis: 8
+level: 8
 use_when: "되돌릴 수 없는 삭제·해지. 대개 확인 다이얼로그 안에서."
 avoid_when: "되돌릴 수 있는 행동. 그때는 바로 실행하고 스낵바로 \"되돌리기\"를 준다."
 per_view: "확인 단계에 1개"

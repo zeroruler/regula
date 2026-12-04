@@ -46,7 +46,7 @@ const items: Item[] = [
   ...patternGroups.flatMap((g) =>
     patterns
       .filter((p) => p.data.category === g.name)
-      .sort((a, b) => (g.level ? (a.data[g.level] ?? 0) - (b.data[g.level] ?? 0) : 0))
+      .sort((a, b) => a.data.level - b.data.level)
       .map((p) => {
         const d = p.data;
         return {

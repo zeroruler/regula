@@ -2,7 +2,7 @@
 name: "바텀시트"
 en: "Bottom sheet"
 category: "알림"
-intrusiveness: 8
+level: 8
 use_when: "지금 화면을 유지한 채 고를 선택지가 여러 개일 때."
 avoid_when: "되돌릴 수 없는 결정의 최종 확인."
 dismiss: "바깥 탭 · 아래로 쓸기"

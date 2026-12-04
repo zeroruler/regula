@@ -27,22 +27,9 @@ const patterns = defineCollection({
     name: z.string(),
     en: z.string(),
     category: z.string(),
-    // 카테고리마다 1–9 눈금 하나로 정렬한다. 알림은 방해 정도, 버튼은 시각적 무게, 입력은 입력 수고, 내비게이션은 다루는 범위, 로딩은 기다리는 시간, 빈 상태는 막힌 정도, 제스처는 알아채기 어려운 정도, AI 화면은 대화의 시점, 화면 구성은 가려진 정도, 찾기와 거르기는 둘러보는 정도, 키보드와 구조는 화면에 보이는 정도 (src/lib/site.ts patternGroups)
-    intrusiveness: z.number().int().min(1).max(9).optional(),
-    emphasis: z.number().int().min(1).max(9).optional(),
-    effort: z.number().int().min(1).max(9).optional(),
-    scope: z.number().int().min(1).max(9).optional(),
-    wait: z.number().int().min(1).max(9).optional(),
-    block: z.number().int().min(1).max(9).optional(),
-    // 제스처: 알아채기 어려운 정도 · AI 화면: 대화에서 쓰이는 시점
-    discover: z.number().int().min(1).max(9).optional(),
-    stage: z.number().int().min(1).max(9).optional(),
-    // 화면 구성: 내용이 가려진 정도(다 보임 → 열어야 보임)
-    hide: z.number().int().min(1).max(9).optional(),
-    // 찾기와 거르기: 둘러보는 정도(아는 것을 바로 찾음 → 둘러보며 좁혀 감)
-    browse: z.number().int().min(1).max(9).optional(),
-    // 키보드와 구조: 화면에 보이는 정도(코드에만 있음 → 늘 보임)
-    shown: z.number().int().min(1).max(9).optional(),
+    // 카테고리마다 1–9 눈금 하나로 정렬한다. 눈금이 무엇을 재는지(방해 정도, 시각적 무게 …)는
+    // src/lib/site.ts patternGroups의 levelName에 카테고리별로 적는다.
+    level: z.number().int().min(1).max(9),
     use_when: z.string(),
     avoid_when: z.string(),
     // 알림

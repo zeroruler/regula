@@ -2,7 +2,7 @@
 name: "툴팁"
 en: "Tooltip"
 category: "알림"
-intrusiveness: 2
+level: 2
 use_when: "용어나 숫자에 붙는 짧은 보조 설명."
 avoid_when: "꼭 알아야 하는 정보. 터치 기기에선 호버가 없어요."
 dismiss: "포인터가 벗어나면"

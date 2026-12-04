@@ -2,7 +2,7 @@
 name: "생각 중 표시"
 en: "Thinking indicator"
 category: "AI 화면"
-stage: 3
+level: 3
 use_when: "보낸 뒤 첫 글자가 나오기까지 1초 넘게 걸릴 때. 답이 들어올 자리에서 무언가 일어나고 있음을 보인다."
 avoid_when: "10초 넘게 점 세 개만 둘 때 — 그때는 지금 하는 일(단계)이나 멈춤 버튼을 보인다."
 fits: "보낸 뒤 첫 글자까지"

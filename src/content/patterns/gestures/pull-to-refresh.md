@@ -2,7 +2,7 @@
 name: "당겨서 새로고침"
 en: "Pull to refresh"
 category: "제스처"
-discover: 3
+level: 3
 use_when: "최신 항목이 위에 쌓이는 목록(피드, 메일, 알림)의 맨 위에서 직접 새로 받고 싶을 때."
 avoid_when: "목록이 아닌 화면, 알아서 새로 받는 화면, 웹 페이지 — 브라우저 자체의 당겨서 새로고침과 겹친다."
 fits: "새로고침 버튼, 자동 갱신"

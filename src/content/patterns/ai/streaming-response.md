@@ -2,7 +2,7 @@
 name: "스트리밍 답변"
 en: "Streaming response"
 category: "AI 화면"
-stage: 5
+level: 5
 use_when: "답을 다 쓰는 데 몇 초 이상 걸릴 때. 쓰는 대로 보여 주면 첫 글자까지의 기다림이 짧아지고, 앞부분을 읽다가 멈출 수 있다."
 avoid_when: "화면을 강제로 따라 내려 읽던 자리를 잃게 할 때, 화면 낭독기에 한 글자씩 읽힐 때, 멈춤 버튼이 없을 때."
 fits: "답을 쓰는 동안"

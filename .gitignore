@@ -4,3 +4,6 @@ dist/
 .DS_Store
 public/design/
 DESIGN/.claude/
+
+# 아직 정리 안 된 자료 (사이트에 안 쓰임)
+_inbox/

@@ -2,7 +2,7 @@
 name: "토글 스위치"
 en: "Switch"
 category: "입력"
-effort: 1
+level: 1
 use_when: "누르는 즉시 적용되는 켜기/끄기 설정. 알림 받기, 다크 모드."
 avoid_when: "저장 버튼을 눌러야 적용되는 폼 안. 그때는 체크박스 — 스위치는 이미 바뀌었다고 읽힌다."
 fits: "켬/끔 둘"

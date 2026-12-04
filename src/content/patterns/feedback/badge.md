@@ -2,7 +2,7 @@
 name: "뱃지"
 en: "Badge"
 category: "알림"
-intrusiveness: 1
+level: 1
 use_when: "새 항목이 있다는 사실만 표시. 사용자가 스스로 확인하러 옴."
 avoid_when: "급한 내용. 아무도 안 누를 수 있어요."
 dismiss: "확인하면 사라짐"

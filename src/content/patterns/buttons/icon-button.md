@@ -2,7 +2,7 @@
 name: "아이콘 버튼"
 en: "Icon button"
 category: "버튼"
-emphasis: 1
+level: 1
 use_when: "닫기, 검색, 더보기처럼 뜻이 굳은 아이콘을 툴바에 둘 때."
 avoid_when: "아이콘 뜻이 모호할 때. 라벨을 붙이거나 텍스트 버튼으로 바꾼다."
 per_view: "툴바 단위로 몇 개"

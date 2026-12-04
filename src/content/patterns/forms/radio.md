@@ -2,7 +2,7 @@
 name: "라디오 버튼"
 en: "Radio button"
 category: "입력"
-effort: 3
+level: 3
 use_when: "서로 배타적인 선택지 2–5개를 한눈에 비교하게 할 때."
 avoid_when: "선택지가 많아 화면이 길어질 때. 또 아무것도 안 고른 상태가 필요하면 처음부터 하나를 골라 두지 않는다."
 fits: "딱 1개 · 2–5개(어림)"

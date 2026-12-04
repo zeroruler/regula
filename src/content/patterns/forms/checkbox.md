@@ -2,7 +2,7 @@
 name: "체크박스"
 en: "Checkbox"
 category: "입력"
-effort: 2
+level: 2
 use_when: "서로 독립된 항목을 여러 개 고를 때. 약관 동의처럼 하나만 켜고 끌 때."
 avoid_when: "하나만 골라야 하는 선택지. 그때는 라디오 버튼."
 fits: "0개 이상 · 항목 10개 안쪽(어림)"

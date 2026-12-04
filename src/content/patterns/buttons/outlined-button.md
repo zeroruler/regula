@@ -2,7 +2,7 @@
 name: "아웃라인 버튼"
 en: "Outlined button"
 category: "버튼"
-emphasis: 4
+level: 4
 use_when: "주 행동 옆에 놓는 대안. \"임시 저장\", \"이전\"."
 avoid_when: "주 행동이 없는 자리에 혼자 둘 때 — 그 자리의 주 행동이라면 채운 버튼으로."
 per_view: "주 버튼 옆에 1–2개"

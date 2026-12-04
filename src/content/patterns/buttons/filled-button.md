@@ -2,7 +2,7 @@
 name: "채운 버튼"
 en: "Filled button"
 category: "버튼"
-emphasis: 7
+level: 7
 use_when: "화면이나 다이얼로그에서 가장 중요한 행동 하나. 제출, 저장, 계속."
 avoid_when: "같은 영역에 둘 이상. 무게가 같으면 어느 쪽도 주 행동이 아니게 된다."
 per_view: "영역당 1개"

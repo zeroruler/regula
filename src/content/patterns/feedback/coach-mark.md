@@ -2,7 +2,7 @@
 name: "코치마크"
 en: "Coach mark"
 category: "알림"
-intrusiveness: 7
+level: 7
 use_when: "처음 쓰는 기능 하나를 짚어줄 때. 한 번만."
 avoid_when: "매번 보여주기, 여러 개 연달아 띄우기."
 dismiss: "확인 버튼"

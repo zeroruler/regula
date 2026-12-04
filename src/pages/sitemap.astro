@@ -36,7 +36,7 @@ const inside: Partial<Record<SectionKey, { text: string; rows?: Row[] }>> = {
   tools: { text: '타입 스케일 · 명도 대비 · 간격을 값을 넣어 바로 계산하는 페이지 하나.' },
   patterns: {
     text: `입구 아래 카테고리마다 실습 페이지. 카드 · 눈금 · 비교표 · 규칙 표가 있습니다. 패턴 ${patternCount}개 · 다크 패턴 ${darks.length}개.`,
-    rows: groups.map(({ group: g, items }) => ({ name: g.name, path: g.path, n: g.level ? items.length : g.id === 'dark' ? darks.length : '실습' })),
+    rows: groups.map(({ group: g, items }) => ({ name: g.name, path: g.path, n: g.levelName ? items.length : g.id === 'dark' ? darks.length : '실습' })),
   },
   references: {
     text: `목록과 레퍼런스마다 상세 페이지 ${references.length}개. 상세는 정리 → Regula에서 쓴 곳 → 원문(또는 사이트 미리보기) 순입니다.`,

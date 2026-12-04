@@ -81,7 +81,7 @@ demo: true/false (인터랙티브 실험 여부)
 name: 스낵바
 en: Snackbar
 category: 알림
-intrusiveness: 4   # 1(조용함) ~ 9(흐름을 멈춤)
+level: 4   # 1–9. 무엇을 재는지는 카테고리마다 다르다 (알림은 방해 정도: 1 조용함 ~ 9 흐름을 멈춤) — site.ts patternGroups의 levelName
 use_when: 되돌릴 수 있는 행동 직후. 액션 1개.
 avoid_when: 버튼이 두 개 이상 필요할 때.
 dismiss: 4–10초 · 호버하면 타이머 멈춤

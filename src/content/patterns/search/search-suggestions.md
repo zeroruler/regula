@@ -2,7 +2,7 @@
 name: "검색 제안"
 en: "Search suggestions · Autocomplete"
 category: "찾기와 거르기"
-browse: 3
+level: 3
 use_when: "검색어를 끝까지 치기 전에 맞는 말로 이끌 수 있을 때. 철자가 어렵거나 이름이 긴 상품, 정해진 범위(카테고리) 안에서 찾을 때."
 avoid_when: "제안이 결과로 이어지지 않을 때(눌렀는데 결과가 없으면 안 된다). 목록이 길어 입력칸을 가릴 만큼일 때."
 fits: "제안 몇 줄 · 범위나 썸네일은 필요할 때만"

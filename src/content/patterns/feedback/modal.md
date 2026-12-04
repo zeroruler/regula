@@ -2,7 +2,7 @@
 name: "모달"
 en: "Modal dialog"
 category: "알림"
-intrusiveness: 9
+level: 9
 use_when: "되돌릴 수 없는 행동 직전, 꼭 답을 받아야 할 때."
 avoid_when: "단순 안내. 사용자는 모달을 읽지 않고 닫는 습관이 있어요."
 dismiss: "버튼을 눌러야만"

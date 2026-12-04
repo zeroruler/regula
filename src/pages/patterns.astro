@@ -23,7 +23,7 @@ const darkCount = (await getCollection('darkpatterns')).length;
       <a class="door" href={href(g.path)}>
         <span class="no">{String(i + 1).padStart(2, '0')}</span>
         <span class="t"><b>{g.name}</b><small>{g.title}{g.levelName && ` · ${g.levelName} 순`}</small></span>
-        <span class="n">{g.level ? `${items.length}가지` : g.id === 'dark' ? `${darkCount}가지 · 피할 것` : '실습'} →</span>
+        <span class="n">{g.levelName ? `${items.length}가지` : g.id === 'dark' ? `${darkCount}가지 · 피할 것` : '실습'} →</span>
       </a>
     ))}
   </section>

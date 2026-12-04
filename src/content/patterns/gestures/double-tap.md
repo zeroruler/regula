@@ -2,7 +2,7 @@
 name: "두 번 탭"
 en: "Double tap"
 category: "제스처"
-discover: 6
+level: 6
 use_when: "사진 좋아요, 확대와 원래 크기 오가기처럼 자주 하는 일의 지름길."
 avoid_when: "그 일을 하는 유일한 길일 때, 탭 한 번에도 다른 일이 걸려 있을 때(첫 탭이 늦어진다)."
 fits: "보이는 좋아요 버튼, 확대 버튼"

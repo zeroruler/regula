@@ -1,0 +1,86 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cite from '../../components/Cite.astro';
+import { contrast } from '../../lib/color';
+import { loadCombos, oklchOf } from '../../lib/combos';
+import { hexToRgb } from '../../lib/builder/derive';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('palettes')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((palette, i) => ({ params: { slug: palette.id }, props: { palette, prev: all[i - 1], next: all[i + 1] } }));
+}
+type P = CollectionEntry<'palettes'>;
+const { palette, prev, next } = Astro.props as { palette: P; prev?: P; next?: P };
+const d = palette.data;
+const { Content } = await render(palette);
+const total = d.scales.reduce((n, s) => n + s.steps.length, 0);
+const combos = (await loadCombos()).filter((c) => c.data.palette === palette.id);
+const ratioText = (r: number) => (Math.floor(r * 100) / 100).toFixed(2);
+const chipText = (hex: string) => (contrast(hexToRgb(hex), [255, 255, 255]) >= contrast(hexToRgb(hex), [0, 0, 0]) ? '#FFFFFF' : '#000000');
+---
+<Base title={`${d.name} · Regula`} description={d.summary} section="lib">
+  <article class="rg-page">
+    <p class="rg-crumb"><a href={href('library/?kind=color')}>자료실</a> · 색 견본</p>
+    <h1>{d.name}</h1>
+    <p class="rg-line">{d.summary}</p>
+    <p class="rg-lead">{d.maker} · 라이선스 <a href={d.license_url}>{d.license}</a> · <a href={d.url}>원문</a> · <a href={d.data_url}>값을 가져온 곳</a>. {d.partial}</p>
+    <div class="pal-body"><Content /></div>
+
+    <section class="rg-part" id="scales">
+      <h2>{total}색</h2>
+      <div class="chips" role="group" aria-label="복사할 값">
+        <span class="label">누르면 복사할 값</span>
+        <button type="button" class="chip" data-copyfmt="hex" aria-pressed="true">HEX</button>
+        <button type="button" class="chip" data-copyfmt="oklch" aria-pressed="false">OKLCH</button>
+      </div>
+      <p class="pal-status" id="palStatus" role="status" aria-live="polite"></p>
+      {d.scales.map((s) => (
+        <div class="pal-scale">
+          <span class="pal-name">{s.name}</span>
+          <div class={`pal-steps${s.steps.some((x) => x.name.length > 4) ? ' pal-steps--wide' : ''}`}>
+            {s.steps.map((st) => {
+              const o = oklchOf(st.hex);
+              const w = contrast(hexToRgb(st.hex), [255, 255, 255]);
+              return (
+                <button type="button" class="pal-chip" style={`background:${st.hex};color:${chipText(st.hex)}`} data-hex={st.hex} data-oklch={o.css}
+                  title={`${s.name} ${st.name} · ${st.hex} · ${o.css} · 흰 바탕 대비 ${ratioText(w)}:1`} aria-label={`${s.name} ${st.name} ${st.hex} 복사`}>
+                  <b>{st.name}</b><span>{st.hex.slice(1)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <p class="rg-note"><Cite text={d.source} />. 팬톤처럼 독점인 색 체계는 값을 옮기지 않고 <a href={href('references/pantone/')}>자료</a>로만 둡니다.</p>
+    </section>
+
+    {combos.length > 0 && (
+      <section class="rg-part">
+        <h2>이 색으로 만든 조합</h2>
+        <ul class="rg-links">{combos.map((c) => <li><a href={href(`topics/color/#combo-${c.id}`)}><span class="rg-strip" aria-hidden="true">{c.option.strip.slice(0, 5).map((h) => <i style={`background:${h}`}></i>)}</span>{c.data.name}</a></li>)}</ul>
+      </section>
+    )}
+    <nav class="rg-pn" aria-label="앞뒤 견본">
+      {prev ? <a href={href(`palettes/${prev.id}/`)}><small>이전</small>{prev.data.name}</a> : <span></span>}
+      {next && <a href={href(`palettes/${next.id}/`)}><small>다음</small>{next.data.name}</a>}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  let fmt: 'hex' | 'oklch' = 'hex';
+  const status = document.querySelector<HTMLElement>('#palStatus')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-copyfmt]').forEach((b) => b.addEventListener('click', () => {
+    fmt = b.dataset.copyfmt as 'hex' | 'oklch';
+    document.querySelectorAll('[data-copyfmt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.querySelector('#scales')!.addEventListener('click', async (e) => {
+    const chip = (e.target as Element).closest<HTMLButtonElement>('.pal-chip');
+    if (!chip) return;
+    const v = fmt === 'hex' ? chip.dataset.hex! : chip.dataset.oklch!;
+    try { await navigator.clipboard.writeText(v); status.textContent = `복사했습니다: ${v}`; }
+    catch { status.textContent = `복사하지 못했습니다 — ${v}`; }
+  });
+</script>

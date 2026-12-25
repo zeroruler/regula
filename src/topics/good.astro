@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Demo from '../components/Demo.astro';
+import Less from '../demos/rams/Less.astro';
+import Checklist from '../demos/rams/Checklist.astro';
+
+const rams = (await getCollection('formulas', (f) => f.data.topic === '좋은 디자인')).sort((a, b) => a.data.order - b.data.order);
+---
+<Demo id="less"><Less /></Demo>
+<Demo id="checklist"><Checklist items={rams} /></Demo>

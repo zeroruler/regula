@@ -1,18 +1,18 @@
 ---
-import Ruler from '../components/Ruler.astro';
-import { nav, version, section, type SectionKey } from '../lib/site';
+import Finder from '../components/Finder.astro';
+import { nav, type SectionKey } from '../lib/site';
 import { href } from '../lib/url';
-import '../styles/global.css';
+import '../styles/site.css';
 
 interface Props {
   title: string;
   description?: string;
-  // 지금 보고 있는 페이지가 속한 섹션. 내비게이션에서 표시하고, sub 슬롯을 그 아래에 펼친다.
-  current?: SectionKey;
-  // 홈에서만 켠다. 섹션이 없는 다른 페이지(404 등)에서 홈 링크가 현재 페이지로 읽히지 않게 한다.
+  // 위쪽 메뉴에서 표시할 곳. 어디에도 속하지 않는 페이지(404 · 작업 기록)는 비워 둔다
+  section?: SectionKey;
+  // 홈은 "주제" 메뉴가 가리키는 바로 그 페이지
   home?: boolean;
 }
-const { title, description = '웹디자인의 원리와 공식, UI 패턴, 페이지 양식을 출처와 함께 모은 디자인 아카이브', current, home = false } = Astro.props;
+const { title, description = '웹디자인의 원리와 UI 패턴을 주제별로, 확인한 출처와 함께 모은 디자인 아카이브', section, home = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="ko">
@@ -22,33 +22,24 @@ const { title, description = '웹디자인의 원리와 공식, UI 패턴, 페�
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="icon" href={href('favicon.svg')} type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <slot name="head" />
 </head>
 <body>
-<Ruler />
-<div class="wrap">
-<div class="shell">
-  <nav class="toc" aria-label="사이트">
-    <a class="brand" href={href()} aria-current={home ? 'page' : undefined}>Regula <span>{version}</span></a>
-    {nav.map((g) => (
-      <div class="navgroup">
-        <span class="label">{g.group}</span>
-        {g.items.map((s) => (
-          <>
-            <a href={href(s.path)} aria-current={s.key === current ? 'page' : undefined}>{s.title}</a>
-            {s.key === current && Astro.slots.has('sub') && <div class="subnav"><slot name="sub" /></div>}
-          </>
-        ))}
-      </div>
-    ))}
-    <a class="toc-corner" href={href(section('sitemap').path)} aria-current={current === 'sitemap' ? 'page' : undefined}>{section('sitemap').title}</a>
+<a class="rg-skip" href="#main">본문으로 건너뛰기</a>
+<header class="rg-top">
+  <a class="rg-brand" href={href()}>Regula</a>
+  <nav aria-label="사이트">
+    {nav.map((n) => <a href={href(n.path)} aria-current={n.key === section ? (home || n.key !== 'topic' ? 'page' : 'true') : undefined}>{n.title}</a>)}
   </nav>
-  <main><slot /></main>
-</div>
-<footer>Regula · zero_ruler의 디자인 규칙집 · 출처가 표시된 내용은 각 원저자의 것입니다.</footer>
-</div>
+  <button class="rg-open" type="button" id="findOpen" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>찾기</span><kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="main" tabindex="-1"><slot /></main>
+<footer class="rg-foot">
+  <p>Regula · zero_ruler의 디자인 규칙집 · 출처가 표시된 내용은 각 원저자의 것입니다.</p>
+  <a href={href('log/')}>작업 기록</a><a href={href('notes/')}>출처 기록</a>
+</footer>
+<Finder />
 </body>
 </html>

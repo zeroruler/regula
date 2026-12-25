@@ -1,0 +1,12 @@
+---
+// 실습 하나를 감싼다. 이름과 설명은 src/lib/topics.ts의 demos에서 읽는다.
+import { demoOf, withBase } from '../lib/topics';
+
+interface Props { id: string }
+const d = demoOf(Astro.props.id);
+---
+<section class="rg-demo" id={`demo-${d.id}`}>
+  <h3>{d.name}</h3>
+  {d.text && <p set:html={withBase(d.text)} />}
+  <slot />
+</section>

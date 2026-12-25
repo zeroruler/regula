@@ -1,0 +1,41 @@
+---
+import Demo from '../components/Demo.astro';
+import Proximity from '../demos/gestalt/Proximity.astro';
+import Similarity from '../demos/gestalt/Similarity.astro';
+import CommonRegion from '../demos/gestalt/CommonRegion.astro';
+import Continuity from '../demos/gestalt/Continuity.astro';
+import Closure from '../demos/gestalt/Closure.astro';
+import Weight from '../demos/composition/Weight.astro';
+import Rhythm from '../demos/composition/Rhythm.astro';
+import { item } from '../lib/items';
+
+// 『디자인 구구단』 9단이 Regula 어디에 놓였는지
+const steps: { name: string; en: string; items: string[] }[] = [
+  { name: '비율', en: 'Ratio', items: ['ratio-proportion-scale', 'subject-ratio', 'size-hierarchy', 'scale-by-comparison'] },
+  { name: '공간', en: 'Space', items: ['figure-ground', 'negative-space', 'cast-shadow', 'aerial-perspective'] },
+  { name: '균형', en: 'Balance', items: ['visual-weight', 'optical-correction', 'symmetry-asymmetry'] },
+  { name: '색의 속성', en: 'Color', items: ['saturation-contrast', '60-30-10'] },
+  { name: '질감', en: 'Texture', items: ['texture-contrast'] },
+  { name: '형과 형태', en: 'Shape & Form', items: ['shape-meaning'] },
+  { name: '움직임', en: 'Movement', items: ['implied-motion'] },
+  { name: '율동', en: 'Rhythm', items: ['rhythm'] },
+  { name: '서체', en: 'Typeface', items: ['type-hierarchy'] },
+];
+const rows = await Promise.all(steps.map(async (s) => ({ ...s, items: await Promise.all(s.items.map(item)) })));
+---
+<Demo id="grouping"><Proximity /><Similarity /><CommonRegion /></Demo>
+<Demo id="joining"><Continuity /><Closure /></Demo>
+<Demo id="weight"><Weight /></Demo>
+<Demo id="rhythm"><Rhythm /></Demo>
+<Demo id="gugudan">
+  <ol class="c-steps">
+    {rows.map((s, i) => (
+      <li>
+        <span class="mono">{i + 1}단</span>
+        <b>{s.name}</b>
+        <small class="mono">{s.en}</small>
+        <span class="c-links">{s.items.map((it, n) => <>{n > 0 && ' · '}<a href={it.url}>{it.name}</a></>)}</span>
+      </li>
+    ))}
+  </ol>
+</Demo>

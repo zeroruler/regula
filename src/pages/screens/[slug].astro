@@ -1,0 +1,106 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cite from '../../components/Cite.astro';
+import { item, screens } from '../../lib/items';
+import { loadThemes } from '../../lib/themes';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await screens();
+  return all.map((screen, i) => ({ params: { slug: screen.id }, props: { screen, prev: all[i - 1], next: all[i + 1] } }));
+}
+type S = CollectionEntry<'templates'>;
+const { screen, prev, next } = Astro.props as { screen: S; prev?: S; next?: S };
+const s = screen.data;
+const { Content } = await render(screen);
+const preview = href(s.preview!);
+const themes = await loadThemes();
+const used = await Promise.all(s.uses.map(item));
+---
+<Base title={`${s.name} · Regula`} description={s.concept} section="screen">
+  <article class="rg-page">
+    <p class="rg-crumb"><a href={href('screens/')}>화면</a></p>
+    <h1>{s.name}</h1>
+    <p class="rg-line">{s.concept}</p>
+
+    <div class="rg-two">
+      <section aria-label="미리보기">
+        <div class="switch" data-base={preview}>
+          <div class="chips" role="group" aria-label="상태">
+            {s.states.map((x, i) => <button class="chip" type="button" data-state={x.key} aria-pressed={String(i === 0)}>{x.label}</button>)}
+          </div>
+          <div class="chips" role="group" aria-label="디자인 시스템">
+            {themes.map((th, i) => <button class="chip" type="button" data-system={th.id} aria-pressed={String(i === 0)}>{th.name}</button>)}
+          </div>
+        </div>
+        <div class="frame"><iframe id="pagePreview" src={`${preview}?system=${themes[0]?.id}`} title={`${s.name} 미리보기`}></iframe></div>
+        <p class="rg-note">{s.preview_note} <a href={preview} target="_blank" rel="noopener">새 탭에서 열기</a></p>
+      </section>
+      <section>
+        <h2>위에서 아래로</h2>
+        <ol class="rg-parts">{s.parts.map((p, i) => <li><b>{i + 1}</b><div><h3>{p.name}{p.optional && <small> 선택</small>}</h3>{p.note && <p>{p.note}</p>}</div></li>)}</ol>
+      </section>
+    </div>
+
+    <section class="rg-part">
+      <h2>여기 쓰인 항목</h2>
+      <ul class="rg-links">{used.map((i) => <li><a href={i.url}>{i.name} <small>{i.topic.name}</small></a></li>)}</ul>
+    </section>
+    <section class="rg-part" id="rules">
+      <h2>지킬 규칙</h2>
+      <ol class="rg-rules num">{s.rules.map((r, i) => <li id={`rule-${i + 1}`}><p>{r.text}</p><small><Cite text={r.source} /></small></li>)}</ol>
+    </section>
+    {s.see.length > 0 && (
+      <section class="rg-part">
+        <h2>이어서 볼 것</h2>
+        <ul class="rg-links">{s.see.map((l) => <li><a href={href(l.path)}>{l.label}</a></li>)}</ul>
+      </section>
+    )}
+    <section class="rg-part"><h2>메모</h2><div class="prose"><Content /></div></section>
+
+    <nav class="rg-pn" aria-label="앞뒤 화면">
+      {prev ? <a href={href(`screens/${prev.id}/`)}><small>이전</small>{prev.data.name}</a> : <span></span>}
+      {next && <a href={href(`screens/${next.id}/`)}><small>다음</small>{next.data.name}</a>}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  // 미리보기의 디자인 시스템·상태 바꾸기
+  const box = document.querySelector<HTMLElement>('.switch');
+  const frame = document.querySelector<HTMLIFrameElement>('#pagePreview');
+  // 미리보기 iframe을 안쪽 내용 높이에 맞춘다. 상태(오류 문구)나 화면 너비에 따라 카드 높이가 달라져서
+  // 고정 높이로 두면 휴대폰에서 아래가 잘린다.
+  if (frame) {
+    let observer: ResizeObserver | undefined;
+    const fit = () => {
+      const doc = frame.contentDocument;
+      // 높이에는 iframe 자신의 위아래 테두리도 들어간다 (box-sizing: border-box)
+      const border = frame.offsetHeight - frame.clientHeight;
+      if (doc?.body) frame.style.height = `${doc.body.scrollHeight + border}px`;
+    };
+    const watch = () => {
+      observer?.disconnect();
+      const body = frame.contentDocument?.body;
+      if (!body) return;
+      observer = new ResizeObserver(fit);
+      observer.observe(body);
+      fit();
+    };
+    frame.addEventListener('load', watch);
+    // 이 스크립트보다 iframe이 먼저 다 읽혔을 수 있다
+    if (frame.contentDocument?.readyState === 'complete') watch();
+  }
+  if (box && frame) {
+    const pick = { system: box.querySelector<HTMLElement>('button[data-system]')!.dataset.system!, state: box.querySelector<HTMLElement>('button[data-state]')?.dataset.state ?? 'default' };
+    box.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button');
+      if (!b) return;
+      const key = b.dataset.system ? 'system' : 'state';
+      pick[key] = (b.dataset.system ?? b.dataset.state)!;
+      b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      frame.src = `${box.dataset.base}?system=${pick.system}&state=${pick.state}`;
+    });
+  }
+</script>

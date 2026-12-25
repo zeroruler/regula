@@ -1,0 +1,6 @@
+---
+// 콘텐츠에 적은 흑백 미니 목업. small은 다크 패턴용 작은 글씨
+interface Props { html: string; dark?: boolean }
+const { html, dark = false } = Astro.props;
+---
+<div class:list={['mock', dark && 'dk-m']} aria-hidden="true" set:html={html} />

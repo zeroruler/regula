@@ -1,0 +1,15 @@
+---
+// 도구 줄. 디자인 파일 만들기는 설정을 주소(#s=…)로 나눠 갖는 자기 페이지, 계산기는 /tools/ 한 페이지에 있다.
+import { href } from '../lib/url';
+
+interface Props { builder?: boolean }
+const { builder = false } = Astro.props;
+export const calcs = [
+  { id: 'tool-type', name: '타입 스케일' }, { id: 'tool-contrast', name: '명도 대비' },
+  { id: 'tool-space', name: '간격 스케일' }, { id: 'tool-wheel', name: '색상환 배색' },
+];
+---
+<div class="rg-tabs" role="group" aria-label="도구 고르기" style="margin-top:24px">
+  <a href={href('builder/')} aria-current={builder ? 'page' : undefined}>디자인 파일 만들기</a>
+  {calcs.map((c) => builder ? <a href={href(`tools/#${c.id}`)}>{c.name}</a> : <button type="button" data-tab={c.id}>{c.name}</button>)}
+</div>

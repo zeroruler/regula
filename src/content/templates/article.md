@@ -27,11 +27,12 @@ states:
   - { key: "wide", label: "줄 길이 제한 없음" }
   - { key: "breakall", label: "글자 단위 줄바꿈" }
 preview_note: "\"간격 늘림\"은 WCAG 1.4.12의 값(행간 1.5배, 문단 간격 2배, 자간 0.12em, 단어 간격 0.16em)을 덮어씌운 화면이에요. 이 값에서도 글이 잘리거나 겹치지 않아야 합니다. \"줄 길이 제한 없음\"과 \"글자 단위 줄바꿈\"은 피할 화면이라 넓은 화면에서 봐야 차이가 잘 보여요."
+uses: [line-length, line-height, type-hierarchy, headings, text-alternative, reflow]
 see:
-  - { label: "타이포그래피 (줄 길이 · 행간 실습)", path: "principles/typography/" }
-  - { label: "문구 (UX 라이팅)", path: "patterns/writing/" }
-  - { label: "색 (대비)", path: "principles/color/" }
-  - { label: "대시보드 양식", path: "templates/dashboard/" }
+  - { label: "글자 (줄 길이 · 행간 실습)", path: "topics/type/" }
+  - { label: "문구 (UX 라이팅)", path: "topics/words/" }
+  - { label: "색 (대비)", path: "topics/color/" }
+  - { label: "대시보드 화면", path: "screens/dashboard/" }
 rules:
   - text: "본문 한 줄은 한글 40자 이하. 라틴 문자는 80자 이하인데, 한중일 글자는 같은 읽기 편함에서 폭이 두 배쯤이라 절반으로 잡는다."
     source: "WCAG 2.2 · 1.4.8 Visual Presentation (AAA) · Understanding 1.4.8"

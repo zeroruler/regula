@@ -1,151 +1,102 @@
-// 사이트의 페이지 구성. 목적별로 페이지를 오간다 — 공부할 때는 "공부", 양식을 볼 때는 "만들기".
-export const version = 'v0.9';
+// 사이트의 메뉴 · 패턴 카테고리 · 작업 기록. 주제(공식 · 패턴이 놓이는 곳)는 src/lib/topics.ts.
+export const version = 'v1.0';
 
-export type SectionKey = 'principles' | 'tools' | 'patterns' | 'references' | 'templates' | 'log' | 'search' | 'notes' | 'builder' | 'colors' | 'designmd' | 'sitemap';
-
-export const nav: { group: string; items: { key: SectionKey; no: number; title: string; path: string; blurb: string }[] }[] = [
-  {
-    group: '공부',
-    items: [
-      { key: 'principles', no: 1, title: '원리와 공식', path: 'principles/', blurb: '비율, 간격, 글자 크기, 대비처럼 숫자로 남길 수 있는 규칙' },
-      { key: 'tools', no: 2, title: '계산 도구', path: 'tools/', blurb: '타입 스케일, 명도 대비, 간격을 직접 넣어 보는 곳' },
-      { key: 'patterns', no: 3, title: 'UI 패턴', path: 'patterns/', blurb: '알림, 버튼, 입력, 내비게이션, 로딩과 빈 상태, 제스처, 화면 구성, 찾기와 거르기, 키보드와 구조, AI 화면, 다크 패턴, 문구 — 언제 쓰고 언제 피하는지' },
-      { key: 'references', no: 4, title: '레퍼런스', path: 'references/', blurb: '책, 디자인 시스템, 저장소, 커뮤니티 — 정리와 원문' },
-      { key: 'designmd', no: 5, title: '사이트 DESIGN.md', path: 'design-md/', blurb: '이름난 사이트 84곳의 디자인 언어를 해석한 DESIGN.md 모음(awesome-design-md, MIT) — 색 · 서체를 보고 파일째 받기' },
-    ],
-  },
-  {
-    group: '만들기',
-    items: [
-      { key: 'templates', no: 6, title: '페이지 양식', path: 'templates/', blurb: 'Regula가 만든 디자인 시스템과 페이지 양식' },
-      { key: 'colors', no: 7, title: '색', path: 'colors/', blurb: '요즘 화면에 어울리는 색 조합과 자유 라이선스 색 견본 — 디자인 파일 만들기에서 바로 고르기' },
-      { key: 'builder', no: 8, title: '디자인 파일 만들기', path: 'builder/', blurb: '서체, 모서리, 효과, 색, 간격, 움직임을 고르고 AI 에이전트가 읽는 DESIGN.md로 내려받기' },
-    ],
-  },
-  {
-    group: '기록',
-    items: [
-      { key: 'log', no: 9, title: '작업 기록', path: 'log/', blurb: '버전별로 쌓아 온 것과 다음에 할 것' },
-    ],
-  },
-  {
-    group: '찾기',
-    items: [
-      { key: 'search', no: 10, title: '찾기', path: 'search/', blurb: '공식, 패턴, 레퍼런스, 양식을 검색어와 태그로 한 번에' },
-    ],
-  },
+export type SectionKey = 'topic' | 'screen' | 'tool' | 'lib';
+export const nav: { key: SectionKey; title: string; path: string; blurb: string }[] = [
+  { key: 'topic', title: '주제', path: '', blurb: '원리와 패턴을 주제 20곳에 모은 전체 색인' },
+  { key: 'screen', title: '화면', path: 'screens/', blurb: '로그인 · 결제 · 대시보드 같은 화면의 구성과 규칙' },
+  { key: 'tool', title: '도구', path: 'tools/', blurb: '디자인 파일 만들기, 타입 스케일 · 명도 대비 · 간격 계산' },
+  { key: 'lib', title: '자료실', path: 'library/', blurb: '책 · 디자인 시스템 · 서체 · 색 견본 · 사이트 DESIGN.md' },
 ];
 
-// 내비게이션에는 없지만 페이지는 있는 섹션. 출처 기록은 항목 아래 "본 곳"과 작업 기록에서, 사이트맵은 사이드바 맨 아래 링크에서 들어간다.
-const unlisted: { key: SectionKey; no: number; title: string; path: string; blurb: string }[] = [
-  { key: 'notes', no: 11, title: '출처 기록', path: 'notes/', blurb: '자료를 어디서 봤는지 날짜별로' },
-  { key: 'sitemap', no: 12, title: '사이트맵', path: 'sitemap/', blurb: '어떤 페이지가 있고, 무엇이 어디로 이어지는지' },
-];
-
-export const sections = [...nav.flatMap((g) => g.items), ...unlisted];
-
-// 원리와 공식의 주제 순서. path가 있는 주제는 실습이 붙은 별도 페이지가 있다.
-export const topics: { name: string; path?: string; blurb: string }[] = [
-  { name: '비율과 간격', path: 'principles/spacing/', blurb: '황금비, 8pt 그리드, 간격 스케일, 간격의 위계, 수직 리듬' },
-  { name: '타이포그래피', path: 'principles/typography/', blurb: '타입 스케일, 줄 길이, 행간, 제목 계층, 양식에 쓴 서체' },
-  { name: '색', path: 'principles/color/', blurb: '색상환과 배색, 60-30-10, 동시 대비, 명도 대비' },
-  { name: '게슈탈트', path: 'principles/gestalt/', blurb: '근접성, 유사성, 공통 영역, 연속성, 폐합, 균일 연결성' },
-  { name: '조형', path: 'principles/composition/', blurb: '크기 위계, 여백, 시각적 무게, 대칭, 질감, 형태, 동세, 율동 — 『디자인 구구단』 9단' },
-  { name: '그리드', path: 'principles/grid/', blurb: '12단 그리드, 열 너비, 거터, 브레이크포인트' },
-  { name: '사용성과 접근성', path: 'principles/usability/', blurb: '피츠, 힉, 밀러, 제이콥, 테슬러, 포스텔, 인지 부하, 응답 시간, 터치 영역, 포커스 — WCAG 2.2' },
-  { name: '심리와 편향', path: 'principles/psychology/', blurb: '앵커링, 손실 회피, 기본값, 사회적 증거, 선택 과부하, 피크엔드, 심미적 사용성, 폰 레스토프, 계열 위치, 목표 경사, 배너 맹시' },
-  { name: '움직임', path: 'principles/motion/', blurb: '이즈 인 · 아웃, 스프링, 순차 등장, 페이드, 슬라이드, 화면 전환' },
-  { name: '비주얼 스타일', path: 'principles/styles/', blurb: '스큐어모피즘부터 리퀴드 글래스까지, 이름과 재료로 말하기' },
-  { name: '좋은 디자인', path: 'principles/rams/', blurb: 'Dieter Rams 10원칙, 덜어내기, 점검표' },
-];
-// UI 패턴의 카테고리 순서. 카테고리마다 자기 페이지(path)가 있고, /patterns/는 입구만 둔다.
-// level은 카드와 눈금에 쓰는 1–9 값의 필드. level이 없는 카테고리(문구)는 카드 없이 실습만 있다.
+// 패턴 카테고리. level은 카드를 줄 세우는 1–9 값의 필드, cols는 항목 페이지와 비교표에 보이는 그 카테고리만의 칸.
+// 어느 주제에 놓이는지는 src/lib/topics.ts의 categories.
 export const patternGroups: {
-  id: string; name: string; path: string; level?: 'intrusiveness' | 'emphasis' | 'effort' | 'scope' | 'wait' | 'block' | 'discover' | 'stage' | 'hide' | 'browse' | 'shown'; levelName?: string;
-  title: string; intro: string; ends?: [string, string];
+  id: string; name: string; level: 'intrusiveness' | 'emphasis' | 'effort' | 'scope' | 'wait' | 'block' | 'discover' | 'stage' | 'hide' | 'browse' | 'shown'; levelName: string;
+  title: string; intro: string; ends: [string, string]; cols: { h: string; k: 'dismiss' | 'actions' | 'per_view' | 'fits' }[];
 }[] = [
   {
-    id: 'feedback', name: '알림', path: 'patterns/feedback/', level: 'intrusiveness', levelName: '방해 정도',
+    id: 'feedback', name: '알림', level: 'intrusiveness', levelName: '방해 정도',
     title: '사용자에게 알려주는 방법',
     intro: '릴스에서 본 9가지를 방해 정도 순으로 다시 놓았습니다. 왼쪽일수록 화면 구석에서 조용히 알리고, 오른쪽일수록 하던 일을 멈추게 합니다. 고를 때는 "이 메시지가 사용자의 흐름을 끊을 자격이 있나"부터 따져 보세요.',
     ends: ['조용함 · 지나쳐도 됨', '멈춤 · 응답해야 함'],
+    cols: [{ h: '사라지는 방식', k: 'dismiss' }, { h: '액션', k: 'actions' }],
   },
   {
-    id: 'buttons', name: '버튼', path: 'patterns/buttons/', level: 'emphasis', levelName: '시각적 무게',
+    id: 'buttons', name: '버튼', level: 'emphasis', levelName: '시각적 무게',
     title: '버튼의 무게를 고르는 법',
     intro: '버튼은 생김새의 무게로 위계를 말합니다. 왼쪽일수록 가볍게 곁에 있고, 오른쪽일수록 화면에서 가장 먼저 눈에 띕니다. 무거운 버튼은 한 영역에 하나만 — 둘이면 서로 이기려고 다퉈요.',
     ends: ['가벼움 · 보조 행동', '무거움 · 화면의 주 행동'],
+    cols: [{ h: '한 화면에', k: 'per_view' }],
   },
   {
-    id: 'forms', name: '입력', path: 'patterns/forms/', level: 'effort', levelName: '입력 수고',
+    id: 'forms', name: '입력', level: 'effort', levelName: '입력 수고',
     title: '답을 받는 방법',
     intro: '입력 컴포넌트를 사용자가 들이는 수고 순으로 놓았습니다. 왼쪽일수록 한 번 눌러 끝나고, 오른쪽일수록 직접 써야 합니다. 고를 수 있는 답이면 고르게 하고, 정말 자유로운 답만 쓰게 하세요.',
     ends: ['고르기만 · 한 번 누름', '직접 씀 · 오래 걸림'],
+    cols: [{ h: '알맞은 답', k: 'fits' }],
   },
   {
-    id: 'navigation', name: '내비게이션', path: 'patterns/navigation/', level: 'scope', levelName: '다루는 범위',
+    id: 'navigation', name: '내비게이션', level: 'scope', levelName: '다루는 범위',
     title: '길을 보여 주는 방법',
     intro: '내비게이션을 다루는 범위 순으로 놓았습니다. 왼쪽일수록 한 화면 안에서 움직이고, 오른쪽일수록 앱 전체를 오갑니다. 범위가 넓은 것일수록 늘 보이게 둘지, 숨길지가 중요해져요.',
     ends: ['화면 안 · 보기 전환', '앱 전체 · 최상위 목적지'],
+    cols: [{ h: '알맞은 범위', k: 'fits' }],
   },
   {
-    id: 'loading', name: '로딩', path: 'patterns/states/', level: 'wait', levelName: '기다리는 시간',
+    id: 'loading', name: '로딩', level: 'wait', levelName: '기다리는 시간',
     title: '기다리게 하는 방법',
     intro: '로딩 표시를 기다리는 시간 순으로 놓았습니다. 왼쪽은 기다림을 아예 없애고, 오른쪽은 몇 분짜리 작업을 다른 일 하며 기다리게 합니다. 시간이 길수록 "얼마나 남았는지"를 알려 줘야 해요.',
     ends: ['기다림 없음 · 1초 안', '오래 걸림 · 몇 분'],
+    cols: [{ h: '알맞은 시간', k: 'fits' }],
   },
   {
-    id: 'empty', name: '빈 상태', path: 'patterns/states/', level: 'block', levelName: '막힌 정도',
+    id: 'empty', name: '빈 상태', level: 'block', levelName: '막힌 정도',
     title: '보여 줄 것이 없을 때',
     intro: '빈 화면을 사용자가 막힌 정도 순으로 놓았습니다. 왼쪽은 할 일을 다 끝낸 좋은 빈 화면이고, 오른쪽은 고장 나서 아무것도 할 수 없는 화면이에요. 어느 쪽이든 왜 비었는지와 다음에 할 일을 알려 줍니다.',
     ends: ['다 끝냄 · 잘된 일', '오류 · 막힘'],
+    cols: [{ h: '언제', k: 'fits' }],
   },
   {
-    id: 'gestures', name: '제스처', path: 'patterns/gestures/', level: 'discover', levelName: '알아채기 어려운 정도',
+    id: 'gestures', name: '제스처', level: 'discover', levelName: '알아채기 어려운 정도',
     title: '손짓으로 하는 일',
     intro: '제스처를 알아채기 어려운 순으로 놓았습니다. 왼쪽은 눈에 보이는 것을 누르기만 하면 되고, 오른쪽은 해 보기 전에는 있는 줄도 모릅니다. 오른쪽으로 갈수록 지름길로만 두고, 같은 일을 하는 보이는 버튼을 함께 둬요.',
     ends: ['보이는 대로 · 누구나', '숨어 있음 · 아는 사람만'],
+    cols: [{ h: '대체 수단', k: 'fits' }],
   },
   {
-    id: 'layout', name: '화면 구성', path: 'patterns/layout/', level: 'hide', levelName: '가려진 정도',
+    id: 'layout', name: '화면 구성', level: 'hide', levelName: '가려진 정도',
     title: '내용을 담고 펼치는 방법',
     intro: '같은 내용도 목록 · 표 · 카드로 늘어놓을 수 있고, 캐러셀 · 아코디언 · 팝오버 · 사이드 시트에 접어 둘 수 있습니다. 내용이 가려진 정도 순으로 놓았어요. 오른쪽으로 갈수록 화면은 깔끔해지지만, 사용자는 열어 보기 전까지 그 내용이 있는 줄 모릅니다.',
     ends: ['다 보임 · 훑어봄', '가려짐 · 열어야 보임'],
+    cols: [{ h: '알맞은 양', k: 'fits' }],
   },
   {
-    id: 'search', name: '찾기와 거르기', path: 'patterns/search/', level: 'browse', levelName: '둘러보는 정도',
+    id: 'search', name: '찾기와 거르기', level: 'browse', levelName: '둘러보는 정도',
     title: '찾고 좁히는 방법',
     intro: '검색창부터 패싯 필터까지, 많은 항목에서 원하는 것을 꺼내는 방법을 둘러보는 정도 순으로 놓았습니다. 왼쪽은 찾을 것의 이름을 아는 사람이 바로 치고 들어가는 방법이고, 오른쪽은 아직 무엇을 원하는지 모르는 사람이 조건을 하나씩 걸며 좁혀 가는 방법이에요.',
     ends: ['아는 것을 바로 찾음', '둘러보며 좁혀 감'],
+    cols: [{ h: '알맞은 양', k: 'fits' }],
   },
   {
-    id: 'keyboard', name: '키보드와 구조', path: 'patterns/keyboard/', level: 'shown', levelName: '화면에 보이는 정도',
+    id: 'keyboard', name: '키보드와 구조', level: 'shown', levelName: '화면에 보이는 정도',
     title: '마우스 없이, 보지 않고도 쓰게',
     intro: '키보드만 쓰는 사람, 화면 낭독기로 듣는 사람이 페이지를 오가게 해 주는 장치를 화면에 보이는 정도 순으로 놓았습니다. 왼쪽은 코드에만 있어 눈에는 안 보이지만 보조 기술이 읽고, 오른쪽은 누구에게나 보입니다. 보이지 않는 쪽일수록 빠뜨리기 쉬워요.',
     ends: ['코드에만 · 보조 기술이 읽음', '화면에 · 누구나 봄'],
+    cols: [{ h: '확인하는 법', k: 'fits' }],
   },
   {
-    id: 'ai', name: 'AI 화면', path: 'patterns/ai/', level: 'stage', levelName: '대화의 시점',
+    id: 'ai', name: 'AI 화면', level: 'stage', levelName: '대화의 시점',
     title: 'AI와 주고받는 화면',
     intro: '챗봇·AI 도우미 화면의 요소를 대화에서 쓰이는 시점 순으로 놓았습니다. 왼쪽은 묻기 전에 무엇을 할 수 있는지 알려 주고, 가운데는 기다리는 동안 무슨 일이 일어나는지, 오른쪽은 받은 답을 믿고 고치는 법을 줍니다.',
     ends: ['묻기 전', '답을 받은 뒤'],
-  },
-  {
-    id: 'dark', name: '다크 패턴', path: 'patterns/dark/',
-    title: '피해야 할 화면 — 다크 패턴',
-    intro: '사용자를 속여 원하지 않는 결정을 하게 만드는 화면입니다. 쓰는 법이 아니라 알아보고 피하는 법을 모읍니다. 속이는 화면과 같은 목적의 정직한 화면을 나란히 두었어요.',
-  },
-  {
-    id: 'writing', name: '문구', path: 'patterns/writing/',
-    title: 'UX 라이팅 — 오류 문구와 버튼 문구',
-    intro: '컴포넌트가 아니라 그 안에 들어가는 말입니다. 같은 오류 메시지도 무엇이 잘못됐고 어떻게 고칠지를 말하면 막다른 길이 안내가 됩니다. 실습 페이지에서 나쁜 문구를 직접 고쳐 봅니다.',
+    cols: [{ h: '언제', k: 'fits' }],
   },
 ];
 
-export const section = (key: SectionKey) => sections.find((s) => s.key === key)!;
-
 // 작업 기록 — 위가 최신
 export const log: { date: string; text: string }[] = [
+  { date: '2026-12-25', text: 'v1.0 — 구조와 디자인을 새로 짬. 자료의 종류(공식 · 패턴 · 도구 · 양식)로 나누던 것을 주제 20곳으로 묶고, 공식 · 패턴 · 다크 패턴 201개가 저마다 자기 페이지를 갖게 함(/items/). 두 번 실리던 공식 목록과 긴 찾기 페이지를 없애고, 홈을 전체 색인으로, 찾기를 어디서나 여는 창(/ 키)으로 바꿈. 메뉴는 주제 · 화면 · 도구 · 자료실 네 개. 화면(페이지 양식)마다 쓰인 항목을 적어 양쪽으로 잇고, 레퍼런스 · 서체 · 색 견본 · 사이트 DESIGN.md를 자료실 한 목록으로 모음. 옛 주소는 항목 위치(#)까지 새 주소로 넘김. 디자인은 노란 자를 앞세워 새로 그리고 서체를 원티드 산스 하나로.' },
   { date: '2026-11-04', text: 'UI 패턴 › 로딩과 빈 상태에 "인디케이터 이름" 섹션 추가. 로딩 막대처럼 생긴 9가지(프로그레스 바 · 스텝 · 페이지 · 스토리 바 · 스크롤 진행 바 · 원형 진행률 · 강도 표시기 · 탭 · 홈 인디케이터)를 흑백 도형으로 다시 그리고, 무엇을 말하는지 — 얼마나 됐나(progressbar) · 지금 어디인가(aria-current · aria-selected) · 값이 얼마인가(meter) · 어떻게 움직이나(OS가 그림) — 로 나눠 Regula에서 다룬 패턴으로 이음. 이름은 Apple HIG · UIKit · Material 3 · IBM Carbon · W3C APG · OWASP · MDN으로 확인했고, 스토리 바 · 스크롤 진행 바는 릴스 밖 출처를 찾지 못했다고 표시(출처 38차).' },
   { date: '2026-11-03', text: '사이트맵(/sitemap/)을 추가하고 사이드바 맨 아래 구석에 링크를 둠(내비게이션 밖, §12). 섹션마다 하위 페이지와 항목 수를 콘텐츠에서 바로 세어 보여 주고, 출처 줄이 레퍼런스 원문으로 모였다가 원문 쪽 "Regula에서"로 되돌아오는 흐름과, 공식 · 패턴 · 양식 · 색 · 도구 · 출처 기록 · 찾기가 서로 어디로 이어지는지 표로 정리. UI 패턴 소개 문구에 빠져 있던 "키보드와 구조"도 넣음.' },
   { date: '2026-11-03', text: 'UI 패턴 "영상과 소리"를 되돌림. 남은 WCAG 영상 · 음성 기준(1.2.1–1.2.5: 자막 · 음성 해설 · 대본)을 채우려고 만들었지만, 영상을 만드는 쪽의 일이라 웹디자인 아카이브 범위에 맞지 않아서. 1.4.2 자동 재생 소리는 랜딩 페이지 양식 규칙에 그대로 있음(출처 37차). WCAG A · AA 55개 중 Regula가 다루는 것은 50개.' },

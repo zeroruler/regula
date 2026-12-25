@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import Topic from '../../layouts/Topic.astro';
+import Cite from '../../components/Cite.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import Rules from '../../components/Rules.astro';
+import Shots from '../../components/Shots.astro';
+import Combos from '../../components/Combos.astro';
+import Fonts from '../../components/Fonts.astro';
+import { itemsOf, screens } from '../../lib/items';
+import { patternGroups } from '../../lib/site';
+import { topics, withBase, type Topic as T } from '../../lib/topics';
+import { rulesOf } from '../../lib/rules';
+import { href } from '../../lib/url';
+
+const demos = import.meta.glob<{ default: any }>('../../topics/*.astro', { eager: true });
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+const { topic: t } = Astro.props as { topic: T };
+
+const items = await itemsOf(t.id);
+const patterns = items.filter((i) => i.kind === 'pattern');
+const formulas = items.filter((i) => i.kind === 'formula');
+const darks = items.filter((i) => i.kind === 'dark');
+const cats = (t.categories ?? []).map((c) => ({ g: patternGroups.find((g) => g.name === c)!, list: patterns.filter((p) => p.sub === c) }));
+// 공식 묶음: 이 주제의 묶음(formulaTopics)은 이름대로, 하나씩 데려온 공식은 "함께 알아 둘 원리"로
+const subs = [
+  ...(t.formulaTopics ?? []).map((s) => ({ name: s, list: formulas.filter((f) => f.sub === s) })),
+  { name: '함께 알아 둘 원리', list: formulas.filter((f) => !t.formulaTopics?.includes(f.sub)) },
+].filter((s) => s.list.length);
+if (!t.formulaTopics && !t.categories && subs[0]) subs[0].name = '';
+const headed = cats.length + subs.length + (darks.length ? 1 : 0) > 1;
+const lead = (sub?: string) => t.leads?.find((l) => l.sub === sub)?.html;
+
+const Demos = demos[`../../topics/${t.id}.astro`]?.default;
+if (!!Demos !== !!t.demos?.length) throw new Error(`주제 ${t.name}: src/topics/${t.id}.astro와 topics.ts의 demos가 맞지 않음`);
+const ruleCount = (t.rules ?? []).reduce((n, k) => n + rulesOf(k).rules.length, 0);
+const used = (await screens()).filter((s) => s.data.uses.some((u) => items.some((i) => i.id === u)));
+const refs = (await getCollection('references')).map((r) => ({ r, n: items.filter((i) => i.refs.includes(r.id)).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+const [fonts, combos] = await Promise.all([getCollection('fonts'), getCollection('combos')]);
+
+const jump = [
+  { id: 'items', name: '항목', n: items.length },
+  { id: 'demos', name: '실습', n: t.demos?.length ?? 0 },
+  { id: 'combos', name: '조합', n: t.id === 'color' ? combos.length : 0 },
+  { id: 'fonts', name: '서체', n: t.id === 'type' ? fonts.length : 0 },
+  { id: 'rules', name: '규칙', n: ruleCount },
+  { id: 'screens', name: '쓰인 화면', n: used.length },
+  { id: 'refs', name: '자료', n: refs.length },
+].filter((j) => j.n);
+
+// 견본용 서체는 글자 주제에서만 불러온다
+const google = t.id === 'type' ? fonts.map((f) => f.data.load.google).filter(Boolean) : [];
+const css = t.id === 'type' ? fonts.map((f) => f.data.load.css).filter(Boolean) as string[] : [];
+---
+<Topic title={`${t.name} · Regula`} description={`${t.name} — ${t.line}`} topic={t.id}>
+  <Fragment slot="head">
+    {google.length > 0 && <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${google.map((g) => `family=${g}`).join('&')}&display=swap`}>}
+    {css.map((u) => <link rel="stylesheet" href={u}>)}
+  </Fragment>
+
+  <h1>{t.name}</h1>
+  <p class="rg-line">{t.line}</p>
+  {lead() && <p class="rg-lead" set:html={withBase(lead()!)} />}
+  <nav class="rg-jump" aria-label="이 페이지">{jump.map((j) => <a href={`#${j.id}`}>{j.name} <small>{j.n}</small></a>)}</nav>
+
+  {items.length > 0 && (
+    <section class="rg-part" id="items" aria-label="항목">
+      {cats.map(({ g, list }) => (
+        <>
+          {headed && g.name !== t.name && <h2 class="rg-sub">{g.name}</h2>}
+          <div class="rg-scale"><span>{g.ends[0]}</span><span>{g.ends[1]}</span></div>
+          <ul class="rg-cards">{list.map((i) => <ItemCard item={i} />)}</ul>
+          <details class="rg-more">
+            <summary>표로 견주기</summary>
+            <p>{g.intro}</p>
+            <div class="compare">
+              <table>
+                <thead><tr><th>{g.name}</th>{g.cols.map((c) => <th>{c.h}</th>)}<th>헷갈리는 짝과의 차이</th><th>출처</th></tr></thead>
+                <tbody>{list.map((i) => <tr><td><a href={i.url}>{i.name}</a></td>{g.cols.map((c) => <td>{i.data[c.k]}</td>)}<td>{i.data.confused_with}</td><td class="src-cell"><Cite text={i.source} /></td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+        </>
+      ))}
+      {subs.map((s) => (
+        <>
+          {headed && s.name && s.name !== t.name && <h2 class="rg-sub">{s.name}</h2>}
+          {lead(s.name) && <p class="rg-subp" set:html={withBase(lead(s.name)!)} />}
+          <ul class="rg-rows">{s.list.map((i) => <li><a class="rg-row" href={i.url}><b>{i.name}</b><span>{i.data.equation}</span><span>{i.blurb}</span></a></li>)}</ul>
+        </>
+      ))}
+      {darks.length > 0 && (
+        <>
+          <h2 class="rg-sub">다크 패턴</h2>
+          <p class="rg-subp" set:html={withBase(lead('다크 패턴')!)} />
+          <ul class="rg-cards">{darks.map((i) => <ItemCard item={i} />)}</ul>
+        </>
+      )}
+    </section>
+  )}
+
+  {Demos && (
+    <section class="rg-part" id="demos">
+      <h2>직접 해 보기</h2>
+      <div data-tabs>
+        {t.demos!.length > 1 && <div class="rg-tabs" role="group" aria-label="실습 고르기">{t.demos!.map((d) => <button type="button" data-tab={`demo-${d.id}`}>{d.name}</button>)}</div>}
+        <Demos />
+      </div>
+    </section>
+  )}
+
+  {t.id === 'color' && <Combos />}
+  {t.id === 'type' && <Fonts />}
+
+  {ruleCount > 0 && (
+    <section class="rg-part" id="rules">
+      <h2>지킬 규칙</h2>
+      {t.rules!.map((k) => <Rules table={k} />)}
+    </section>
+  )}
+  {used.length > 0 && (
+    <section class="rg-part" id="screens"><h2>쓰인 화면</h2><Shots screens={used} /></section>
+  )}
+  {refs.length > 0 && (
+    <section class="rg-part" id="refs">
+      <h2>자료</h2>
+      <ul class="rg-links">{refs.map(({ r, n }) => <li><a href={href(`references/${r.id}/`)}>{r.data.title} <small>{n}</small></a></li>)}</ul>
+    </section>
+  )}
+</Topic>
+
+<script>
+  import '../../lib/tabs';
+</script>

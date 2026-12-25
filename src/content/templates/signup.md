@@ -25,11 +25,12 @@ states:
   - { key: "error", label: "입력 오류" }
   - { key: "terms", label: "약관 동의" }
 preview_note: "미리보기 안에서 직접 입력해 볼 수 있어요. 빈 칸으로 계정 만들기를 누르면 위에 오류 요약, 칸 아래에 고칠 방법이 나옵니다. 비밀번호에 12345678이나 password를 넣어 보세요."
+uses: [text-input, checkbox, filled-button, inline-error, preselection, default-effect]
 see:
-  - { label: "입력과 폼 (라벨 위치 · 검증 시점)", path: "patterns/forms/" }
-  - { label: "문구 (오류 문구)", path: "patterns/writing/" }
-  - { label: "다크 패턴 (미리 체크된 동의 · 죄책감 버튼)", path: "patterns/dark/" }
-  - { label: "로그인 양식", path: "templates/login/" }
+  - { label: "입력 (라벨 위치 · 검증 시점)", path: "topics/input/" }
+  - { label: "문구 (오류 문구)", path: "topics/words/" }
+  - { label: "심리와 다크 패턴 (미리 체크된 동의 · 죄책감 버튼)", path: "topics/bias/" }
+  - { label: "로그인 화면", path: "screens/login/" }
 rules:
   - text: "제목과 라벨은 \"계정 만들기\", \"비밀번호 만들기\"처럼 새로 만든다는 걸 드러낸다. 이미 있는 계정을 넣는 칸으로 착각하지 않게."
     source: "GOV.UK Design System · Create accounts"

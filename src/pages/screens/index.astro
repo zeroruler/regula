@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shots from '../../components/Shots.astro';
+import { screens } from '../../lib/items';
+
+const all = await screens();
+---
+<Base title="화면 · Regula" section="screen" description="로그인 · 결제 · 대시보드 같은 화면의 구성과 규칙, 쓰인 항목">
+  <div class="rg-page">
+    <h1>화면</h1>
+    <p class="rg-line">만들 화면을 고르면 구성, 규칙, 필요한 항목이 한 번에 나옵니다.</p>
+    <Shots screens={all} />
+  </div>
+</Base>

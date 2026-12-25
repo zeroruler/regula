@@ -1,0 +1,12 @@
+---
+// 규칙 표 하나를 줄로. id는 레퍼런스 원문의 "Regula에서"가 가리키는 자리라 바꾸지 않는다.
+import Cite from './Cite.astro';
+import { rulesOf, ruleId } from '../lib/rules';
+
+interface Props { table: string }
+const { table } = Astro.props;
+const { rules } = rulesOf(table);
+---
+<ul class="rg-rules">
+  {rules.map((r, i) => <li id={ruleId(table, i)}><b>{r.s}</b><p>{r.rule}{r.ex && <small>예: {r.ex}</small>}</p><small><Cite text={r.src} /></small></li>)}
+</ul>

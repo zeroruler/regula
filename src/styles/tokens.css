@@ -1,13 +1,26 @@
+/* Regula 토큰 — PLAN §5 표와 같이 고친다. 양식 페이지(/systems/regula/)와 색 조합이 이 파일을 그대로 읽는다. */
 :root{
-  --paper:#F1F3F0; --surface:#FFFFFF; --ink:#15171A; --ink-2:#4A4F57; --ink-3:#7E848D;
-  --rule:#D3D7D2; --mark:#F2C230; --mark-ink:#15171A; --error:#C2382D; --ok:#1F7A4D;
-  --display:"Hahmlet","Nanum Myeongjo",Georgia,serif;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  /* Color — 노란 자, 검은 눈금, 흰 종이 */
+  --surface:#FFFFFF; /* 페이지 바탕 */
+  --paper:#F6F5F1; /* 옅은 면 · 목업 바탕 */
+  --ink:#141414; /* 본문 · 굵은 선 */
+  --ink-2:#45443F; /* 보조 글자 */
+  --ink-3:#6B6A64; /* 라벨 · 캡션 */
+  --rule:#DAD8D0; /* 가는 선 */
+  --mark:#FFC917; /* 자의 노란색 — 면으로만, 글자에는 쓰지 않는다 */
+  --mark-ink:#141414; /* 노란 면 위 글자 */
+  --error:#C2382D;
+  --ok:#1F7A4D;
+  /* Type — 서체 하나를 굵기와 크기로만 나눈다 */
+  --display:"Wanted Sans Variable","Wanted Sans","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --body:"Wanted Sans Variable","Wanted Sans","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"Wanted Sans Variable","Wanted Sans","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; /* 라벨 · 수치도 같은 서체, 숫자는 고정폭 숫자로 */
+  --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace; /* 코드에만 */
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#111214; --surface:#1A1C1F; --ink:#ECEDEA; --ink-2:#AAAFB6; --ink-3:#6E747C;
-  --rule:#2C2F34; --mark:#F2C230; --mark-ink:#15171A; --error:#FF6E61; --ok:#4CC488; color-scheme:dark}}
+  --surface:#171716; --paper:#1F1F1D; --ink:#F3F2EC; --ink-2:#C2C0B8; --ink-3:#97958D;
+  --rule:#3A3935; --mark:#FFC917; --mark-ink:#141414; --error:#FF6E61; --ok:#4CC488; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#111214; --surface:#1A1C1F; --ink:#ECEDEA; --ink-2:#AAAFB6; --ink-3:#6E747C;
-  --rule:#2C2F34; --mark:#F2C230; --mark-ink:#15171A; --error:#FF6E61; --ok:#4CC488; color-scheme:dark}
+  --surface:#171716; --paper:#1F1F1D; --ink:#F3F2EC; --ink-2:#C2C0B8; --ink-3:#97958D;
+  --rule:#3A3935; --mark:#FFC917; --mark-ink:#141414; --error:#FF6E61; --ok:#4CC488; color-scheme:dark}

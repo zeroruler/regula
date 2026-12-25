@@ -1,56 +1,100 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { nav, log, type SectionKey } from '../lib/site';
+import Shots from '../components/Shots.astro';
+import { allItems, screens } from '../lib/items';
+import { topicGroups, topics } from '../lib/topics';
+import { rulesOf } from '../lib/rules';
 import { href } from '../lib/url';
 
-// 홈은 입구만 둔다. 내용은 각 페이지에서 본다.
-const [formulas, patterns, darks, references, templates, notes] = await Promise.all([
-  getCollection('formulas'),
-  getCollection('patterns'),
-  getCollection('darkpatterns'),
-  getCollection('references'),
-  getCollection('templates'),
-  getCollection('notes'),
-]);
-const counts: Record<SectionKey, string> = {
-  principles: `공식 ${formulas.length} · 실험 ${formulas.filter((f) => f.data.demo).length}`,
-  tools: '도구 3',
-  patterns: `패턴 ${patterns.length + darks.length} · 카테고리 ${new Set(patterns.map((p) => p.data.category)).size + 1}`,
-  references: `레퍼런스 ${references.length}`,
-  templates: `양식 ${templates.length}`,
-  log: `기록 ${log.length}`,
-  notes: `기록 ${notes.length}`,
-  builder: '스타일 9 · 서체 12',
-  sitemap: '',
-  search: `항목 ${formulas.length + patterns.length + darks.length + references.length + templates.length}`,
-};
+// 홈은 전체 색인이다. 주제 20곳과 거기 속한 항목 이름이 모두 보이고, 검색어를 치면 그 자리에서 남는 것만 진해진다.
+const items = await allItems();
+const pages = await screens();
+const index = href('search.json');
 ---
-<Base title="Regula" home>
-  <div class="hero">
-    <span class="label">웹디자인 아카이브</span>
-    <h1><em>Regula</em></h1>
-    <p>웹디자인의 원리와 공식, 화면 패턴, 페이지 양식을 확인한 출처와 함께 모은 아카이브입니다. 감으로 고르던 값을 이유가 있는 값으로 — 공부할 때도, 화면을 만들 때도 꺼내 보세요.</p>
-    <div class="etym"><span><b>regula</b> (라틴어)</span><span>① 자, 곧은 막대</span><span>② 규칙, 기준</span></div>
+<Base title="Regula" section="topic" home>
+  <div class="rg-hero">
+    <h1>지금 무엇을 정하고 있나요?</h1>
+    <p>웹디자인의 원리와 패턴 {items.length}개를 주제 {topics.length}곳에 모았습니다. 모두 출처가 있습니다.</p>
+    <div class="rg-find" role="search">
+      <label class="rg-sr" for="homeQ">색인 거르기</label>
+      <input id="homeQ" type="search" autocomplete="off" spellcheck="false" placeholder="예: 버튼, 대비, 로딩, 모달" data-index={index}>
+      <output id="homeN" for="homeQ"></output>
+    </div>
+  </div>
+  <div class="rg-ticks" aria-hidden="true"></div>
+
+  <div class="rg-band" id="map">
+    {topicGroups.map((g) => (
+      <div class="rg-group">
+        <header><h2>{g.name}</h2><p>{g.q}</p></header>
+        <div class="rg-idx">
+          {topics.filter((t) => t.group === g.id).map((t) => {
+            const mine = items.filter((i) => i.topic.id === t.id);
+            return (
+              <section data-topic={t.id}>
+                <h3><a href={href(`topics/${t.id}/`)}>{t.name} <small>{mine.length || `규칙 ${rulesOf(t.rules![0]).rules.length}`}</small></a></h3>
+                <ul class="rg-names">
+                  {mine.length
+                    ? mine.map((i) => <li><a href={i.url} data-id={i.id}>{i.name}</a></li>)
+                    : t.demos!.map((d) => <li><a href={href(`topics/${t.id}/#demo-${d.id}`)}>{d.name}</a></li>)}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    ))}
   </div>
 
-  {nav.map((g) => (
-    <section class="doors">
-      <h2 class="label">{g.group}</h2>
-      {g.items.map((s) => (
-        <a class="door" href={href(s.path)}>
-          <span class="no">§ {s.no}</span>
-          <span class="t"><b>{s.title}</b><small>{s.blurb}</small></span>
-          <span class="n">{counts[s.key]} →</span>
-        </a>
-      ))}
-    </section>
-  ))}
-
-  <section class="doors">
-    <h2 class="label">최근 기록</h2>
-    <div class="log">
-      {log.slice(0, 2).map((e) => <div class="e"><span>{e.date}</span><span>{e.text}</span></div>)}
-    </div>
-  </section>
+  <div class="rg-band">
+    <h2>만들 화면이 정해져 있다면</h2>
+    <Shots screens={pages} />
+  </div>
 </Base>
+
+<script>
+  import { NEAR, load, search } from '../lib/find';
+
+  const q = document.querySelector<HTMLInputElement>('#homeQ')!;
+  const n = document.querySelector<HTMLElement>('#homeN')!;
+  const map = document.querySelector<HTMLElement>('#map')!;
+  const url = q.dataset.index!;
+  let turn = 0;
+
+  async function filter() {
+    const mine = ++turn;
+    const word = q.value.trim();
+    let ids = new Set<string>();
+    let homes = new Set<string>();
+    if (word) {
+      try {
+        const hits = await search(url, word);
+        if (mine !== turn) return;
+        const items = hits.filter((h) => h.id);
+        // 이름이나 주제가 맞는 것이 있으면 그것만, 없으면 설명에 나온 것까지
+        const near = items.filter((h) => h.s >= NEAR);
+        ids = new Set((near.length ? near : items).map((h) => h.id!));
+        homes = new Set(hits.filter((h) => h.g === '주제' && h.s >= 65).map((h) => h.h.match(/topics\/([\w-]+)/)![1]));
+      } catch { n.textContent = '색인을 불러오지 못함'; return; }
+    }
+    map.classList.toggle('is-filtering', !!word);
+    map.querySelectorAll<HTMLElement>('[data-id]').forEach((a) => a.classList.toggle('hit', ids.has(a.dataset.id!)));
+    map.querySelectorAll<HTMLElement>('[data-topic]').forEach((s) => {
+      const own = homes.has(s.dataset.topic!);
+      s.classList.toggle('hit', own || !!s.querySelector('.rg-names .hit'));
+      s.querySelector('h3 a')!.classList.toggle('hit', own);
+    });
+    n.textContent = word ? `${ids.size}개` : '';
+  }
+  q.addEventListener('focus', () => void load(url).catch(() => {}), { once: true });
+  q.addEventListener('input', () => void filter());
+  q.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing || !q.value.trim()) return;
+    e.preventDefault();
+    document.dispatchEvent(new CustomEvent('find:open', { detail: q.value }));
+  });
+  // 옛 찾기 페이지(/search/?q=…)에서 넘어온 검색어, 그리고 뒤로 왔을 때 남아 있는 검색어
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) q.value = asked;
+  if (q.value) void filter();
+</script>

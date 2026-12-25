@@ -1,0 +1,12 @@
+---
+import type { Item } from '../lib/items';
+import Mock from './Mock.astro';
+
+interface Props { item: Extract<Item, { kind: 'pattern' | 'dark' }> }
+const { item: i } = Astro.props;
+---
+<li class="rg-card">
+  <Mock html={i.data.mock} dark={i.kind === 'dark'} />
+  <h3><a href={i.url}>{i.name}</a><small>{i.en}</small></h3>
+  <p>{i.blurb}</p>
+</li>

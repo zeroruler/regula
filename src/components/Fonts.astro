@@ -1,0 +1,38 @@
+---
+// 글자 주제의 서체 견본. 서체 파일은 src/pages/topics/[id].astro가 이 주제에서만 불러온다.
+import { getCollection } from 'astro:content';
+import ItemNotes from './ItemNotes.astro';
+import { href } from '../lib/url';
+
+const fonts = (await getCollection('fonts')).sort((a, b) => a.data.order - b.data.order);
+const systems = Object.fromEntries((await getCollection('templates', (t) => t.data.kind === '디자인 시스템')).sort((a, b) => a.data.order - b.data.order).map((t) => [t.id, t.data.name]));
+for (const f of fonts) for (const u of f.data.used_in) if (!systems[u.template]) throw new Error(`서체 ${f.id}: 없는 양식 "${u.template}"`);
+const bySystem = Object.entries(systems).map(([id, name]) => ({
+  id, name, fonts: fonts.filter((f) => f.data.status === '쓰는 중').flatMap((f) => f.data.used_in.filter((u) => u.template === id).map((u) => ({ name: f.data.name, role: u.role }))),
+})).filter((t) => t.fonts.length);
+---
+<section class="rg-part" id="fonts">
+  <h2>양식에 쓴 서체</h2>
+  <p class="rg-subp">Regula의 디자인 시스템에 실제로 쓴 서체 {fonts.length}개입니다. 견본은 모두 그 서체로 그렸고, 이름을 누르면 서체를 받을 수 있는 곳으로 갑니다. 지금은 쓰지 않는 것은 "썼음"으로 표시해요.</p>
+  <div class="ty-bytpl">
+    {bySystem.map((t) => <a href={href(`systems/${t.id}/`)}><b>{t.name}</b>{t.fonts.map((f) => <span>{f.name} <small>{f.role}</small></span>)}</a>)}
+  </div>
+  <div class="fontlist">
+    {fonts.map((f) => (
+      <article class="font" id={`font-${f.id}`}>
+        <p class="font-sample" style={`font-family:'${f.data.family}', ${f.data.kind === '모노' ? 'monospace' : f.data.kind === '세리프' ? 'serif' : 'sans-serif'}`}>{f.data.script === '라틴' ? 'Regula 0123 Aa Gg' : '다람쥐 헌 쳇바퀴 Aa 0123'}</p>
+        <div class="font-meta">
+          <h3><a href={f.data.url}>{f.data.name}</a><small>{f.data.family !== f.data.name && f.data.family}</small></h3>
+          <p>{f.data.traits}</p>
+          <dl>
+            <dt>분류</dt><dd>{f.data.kind} · {f.data.script}</dd>
+            <dt>굵기</dt><dd>{f.data.weights}</dd>
+            <dt>만든 곳</dt><dd>{f.data.maker} · {f.data.license}</dd>
+            <dt>쓰는 곳</dt><dd>{f.data.status} — {f.data.used_in.map((u, i) => <>{i > 0 && ', '}<a href={href(`systems/${u.template}/`)}>{systems[u.template]}</a> {u.role}</>)}</dd>
+          </dl>
+          <ItemNotes ref={`fonts/${f.id}`} />
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import Cite from '../components/Cite.astro';
+import Demo from '../components/Demo.astro';
+import Wait from '../demos/states/Wait.astro';
+import Indicators from '../demos/states/Indicators.astro';
+import Empty from '../demos/states/Empty.astro';
+---
+<Demo id="waiting"><Wait /></Demo>
+<Demo id="indicators">
+  <Indicators />
+  <p class="rg-note">출처: <Cite text="Instagram @uxwoodytips 릴스(9가지 이름) · Apple HIG Progress indicators · Page controls · Apple UIKit prefersHomeIndicatorAutoHidden · Material Design 3 Progress indicators · Tabs · IBM Carbon Progress indicator · W3C WAI-ARIA 1.2 aria-current · W3C APG Carousel Pattern · Meter Pattern · OWASP Authentication Cheat Sheet · MDN env() · scroll() · WCAG 2.2 2.2.2 Pause, Stop, Hide · 1.4.1 Use of Color" />. 스토리 바 · 스크롤 진행 바는 릴스 밖에서 그 이름을 확인하지 못했습니다. 그림은 Regula가 다시 그린 흑백 도형입니다.</p>
+</Demo>
+<Demo id="empty"><Empty /></Demo>

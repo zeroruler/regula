@@ -1,0 +1,81 @@
+---
+// 어느 페이지에서나 여는 찾기 창. "/"나 ⌘K(Ctrl K), 위쪽 버튼으로 연다. 홈의 검색창에서 Enter를 눌러도 열린다(find:open).
+import { href } from '../lib/url';
+---
+<dialog class="rg-dialog" id="find" aria-label="찾기" data-index={href('search.json')}>
+  <form method="dialog">
+    <label class="rg-sr" for="findQ">검색어</label>
+    <input id="findQ" type="search" autocomplete="off" spellcheck="false" placeholder="토스트, 대비, 1.4.3, 로그인…" role="combobox" aria-expanded="true" aria-controls="findOut" aria-autocomplete="list">
+    <button>닫기</button>
+  </form>
+  <div class="rg-found" id="findOut" role="listbox" aria-label="결과"></div>
+  <p class="rg-sr" id="findSay" role="status"></p>
+</dialog>
+
+<script>
+  import { search, type Hit } from '../lib/find';
+
+  const box = document.querySelector<HTMLDialogElement>('#find')!;
+  const q = document.querySelector<HTMLInputElement>('#findQ')!;
+  const out = document.querySelector<HTMLElement>('#findOut')!;
+  const say = document.querySelector<HTMLElement>('#findSay')!;
+  const url = box.dataset.index!;
+  const LIMIT: Record<string, number> = { 주제: 3, 항목: 9, 화면: 4, 실습: 3, 규칙: 5, 도구: 3, 자료: 5, 원문: 5, '색 조합': 4, '출처 기록': 2 };
+  const open = new Set<string>();
+  let at = 0;
+  let turn = 0;
+
+  const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  // 찾은 말에만 형광펜
+  const mark = (s = '') => {
+    const terms = q.value.trim().split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!terms.length) return esc(s);
+    return s.split(new RegExp(`(${terms.join('|')})`, 'gi')).map((p, i) => (i % 2 ? `<mark>${esc(p)}</mark>` : esc(p))).join('');
+  };
+  const options = () => [...out.querySelectorAll<HTMLAnchorElement>('a')];
+  const point = () => {
+    options().forEach((a, i) => { a.classList.toggle('on', i === at); a.setAttribute('aria-selected', String(i === at)); a.id = `find-${i}`; });
+    const now = options()[at];
+    if (now) { q.setAttribute('aria-activedescendant', now.id); now.scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
+  };
+  async function draw() {
+    const mine = ++turn;
+    const word = q.value.trim();
+    if (!word) { out.innerHTML = '<p>이름, 영어 이름, 기준 번호(1.4.3), 쓰는 상황 무엇으로든 찾습니다.</p>'; say.textContent = ''; return; }
+    let hits: Hit[];
+    try { hits = await search(url, word); } catch { out.innerHTML = '<p>색인을 불러오지 못했습니다. 연결을 확인하고 다시 써 주세요.</p>'; return; }
+    if (mine !== turn) return;
+    at = 0;
+    say.textContent = `결과 ${hits.length}개`;
+    if (!hits.length) { out.innerHTML = `<p>“${esc(word)}”에 맞는 것이 없습니다. 더 짧은 말이나 다른 이름으로 찾아보세요.</p>`; return; }
+    out.innerHTML = [...new Set(hits.map((h) => h.g))].map((g) => {
+      const list = hits.filter((h) => h.g === g);
+      const n = open.has(g) ? list.length : LIMIT[g] ?? 5;
+      return `<h3>${esc(g)} ${list.length}</h3>${list.slice(0, n).map((h) => `<a role="option" tabindex="-1" href="${esc(h.h)}"><b>${mark(h.n)}</b>${h.d ? `<small>${mark(h.d)}</small>` : ''}<span>${esc(h.tag ?? '')}</span></a>`).join('')}${list.length > n ? `<button type="button" data-more="${esc(g)}">${esc(g)} ${list.length - n}개 더</button>` : ''}`;
+    }).join('');
+    point();
+  }
+  const show = (word = '') => { if (!box.open) box.showModal(); open.clear(); q.value = word; void draw(); q.focus(); };
+
+  q.addEventListener('input', () => { open.clear(); void draw(); });
+  q.addEventListener('keydown', (e) => {
+    const n = options().length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (n) { at = (at + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; point(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!e.isComposing) options()[at]?.click(); }
+  });
+  out.addEventListener('click', (e) => {
+    const more = (e.target as Element).closest<HTMLElement>('[data-more]');
+    if (more) { open.add(more.dataset.more!); void draw(); q.focus(); return; }
+    // 같은 페이지 안의 자리로 가는 결과면 창이 가리지 않게 닫는다
+    if ((e.target as Element).closest('a')) box.close();
+  });
+  // 바깥(어두운 곳)을 누르면 닫기
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  document.querySelector('#findOpen')!.addEventListener('click', () => show());
+  document.addEventListener('find:open', (e) => show((e as CustomEvent<string>).detail));
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable;
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); show(); }
+  });
+</script>

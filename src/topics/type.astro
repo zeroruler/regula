@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Demo from '../components/Demo.astro';
+import Paragraph from '../demos/typography/Paragraph.astro';
+import Numbers from '../demos/typography/Numbers.astro';
+import TypeScale from '../demos/TypeScale.astro';
+
+const korean = (await getCollection('fonts')).sort((a, b) => a.data.order - b.data.order)
+  .filter((f) => f.data.script === '한글 · 라틴').map((f) => ({ id: f.id, name: f.data.name, family: f.data.family }));
+---
+<Demo id="paragraph"><Paragraph fonts={korean} /></Demo>
+<Demo id="numbers"><Numbers /></Demo>
+<Demo id="type-scale"><TypeScale /></Demo>

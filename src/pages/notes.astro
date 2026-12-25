@@ -2,24 +2,19 @@
 import { render } from 'astro:content';
 import { noteKinds } from '../content.config';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import { allNotes, resolve } from '../lib/items';
 import { href } from '../lib/url';
 
-// 기록장: 날짜별로 묶는다. 위가 최신.
+// 출처 기록: 날짜별로 묶는다. 위가 최신.
 const notes = await allNotes();
 const rows = await Promise.all(notes.map(async (n) => ({ n, items: await Promise.all(n.data.about.map(resolve)), Content: (await render(n)).Content })));
 const dates = [...new Set(notes.map((n) => n.data.date))];
 const count = (k: string) => notes.filter((n) => n.data.kind === k).length;
 ---
-<Base title="출처 기록 · Regula" current="notes" description="Regula의 자료를 어디서 봤는지 날짜별로 남긴 출처 기록">
-  <Fragment slot="sub">
-    {dates.map((d) => <a href={`#d-${d}`}>{d}</a>)}
-  </Fragment>
-
-  <PageHead current="notes" title="어디서 봤는지 남긴 말">
-    <p>Regula의 자료가 어디서 왔는지 남기는 곳입니다. 릴스나 책에서 <b>본 것</b>을 날짜별로 두고, 기록이 가리키는 공식 · 패턴 아래에도 "본 곳"으로 붙습니다.</p>
-  </PageHead>
+<Base title="출처 기록 · Regula" description="Regula의 자료를 어디서 봤는지 날짜별로 남긴 출처 기록">
+  <div class="rg-page">
+  <h1>출처 기록</h1>
+  <p class="rg-lead" style="margin-bottom:28px">Regula의 자료가 어디서 왔는지 남기는 곳입니다. 릴스나 책에서 <b>본 것</b>을 날짜별로 두고, 기록이 가리키는 공식 · 패턴 아래에도 "본 곳"으로 붙습니다.</p>
 
   <section class="notes">
     <div class="chips" id="noteKinds" role="group" aria-label="종류">
@@ -59,6 +54,7 @@ seen_at: "인스타그램 릴스"  # 어디서 봤나 (선택)
 본 내용을 한두 줄로 요약.`}</code></pre>
     </div>
   </section>
+  </div>
 </Base>
 
 <script>

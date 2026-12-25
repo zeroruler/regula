@@ -5,6 +5,10 @@ import Less from '../demos/rams/Less.astro';
 import Checklist from '../demos/rams/Checklist.astro';
 
 const rams = (await getCollection('formulas', (f) => f.data.topic === '좋은 디자인')).sort((a, b) => a.data.order - b.data.order);
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="less"><Less /></Demo>
-<Demo id="checklist"><Checklist items={rams} /></Demo>
+{show('less') && <Demo id="less"><Less /></Demo>}
+{show('checklist') && <Demo id="checklist"><Checklist items={rams} /></Demo>}

@@ -1,5 +1,9 @@
 ---
 import Demo from '../components/Demo.astro';
 import Filter from '../demos/search/Filter.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="filtering"><Filter /></Demo>
+{show('filtering') && <Demo id="filtering"><Filter /></Demo>}

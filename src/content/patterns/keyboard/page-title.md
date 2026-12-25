@@ -10,4 +10,36 @@ confused_with: "제목 구조(h1): title은 브라우저 탭과 목록에 보이
 source: "WCAG 2.2 2.4.2 Page Titled (A) · Understanding Page Titled"
 refs: ["wcag-22"]
 mock: "<div class=\"kbtabs\"><span class=\"on\">결제 확인 · 상점</span><span>상점</span><span>상점</span></div><div class=\"kbtabs-body\"><div class=\"ln d\"></div><div class=\"ln\"></div><div class=\"ln\" style=\"width:70%\"></div></div>"
+examples:
+  - kind: good
+    cap: "탭 셋을 열어도 어느 것이 무엇인지 안다. 그 페이지의 이름이 먼저 온다."
+    html: |
+      <div class="st"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px"><span style="border:1.5px solid var(--ink);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0;background:var(--paper)">환불 안내 · 구름</span><span style="border:1px solid var(--rule);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0">장바구니 · 구름</span><span style="border:1px solid var(--rule);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0">무쇠 냄비 · 구름</span></div><h5>환불 안내</h5></div>
+  - kind: bad
+    cap: "모두 같은 이름. 탭을 하나씩 눌러 봐야 한다."
+    html: |
+      <div class="st"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px"><span style="border:1.5px solid var(--ink);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0;background:var(--paper)">구름상점 - 믿을 수</span><span style="border:1px solid var(--rule);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0">구름상점 - 믿을 수</span><span style="border:1px solid var(--rule);border-bottom:0;padding:8px;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0">구름상점 - 믿을 수</span></div><h5>환불 안내</h5></div>
 ---
+
+## 왜 필요한가
+
+이 한 줄은 다섯 군데에서 쓰인다. 브라우저 탭, 방문 기록, 즐겨찾기, 검색 결과, 메신저에 붙인 링크. 화면 낭독기는 페이지를 열면 이것부터 읽는다. 맞게 왔는지 여기서 안다.
+
+## 이렇게 쓴다
+
+- **그 페이지의 이름 → 사이트 이름** 순서로. 좁은 탭에서는 앞의 몇 글자만 보인다.
+- 화면의 큰 제목(h1)과 거의 같게.
+- 상태가 바뀌면 제목도. "오류: 주문하기", "(2) 쪽지", "'강릉'으로 찾은 결과".
+- 여러 단계라면 몇 번째인지. "결제 (2/3) · 구름상점".
+
+## 흔한 실수
+
+- 모든 페이지에 회사 표어가 들어 있다.
+- 화면만 바뀌는 앱에서 제목을 바꾸지 않는다. 뒤로 가기 목록이 모두 같은 이름이 된다.
+- 공유할 때 보이는 `og:title`만 다르게 두고 잊는다.
+
+## 코드
+
+```html
+<title>환불 안내 · 구름상점</title>
+```

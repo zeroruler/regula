@@ -4,7 +4,11 @@ import ColorWheel from '../demos/ColorWheel.astro';
 import SixtyThirtyTen from '../demos/SixtyThirtyTen.astro';
 import SimultaneousContrast from '../demos/SimultaneousContrast.astro';
 import Contrast from '../demos/Contrast.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="wheel"><ColorWheel /></Demo>
-<Demo id="area"><div class="tools"><SixtyThirtyTen /><SimultaneousContrast /></div></Demo>
-<Demo id="contrast"><Contrast /></Demo>
+{show('wheel') && <Demo id="wheel"><ColorWheel /></Demo>}
+{show('area') && <Demo id="area"><div class="tools"><SixtyThirtyTen /><SimultaneousContrast /></div></Demo>}
+{show('contrast') && <Demo id="contrast"><Contrast /></Demo>}

@@ -7,10 +7,14 @@ import Responsive from '../demos/grid/Responsive.astro';
 import Divide from '../demos/grid/Divide.astro';
 import Measure from '../demos/grid/Measure.astro';
 import Spacing from '../demos/Spacing.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="card-gaps"><Card /></Demo>
-<Demo id="vertical-rhythm"><Rhythm /></Demo>
-<Demo id="golden"><GoldenRatio /></Demo>
-<Demo id="breakpoints"><Responsive /></Demo>
-<Demo id="columns"><div class="tools"><Divide /><Measure /></div></Demo>
-<Demo id="spacing-scale"><Spacing /></Demo>
+{show('card-gaps') && <Demo id="card-gaps"><Card /></Demo>}
+{show('vertical-rhythm') && <Demo id="vertical-rhythm"><Rhythm /></Demo>}
+{show('golden') && <Demo id="golden"><GoldenRatio /></Demo>}
+{show('breakpoints') && <Demo id="breakpoints"><Responsive /></Demo>}
+{show('columns') && <Demo id="columns"><div class="tools"><Divide /><Measure /></div></Demo>}
+{show('spacing-scale') && <Demo id="spacing-scale"><Spacing /></Demo>}

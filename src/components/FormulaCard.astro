@@ -1,0 +1,14 @@
+---
+// 공식 하나: 예시 화면을 작게, 이름, 한 줄 공식, 뜻
+import type { Item } from '../lib/items';
+
+interface Props { item: Extract<Item, { kind: 'formula' }> }
+const { item: i } = Astro.props;
+const fig = i.data.examples.find((x) => x.kind !== 'bad');
+---
+<li class="rg-card">
+  {fig && <div class="rg-thumb" aria-hidden="true"><div class="ex" set:html={fig.html} /></div>}
+  <h3><a href={i.url}>{i.name}</a></h3>
+  <span class="eq">{i.data.equation}</span>
+  <p>{i.blurb}</p>
+</li>

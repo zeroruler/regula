@@ -3,6 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // 필드는 PLAN.md §4 콘텐츠 작성 규칙을 그대로 따른다. source는 필수 — 출처 없는 규칙은 빌드가 막는다.
+// 예시 화면: 항목 페이지에 크게 보이는 좋은 예(good) · 나쁜 예(bad) · 보기(show). html은 .ex 부품으로 그린다(CLAUDE.md "예시 화면")
+const examples = z.array(z.object({ kind: z.enum(['good', 'bad', 'show']), cap: z.string().min(1), html: z.string().min(1) })).default([]);
+
 const formulas = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/formulas' }),
   schema: z.object({
@@ -18,6 +21,7 @@ const formulas = defineCollection({
     // 웹 화면에 옮기는 한 줄. 출처의 문장이 아니라 Regula가 붙인 적용 예다(출처가 따로 있으면 문장 안에 적는다)
     web: z.string().optional(),
     demo: z.boolean().default(false),
+    examples,
   }),
 });
 
@@ -58,6 +62,7 @@ const patterns = defineCollection({
     source: z.string().min(1),
     refs: z.array(z.string()).default([]),
     mock: z.string(),
+    examples,
   }),
 });
 
@@ -76,6 +81,7 @@ const darkpatterns = defineCollection({
     refs: z.array(z.string()).default([]),
     mock: z.string(),
     fix: z.string(),
+    examples,
   }),
 });
 

@@ -9,4 +9,28 @@ refs: ["design-gugudan"]
 note: "균형은 요소끼리만이 아니라 주제와 배경 사이에도 필요하다. 주제가 너무 강하면 튀고, 너무 약하면 묻힌다."
 web: "중앙 정렬 히어로는 차분하고, 왼쪽 글 + 오른쪽 이미지 분할은 움직임이 있다. 대칭 그리드 위에서 강조 요소 하나만 어긋나게 두면 둘을 함께 얻는다."
 demo: false
+examples:
+  - kind: good
+    cap: "배경과 글은 가지런하고 사진만 한쪽으로 비켰다. 안정되면서도 심심하지 않다."
+    html: |
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:center"><div class="st"><h5>섬에서 보내는 사흘</h5><p>배편과 숙소를 한 번에.</p><span class="b" style="align-self:flex-start">일정 보기</span></div><i class="im" style="height:150px;margin-right:-24px"></i></div>
+  - kind: show
+    cap: "완전한 대칭. 차분하고 격식 있다. 로그인, 초대장, 완료 화면처럼 하나만 볼 때 맞다."
+    html: |
+      <div class="cr st"><i class="im" style="width:56px;height:56px;border-radius:50%"></i><h5>섬에서 보내는 사흘</h5><p>배편과 숙소를 한 번에.</p><span class="b">일정 보기</span></div>
 ---
+
+## 왜 필요한가
+
+대칭은 가만히 있고 비대칭은 움직인다. 믿음과 격식이 필요하면 대칭이, 이야기와 흐름이 필요하면 비대칭이 어울린다. 어느 쪽이든 한 화면에서 주된 태도는 하나다.
+
+## 이렇게 쓴다
+
+- 웹에서 가장 흔한 절충은 **뼈대는 가지런하게, 주인공만 비켜 놓기**다.
+- 비대칭으로 갈 때는 반대편에 작고 진한 것이나 넉넉한 여백을 두어 균형을 잡는다.
+- 구역을 내려가며 사진과 글의 좌우를 바꾸면 리듬이 생긴다. 다만 세 번쯤까지만.
+
+## 흔한 실수
+
+- 가운데 맞춤이 안전하다고 모든 구역을 가운데로 맞춘다. 긴 페이지가 끝없이 비슷해진다.
+- 거의 대칭인데 조금 어긋났다. 의도가 아니라 실수로 보인다. 확실히 맞추거나 확실히 비킨다.

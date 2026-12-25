@@ -1,5 +1,9 @@
 ---
 import Demo from '../components/Demo.astro';
 import SameData from '../demos/charts/SameData.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="same-data"><SameData /></Demo>
+{show('same-data') && <Demo id="same-data"><SameData /></Demo>}

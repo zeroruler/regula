@@ -3,7 +3,11 @@ import Demo from '../components/Demo.astro';
 import Labels from '../demos/forms/Labels.astro';
 import Validation from '../demos/forms/Validation.astro';
 import Lenient from '../demos/usability/Lenient.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="labels"><Labels /></Demo>
-<Demo id="validation"><Validation /></Demo>
-<Demo id="lenient"><Lenient /></Demo>
+{show('labels') && <Demo id="labels"><Labels /></Demo>}
+{show('validation') && <Demo id="validation"><Validation /></Demo>}
+{show('lenient') && <Demo id="lenient"><Lenient /></Demo>}

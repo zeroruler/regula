@@ -7,7 +7,11 @@ import TypeScale from '../demos/TypeScale.astro';
 
 const korean = (await getCollection('fonts')).sort((a, b) => a.data.order - b.data.order)
   .filter((f) => f.data.script === '한글 · 라틴').map((f) => ({ id: f.id, name: f.data.name, family: f.data.family }));
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="paragraph"><Paragraph fonts={korean} /></Demo>
-<Demo id="numbers"><Numbers /></Demo>
-<Demo id="type-scale"><TypeScale /></Demo>
+{show('paragraph') && <Demo id="paragraph"><Paragraph fonts={korean} /></Demo>}
+{show('numbers') && <Demo id="numbers"><Numbers /></Demo>}
+{show('type-scale') && <Demo id="type-scale"><TypeScale /></Demo>}

@@ -4,7 +4,7 @@ import { patternGroups } from './site';
 import { topics, type Topic } from './topics';
 import { href } from './url';
 
-type Base = { id: string; ref: string; topic: Topic; name: string; en?: string; blurb: string; sub: string; url: string; source: string; refs: string[] };
+type Base = { id: string; ref: string; topic: Topic; name: string; en?: string; blurb: string; sub: string; url: string; source: string; refs: string[]; entry: CollectionEntry<'formulas' | 'patterns' | 'darkpatterns'> };
 export type Item =
   | (Base & { kind: 'formula'; data: CollectionEntry<'formulas'>['data'] })
   | (Base & { kind: 'pattern'; data: CollectionEntry<'patterns'>['data']; level: number })
@@ -36,12 +36,15 @@ export async function allItems(): Promise<Item[]> {
       if (!g?.level) throw new Error(`주제 ${topic.name}: 없는 카테고리 "${c}"`);
       return patterns.filter((p) => p.data.category === c).map((p) => ({ p, level: p.data[g.level!] ?? 0 })).sort((a, b) => a.level - b.level);
     });
-    for (const { p, level } of P) put({ ...common(p.id.split('/').pop()!), kind: 'pattern', ref: `patterns/${p.id}`, name: p.data.name, en: p.data.en, blurb: p.data.use_when, sub: p.data.category, source: p.data.source, refs: p.data.refs, data: p.data, level });
-    for (const f of F) put({ ...common(f.id), kind: 'formula', ref: `formulas/${f.id}`, name: f.data.name, blurb: f.data.meaning, sub: f.data.topic, source: f.data.source, refs: f.data.refs, data: f.data });
-    if (topic.dark) for (const d of [...darks].sort(byOrder)) put({ ...common(d.id), kind: 'dark', ref: `darkpatterns/${d.id}`, name: d.data.name, en: d.data.en, blurb: d.data.trick, sub: '다크 패턴', source: d.data.source, refs: d.data.refs, data: d.data });
+    for (const { p, level } of P) put({ ...common(p.id.split('/').pop()!), kind: 'pattern', ref: `patterns/${p.id}`, name: p.data.name, en: p.data.en, blurb: p.data.use_when, sub: p.data.category, source: p.data.source, refs: p.data.refs, entry: p, data: p.data, level });
+    for (const f of F) put({ ...common(f.id), kind: 'formula', ref: `formulas/${f.id}`, name: f.data.name, blurb: f.data.meaning, sub: f.data.topic, source: f.data.source, refs: f.data.refs, entry: f, data: f.data });
+    if (topic.dark) for (const d of [...darks].sort(byOrder)) put({ ...common(d.id), kind: 'dark', ref: `darkpatterns/${d.id}`, name: d.data.name, en: d.data.en, blurb: d.data.trick, sub: '다크 패턴', source: d.data.source, refs: d.data.refs, entry: d, data: d.data });
   }
   const lost = [...formulas, ...patterns, ...darks].map((x) => x.id.split('/').pop()!).filter((id) => !home.has(id));
   if (lost.length) throw new Error(`어느 주제에도 없는 항목: ${lost.join(', ')} — src/lib/topics.ts에 자리를 정해 주세요`);
+  // 이름과 한 줄만 있는 항목은 도움이 안 된다. 예시 화면과 자세한 설명(본문)이 빠졌으면 빌드를 멈춘다
+  const thin = out.filter((i) => !i.data.examples.length || (i.entry.body ?? '').trim().length < 200).map((i) => i.id);
+  if (thin.length) throw new Error(`예시 화면(examples)이나 설명(본문)이 모자란 항목 ${thin.length}개: ${thin.join(', ')} — 쓰는 법은 CLAUDE.md의 "항목 쓰기"`);
   cache = out;
   return out;
 }

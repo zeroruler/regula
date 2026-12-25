@@ -1,5 +1,9 @@
 ---
 import Demo from '../components/Demo.astro';
 import RowActions from '../demos/gestures/RowActions.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="row-actions"><RowActions /></Demo>
+{show('row-actions') && <Demo id="row-actions"><RowActions /></Demo>}

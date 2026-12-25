@@ -4,11 +4,15 @@ import Hierarchy from '../demos/buttons/Hierarchy.astro';
 import States from '../demos/buttons/States.astro';
 import MenuIcons from '../demos/buttons/MenuIcons.astro';
 import Target from '../demos/usability/Target.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="hierarchy"><Hierarchy /></Demo>
-<Demo id="states"><States /></Demo>
-<Demo id="menu-icons">
+{show('hierarchy') && <Demo id="hierarchy"><Hierarchy /></Demo>}
+{show('states') && <Demo id="states"><States /></Demo>}
+{show('menu-icons') && <Demo id="menu-icons">
   <MenuIcons />
   <p class="rg-note">출처: Instagram @uxwoodytips 릴스(9가지 별명) · 위키백과 「Hamburger button」(햄버거 · 케밥 · 미트볼 · 와플) · Google Material Icons 이름(Apache 2.0). 도너 · 베지 버거 · 계단 · 슬라이더는 릴스 밖에서 별명을 확인하지 못했습니다. 그림은 Regula가 다시 그린 흑백 도형입니다.</p>
-</Demo>
-<Demo id="target"><Target /></Demo>
+</Demo>}
+{show('target') && <Demo id="target"><Target /></Demo>}

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Topic from '../../layouts/Topic.astro';
 import Cite from '../../components/Cite.astro';
 import ItemNotes from '../../components/ItemNotes.astro';
@@ -7,7 +7,10 @@ import Mock from '../../components/Mock.astro';
 import { allItems, relatedTo, rivalOf, screens, type Item } from '../../lib/items';
 import { combosFor } from '../../lib/combos';
 import { patternGroups } from '../../lib/site';
+import { topics } from '../../lib/topics';
 import { href } from '../../lib/url';
+
+const fragments = import.meta.glob<{ default: any }>('../../topics/*.astro', { eager: true });
 
 export async function getStaticPaths() {
   const all = await allItems();
@@ -19,6 +22,14 @@ export async function getStaticPaths() {
   });
 }
 const { item: i, prev, next } = Astro.props as { item: Item; prev?: Item; next?: Item };
+const { Content } = await render(i.entry);
+const hasBody = !!(i.entry.body ?? '').trim();
+const kindName = { good: '○ 이렇게', bad: '✕ 이러면 곤란해요', show: '보기' } as const;
+// 이 항목을 직접 만져 볼 수 있는 실습(다른 주제의 실습일 수도 있다)
+const labs = topics.flatMap((t) => {
+  const only = (t.demos ?? []).filter((d) => d.items?.includes(i.id)).map((d) => d.id);
+  return only.length ? [{ C: fragments[`../../topics/${t.id}.astro`].default, only }] : [];
+});
 const group = i.kind === 'pattern' ? patternGroups.find((g) => g.name === i.sub) : undefined;
 const rival = await rivalOf(i);
 const related = await relatedTo(i.id);
@@ -67,6 +78,31 @@ const refs = (await getCollection('references')).filter((r) => i.refs.includes(r
       )}
     </div>
 
+    {i.data.examples.length > 0 && (
+      <section class="rg-part">
+        <h2>예시 화면</h2>
+        <div class="rg-ex">
+          {i.data.examples.map((x) => (
+            <figure class={x.kind}>
+              <div class="ex" aria-hidden="true" set:html={x.html} />
+              <figcaption><b>{kindName[x.kind]}</b>{x.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+    {hasBody && (
+      <section class="rg-part rg-body">
+        <Content />
+        <p class="rg-note">설명과 예시 화면은 Regula가 쓴 것이고, 근거가 된 글은 아래 "출처"에 있습니다.</p>
+      </section>
+    )}
+    {labs.length > 0 && (
+      <section class="rg-part">
+        <h2>직접 해 보기</h2>
+        {labs.map(({ C, only }) => <C only={only} />)}
+      </section>
+    )}
     {rival && i.kind === 'pattern' && (
       <section class="rg-part">
         <h2>헷갈리는 짝</h2>
@@ -110,3 +146,18 @@ const refs = (await getCollection('references')).filter((r) => i.refs.includes(r
     )}
   </article>
 </Topic>
+
+<script>
+  // 움직이는 예시(.bal · .mv가 든 것)에 재생 단추를 단다
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.rg-ex .ex').forEach((ex) => {
+    if (!ex.querySelector('.bal, .mv')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rg-btn rg-play';
+    b.textContent = still ? '움직임 줄이기가 켜져 있어 멈춘 모습만 보입니다' : '▶ 재생';
+    b.disabled = still;
+    b.addEventListener('click', () => { ex.classList.remove('go'); void ex.offsetWidth; ex.classList.add('go'); });
+    ex.after(b);
+  });
+</script>

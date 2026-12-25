@@ -7,8 +7,12 @@ import Continuity from '../demos/gestalt/Continuity.astro';
 import Closure from '../demos/gestalt/Closure.astro';
 import Weight from '../demos/composition/Weight.astro';
 import Rhythm from '../demos/composition/Rhythm.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="grouping"><Proximity /><Similarity /><CommonRegion /></Demo>
-<Demo id="joining"><Continuity /><Closure /></Demo>
-<Demo id="weight"><Weight /></Demo>
-<Demo id="rhythm"><Rhythm /></Demo>
+{show('grouping') && <Demo id="grouping"><Proximity /><Similarity /><CommonRegion /></Demo>}
+{show('joining') && <Demo id="joining"><Continuity /><Closure /></Demo>}
+{show('weight') && <Demo id="weight"><Weight /></Demo>}
+{show('rhythm') && <Demo id="rhythm"><Rhythm /></Demo>}

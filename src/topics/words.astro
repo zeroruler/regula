@@ -2,6 +2,10 @@
 import Demo from '../components/Demo.astro';
 import ErrorCopy from '../demos/writing/ErrorCopy.astro';
 import ButtonCopy from '../demos/writing/ButtonCopy.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="error-copy"><ErrorCopy /></Demo>
-<Demo id="button-copy"><ButtonCopy /></Demo>
+{show('error-copy') && <Demo id="error-copy"><ErrorCopy /></Demo>}
+{show('button-copy') && <Demo id="button-copy"><ButtonCopy /></Demo>}

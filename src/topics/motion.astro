@@ -2,6 +2,10 @@
 import Demo from '../components/Demo.astro';
 import Curves from '../demos/motion/Curves.astro';
 import Transitions from '../demos/motion/Transitions.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="curves"><Curves /></Demo>
-<Demo id="transitions"><Transitions /></Demo>
+{show('curves') && <Demo id="curves"><Curves /></Demo>}
+{show('transitions') && <Demo id="transitions"><Transitions /></Demo>}

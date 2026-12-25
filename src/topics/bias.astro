@@ -4,8 +4,12 @@ import Frame from '../demos/psychology/Frame.astro';
 import Choices from '../demos/psychology/Choices.astro';
 import Gradient from '../demos/psychology/Gradient.astro';
 import Checkout from '../demos/dark/Checkout.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="framing-lab"><Frame /></Demo>
-<Demo id="choices"><Choices /></Demo>
-<Demo id="coupons"><Gradient /></Demo>
-<Demo id="dark-checkout"><Checkout /></Demo>
+{show('framing-lab') && <Demo id="framing-lab"><Frame /></Demo>}
+{show('choices') && <Demo id="choices"><Choices /></Demo>}
+{show('coupons') && <Demo id="coupons"><Gradient /></Demo>}
+{show('dark-checkout') && <Demo id="dark-checkout"><Checkout /></Demo>}

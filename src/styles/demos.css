@@ -1233,3 +1233,7 @@ article.note .prose p:last-child{margin-bottom:0}
 .gundo{position:absolute;left:6px;right:6px;bottom:9px;font-size:8.5px;text-align:center;border:1.5px solid var(--ink);padding:2px 0;background:var(--surface);outline:2px solid var(--mark);outline-offset:1px}
 .gshk{position:absolute;top:44px;width:12px;height:30px;border:1.5px solid var(--ink-3);border-top:none;border-bottom:none}
 .gshk.l{left:calc(50% - 56px)}.gshk.r{left:calc(50% + 44px)}
+
+/* 그래프 실습 */
+.chlab input[type=range]{accent-color:var(--ink);min-width:0}
+.chlab input[type=checkbox]{accent-color:var(--ink)}

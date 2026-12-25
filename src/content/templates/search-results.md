@@ -25,7 +25,7 @@ states:
   - { key: "filtered", label: "필터 걸림" }
   - { key: "empty", label: "결과 없음" }
 preview_note: "미리보기 안에서 필터를 걸고 풀거나 정렬을 바꿔 볼 수 있어요. 폭이 좁으면 필터가 \"필터\" 버튼 뒤의 판으로 바뀝니다. 상점 이름 · 상품 · 가격은 모두 예시예요."
-uses: [search-field, sort, faceted-filters, applied-filters, filter-chips, no-results, pagination, infinite-scroll]
+uses: [search-field, sort, faceted-filters, applied-filters, filter-chips, no-results, pagination, infinite-scroll, status-message]
 see:
   - { label: "찾기와 거르기 (검색창 · 필터 · 정렬)", path: "topics/find/" }
   - { label: "로딩과 빈 상태 (결과 없음)", path: "topics/wait/" }

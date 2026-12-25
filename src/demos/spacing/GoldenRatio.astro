@@ -49,7 +49,7 @@ const initial = 2;
       path += (i === 0 ? `M${a[0]} ${a[1]}` : '') + ` A${s} ${s} 0 0 1 ${b[0]} ${b[1]}`;
     }
     out += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-    out += `<text x="${(480 - W) / 2}" y="${(300 - h) / 2 - 6}" font-family="Wanted Sans Variable,sans-serif" font-size="11" fill="var(--ink-3)">1 : ${R}</text>`;
+    out += `<text x="${(480 - W) / 2}" y="${(300 - h) / 2 - 6}" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink-3)">1 : ${R}</text>`;
     lab.querySelector('#golden')!.innerHTML = out;
     const rem = 1 / (R - 1);
     lab.querySelector('#ratioReadout')!.innerHTML = `${rem.toFixed(3)}<small>정사각형을 떼고 남은 사각형의 비율</small>`;

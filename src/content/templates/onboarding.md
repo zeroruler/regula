@@ -27,7 +27,7 @@ states:
   - { key: "permission", label: "권한 요청" }
   - { key: "hint", label: "맥락 힌트" }
 preview_note: "소개 카드는 건너뛰기 · 이전 · 다음으로 오가고 저절로 넘어가지 않아요. 권한 요청에서는 허용 / 나중에 / 거절 뒤의 안내를 모두 볼 수 있습니다. 서비스 이름과 기능은 모두 예시예요."
-uses: [coach-mark, stepper, text-button, carousel, active-user, nagging]
+uses: [coach-mark, stepper, text-button, carousel, active-user, nagging, progressive-disclosure]
 see:
   - { label: "로딩과 빈 상태 (첫 사용)", path: "topics/wait/" }
   - { label: "알림 (코치 마크 · 툴팁)", path: "topics/notice/" }

@@ -23,7 +23,7 @@ states:
   - { key: "hidden", label: "추가 비용 숨김 (피할 것)" }
   - { key: "done", label: "결제 완료" }
 preview_note: "\"변경\"을 누르면 그 항목만 고치고 확인 화면으로 돌아와요. \"추가 비용 숨김\"은 피해야 할 화면으로, 마지막에야 배송비가 더해지는 모습을 보여 줍니다. 상점 · 상품 · 금액 · 번호는 모두 예시예요."
-uses: [radio, filled-button, text-input, hidden-costs, sneaking, hidden-subscription, loading-button]
+uses: [radio, filled-button, text-input, hidden-costs, sneaking, hidden-subscription, loading-button, summary-list, button-verb]
 see:
   - { label: "입력 (라벨 · 검증 시점)", path: "topics/input/" }
   - { label: "심리와 다크 패턴 (숨은 비용 · 미리 선택 · 숨은 정기결제)", path: "topics/bias/" }

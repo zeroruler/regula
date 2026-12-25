@@ -57,7 +57,7 @@ const fit = measured?.fit && measured.url === r.url ? measured : undefined;
 const showFrame = Boolean(r.embed && r.url && !snapshot);
 ---
 <Base title={`${r.title} · Regula`} description={r.summary} section="lib">
-  <article class="refdoc rg-page">
+  <article class="refdoc">
     <header class="ref ref-head" data-k={reference.id}>
       <p class="rg-crumb"><a href={href('library/')}>자료실</a> · {r.group}</p>
       <h1>{r.title}</h1>
@@ -111,7 +111,7 @@ const showFrame = Boolean(r.embed && r.url && !snapshot);
       ) : r.url && r.noembed === 'terms' ? (
         <p class="blocked">이 사이트는 이용 약관이 콘텐츠를 다른 곳에 옮기거나 보여 주는 것을 막고 있어, 미리보기 없이 링크만 둬요. <a href={r.url} target="_blank" rel="noopener">원본 새 탭에서 열기 ↗</a></p>
       ) : r.url ? (
-        <p class="blocked">이 사이트는 다른 페이지 안에서 열리지 않도록 막아 두었어요. <a href={r.url} target="_blank" rel="noopener">원본 새 탭에서 열기 ↗</a></p>
+        <p class="blocked">미리보기 없이 링크로만 둔 자료예요. <a href={r.url} target="_blank" rel="noopener">원본 새 탭에서 열기 ↗</a></p>
       ) : (
         <p class="blocked">책이라 온라인 원문이 없어요. 위 정리는 요약이니 자세한 내용은 책에서 확인해 주세요.</p>
       )}

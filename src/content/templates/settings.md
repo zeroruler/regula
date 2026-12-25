@@ -22,7 +22,7 @@ states:
   - { key: "saved", label: "바로 적용" }
   - { key: "delete", label: "계정 삭제 확인" }
 preview_note: "미리보기 안에서 스위치를 직접 눌러 볼 수 있어요. 누르면 바로 적용되고, 광고성 정보 스위치는 처리 결과가 그 아래 나옵니다. 계정 삭제를 누르면 확인 대화상자가 열립니다."
-uses: [switch, list, common-region, destructive-button, modal, default-effect, confirmshaming, roach-motel]
+uses: [switch, list, common-region, destructive-button, modal, default-effect, confirmshaming, roach-motel, alignment]
 see:
   - { label: "입력 (스위치 · 체크박스)", path: "topics/input/" }
   - { label: "버튼 (위험 버튼)", path: "topics/button/" }

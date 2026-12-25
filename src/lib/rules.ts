@@ -30,8 +30,8 @@ export const ruleTables: RuleTable[] = [
   ] },
   // 문구 규칙. 출처가 있는 것만 적는다. 예시는 Regula가 지은 것.
   { key: 'writing', name: '문구', rules: [
-    { s: '오류', rule: '무엇이 잘못됐는지와 어떻게 고칠지를 쉬운 말로. 코드와 판정어("올바르지 않음") 대신', ex: '이메일 주소에 @가 빠졌어요. name@example.com처럼 써 주세요.', src: 'Jakob Nielsen, 「Error-Message Guidelines」 (NN/g) · GOV.UK Design System Error message' },
-    { s: '오류', rule: '사용자를 탓하지 않는다. 시스템의 일이면 시스템이 주어', ex: '지금 저장하지 못했어요.', src: 'Jakob Nielsen, 「Error-Message Guidelines」 (NN/g)' },
+    { s: '오류', rule: '무엇이 잘못됐는지와 어떻게 고칠지를 쉬운 말로. 코드와 판정어("올바르지 않음") 대신', ex: '이메일 주소에 @가 빠졌어요. name@example.com처럼 써 주세요.', src: 'Tim Neusesser · Evan Sunwall, 「Error-Message Guidelines」 (NN/g, 2023) · GOV.UK Design System Error message' },
+    { s: '오류', rule: '사용자를 탓하지 않는다. 시스템의 일이면 시스템이 주어', ex: '지금 저장하지 못했어요.', src: 'Tim Neusesser · Evan Sunwall, 「Error-Message Guidelines」 (NN/g, 2023)' },
     { s: '오류', rule: '고칠 방법을 제안한다', ex: '두 글자 이상 더 써 주세요.', src: 'WCAG 2.2 3.3.3 Error Suggestion' },
     { s: '버튼', rule: '"확인" 대신 누르면 일어나는 일을 동사로', ex: '삭제 · 계속 쓰기 · 해지하기', src: 'Apple HIG Alerts' },
     { s: '링크', rule: '"여기"나 "더 보기"만 쓰지 않고 목적지를 말한다', ex: '환불 규정 보기', src: 'WCAG 2.2 2.4.4 Link Purpose (In Context)' },
@@ -129,7 +129,7 @@ export const ruleTables: RuleTable[] = [
     { s: '확대', rule: '글자를 200%까지 키워도 내용과 기능을 잃지 않게 — 크기는 px로 못 박지 않는다', src: 'WCAG 2.2 1.4.4 Resize Text (AA)' },
     { s: '대비', rule: '본문 4.5:1, 큰 글자 3:1 이상', src: 'WCAG 2.2 1.4.3 Contrast (Minimum) (AA)' },
     { s: '숫자', rule: '표 · 금액 · 시계처럼 세로로 줄 서는 숫자는 고정폭 숫자로', src: 'W3C CSS Fonts Module Level 4 (font-variant-numeric: tabular-nums)' },
-    { s: '서체 수', rule: '역할(본문 · 제목 · 숫자/코드)마다 하나씩, 양식 하나에 2–3개', src: 'Cordovan · Chamomile · Terrazzo의 공통점 (DESIGN.md). Regula 자체는 v1.0부터 서체 하나를 굵기로 나눠 쓴다' },
+    { s: '서체 수', rule: '역할(본문 · 제목 · 숫자/코드)마다 하나씩, 양식 하나에 2–3개', src: 'Regula 양식 4개의 공통점 (DESIGN.md)' },
     { s: '라이선스', rule: '여기 서체는 모두 SIL OFL — 상업적 사용 · 수정 · 재배포는 되고, 서체만 따로 파는 것은 안 된다', src: 'SIL Open Font License 1.1' },
     { s: '글자 이미지', rule: '글자를 그림으로 넣지 않는다. 그림 속 글자는 크기 · 색 · 서체 · 행간을 사용자가 바꿀 수 없다. 로고처럼 그 모양이 꼭 필요한 것만 예외', src: 'WCAG 2.2 1.4.5 Images of Text (AA) · Understanding Images of Text' },
   ] },

@@ -27,7 +27,7 @@ states:
   - { key: "wide", label: "줄 길이 제한 없음" }
   - { key: "breakall", label: "글자 단위 줄바꿈" }
 preview_note: "\"간격 늘림\"은 WCAG 1.4.12의 값(행간 1.5배, 문단 간격 2배, 자간 0.12em, 단어 간격 0.16em)을 덮어씌운 화면이에요. 이 값에서도 글이 잘리거나 겹치지 않아야 합니다. \"줄 길이 제한 없음\"과 \"글자 단위 줄바꿈\"은 피할 화면이라 넓은 화면에서 봐야 차이가 잘 보여요."
-uses: [line-length, line-height, type-hierarchy, headings, text-alternative, reflow]
+uses: [line-length, line-height, type-hierarchy, headings, text-alternative, reflow, left-align, korean-line-break, paragraph-spacing, front-loading, table-of-contents]
 see:
   - { label: "글자 (줄 길이 · 행간 실습)", path: "topics/type/" }
   - { label: "문구 (UX 라이팅)", path: "topics/words/" }

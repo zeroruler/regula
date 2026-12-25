@@ -22,7 +22,7 @@ states:
   - { key: "problem", label: "서비스 문제" }
   - { key: "unavailable", label: "서비스 중단" }
 preview_note: "세 가지 오류를 서로 다른 화면으로 나눴어요. 서비스 문제 화면에서 \"저장됨 / 저장 안 됨\"을 바꿔 볼 수 있습니다. 서비스 이름 · 날짜 · 전화번호는 모두 예시예요."
-uses: [error-state, search-field, breadcrumbs]
+uses: [error-state, search-field, breadcrumbs, error-text, plain-language]
 see:
   - { label: "문구 (쉬운 말 · 탓하지 않기)", path: "topics/words/" }
   - { label: "로딩과 빈 상태 (다음 행동 주기)", path: "topics/wait/" }

@@ -1,12 +1,12 @@
 ---
 // v0.9까지의 주소를 새 주소로 넘긴다(표: src/lib/routes.ts). 정적 호스팅이라 서버 대신 페이지가 넘기고, #까지 살리려고 스크립트를 쓴다.
 import { getCollection } from 'astro:content';
-import { moved } from '../lib/routes';
+import { merged, moved } from '../lib/routes';
 import { href } from '../lib/url';
 
 export async function getStaticPaths() {
   const tpl = Object.fromEntries((await getCollection('templates')).map((t) => [`templates/${t.id}/`, `${t.data.kind === '페이지 양식' ? 'screens' : 'systems'}/${t.id}/`]));
-  return Object.entries({ ...moved, ...tpl }).map(([from, to]) => ({ params: { old: from.replace(/\/$/, '') }, props: { to } }));
+  return Object.entries({ ...moved, ...tpl, 'references/awesome-ds-klaufel/': 'library/?kind=repo', 'references/awesome-ds-cvega/': 'library/?kind=repo', 'references/steve-schoger/': 'references/refactoring-ui/' }).map(([from, to]) => ({ params: { old: from.replace(/\/$/, '') }, props: { to } }));
 }
 const { to } = Astro.props as { to: string };
 const target = href(to);
@@ -19,13 +19,13 @@ const target = href(to);
 <meta name="robots" content="noindex">
 <title>주소가 바뀌었어요 · Regula</title>
 <link rel="canonical" href={target}>
-<script is:inline define:vars={{ target, items: href('items/'), palettes: href('palettes/') }}>
+<script is:inline define:vars={{ target, items: href('items/'), palettes: href('palettes/'), merged: Object.fromEntries(Object.entries(merged).map(([k, v]) => [k, href(v)])) }}>
   // 항목을 가리키던 주소는 그 항목으로, 색 견본은 견본 페이지로, 나머지는 주제 페이지의 같은 자리로
   const hash = decodeURIComponent(location.hash.slice(1));
   const item = hash.match(/^[fpd]-([a-z0-9-]+)$/);
   const pal = hash.match(/^pal-([a-z0-9-]+)$/);
   const q = new URLSearchParams(location.search).get('q');
-  location.replace(item ? `${items}${item[1]}/` : pal ? `${palettes}${pal[1]}/` : `${target}${q ? `?q=${encodeURIComponent(q)}` : ''}${/^(combo|font|rule)/.test(hash) ? `#${hash}` : ''}`);
+  location.replace(item && merged[item[1]] ? merged[item[1]] : item ? `${items}${item[1]}/` : pal ? `${palettes}${pal[1]}/` : `${target}${q ? `?q=${encodeURIComponent(q)}` : ''}${/^(combo|font|rule)/.test(hash) ? `#${hash}` : ''}`);
 </script>
 <noscript><meta http-equiv="refresh" content={`0;url=${target}`}></noscript>
 </head>

@@ -22,7 +22,7 @@ states:
   - { key: "loading", label: "불러오는 중" }
   - { key: "empty", label: "데이터 없음" }
 preview_note: "미리보기 안에서 기간을 바꿔 볼 수 있어요. 그래프 아래 \"표로 보기\"를 열면 같은 데이터가 표로 나옵니다. 숫자는 모두 예시 데이터예요."
-uses: [data-table, skeleton, first-use, non-text-contrast, use-of-color, type-hierarchy, proximity]
+uses: [data-table, skeleton, first-use, non-text-contrast, use-of-color, type-hierarchy, proximity, big-number, line-chart, bar-chart, chart-title, direct-label, tabular-nums]
 see:
   - { label: "로딩과 빈 상태 (스켈레톤 · 첫 사용)", path: "topics/wait/" }
   - { label: "글자 (고정폭 숫자)", path: "topics/type/" }

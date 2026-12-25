@@ -14,7 +14,7 @@ const chipText = (hex: string) => (contrast(hexToRgb(hex), [255, 255, 255]) >= c
 const gh = `https://github.com/${dmSource.repo}/blob/${dmSource.commit}/design-md/${d.slug}/DESIGN.md`;
 ---
 <Base title={`${d.name} DESIGN.md · Regula`} description={d.blurb || `${d.name}의 디자인 언어를 정리한 DESIGN.md`} section="lib">
-  <article class="refdoc dmdoc rg-page">
+  <article class="refdoc dmdoc">
     <header class="ref-head">
       <p class="rg-crumb"><a href={href('library/?kind=site')}>자료실</a> · 사이트 DESIGN.md · {d.category}</p>
       <h1>{d.name}</h1>

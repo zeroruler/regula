@@ -21,7 +21,7 @@ const ratioText = (r: number) => (Math.floor(r * 100) / 100).toFixed(2);
 const chipText = (hex: string) => (contrast(hexToRgb(hex), [255, 255, 255]) >= contrast(hexToRgb(hex), [0, 0, 0]) ? '#FFFFFF' : '#000000');
 ---
 <Base title={`${d.name} · Regula`} description={d.summary} section="lib">
-  <article class="rg-page">
+  <article>
     <p class="rg-crumb"><a href={href('library/?kind=color')}>자료실</a> · 색 견본</p>
     <h1>{d.name}</h1>
     <p class="rg-line">{d.summary}</p>

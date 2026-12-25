@@ -9,7 +9,7 @@ states:
   - { key: "error", label: "형식 오류" }
   - { key: "fail", label: "계정 오류" }
 preview_note: "미리보기 안에서 직접 입력해 볼 수 있어요. 빈 칸으로 로그인을 누르면 제출 시점 검사가 동작합니다."
-uses: [text-input, filled-button, inline-error, loading-button, postels-law]
+uses: [text-input, filled-button, inline-error, loading-button, postels-law, password-input, link]
 see:
   - { label: "입력", path: "topics/input/" }
   - { label: "문구", path: "topics/words/" }

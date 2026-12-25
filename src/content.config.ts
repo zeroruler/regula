@@ -9,7 +9,7 @@ const formulas = defineCollection({
     name: z.string(),
     order: z.number(),
     // 공식의 묶음. 어느 주제 페이지에 놓이는지는 src/lib/topics.ts가 정한다
-    topic: z.enum(['비율과 간격', '타이포그래피', '색', '게슈탈트', '조형', '그리드', '사용성과 접근성', '심리와 편향', '움직임', '비주얼 스타일', '좋은 디자인']),
+    topic: z.enum(['비율과 간격', '타이포그래피', '색', '게슈탈트', '조형', '그리드', '사용성과 접근성', '심리와 편향', '움직임', '비주얼 스타일', '좋은 디자인', '시선', '아이콘과 이미지', '속도', '문구', '그래프']),
     equation: z.string(),
     meaning: z.string(),
     source: z.string().min(1),
@@ -27,7 +27,7 @@ const patterns = defineCollection({
     name: z.string(),
     en: z.string(),
     category: z.string(),
-    // 카테고리마다 1–9 눈금 하나로 정렬한다. 알림은 방해 정도, 버튼은 시각적 무게, 입력은 입력 수고, 내비게이션은 다루는 범위, 로딩은 기다리는 시간, 빈 상태는 막힌 정도, 제스처는 알아채기 어려운 정도, AI 화면은 대화의 시점, 화면 구성은 가려진 정도, 찾기와 거르기는 둘러보는 정도, 키보드와 구조는 화면에 보이는 정도 (src/lib/site.ts patternGroups)
+    // 카테고리마다 1–9 눈금 하나로 정렬한다. 알림은 방해 정도, 버튼은 시각적 무게, 입력은 입력 수고, 내비게이션은 다루는 범위, 로딩은 기다리는 시간, 빈 상태는 막힌 정도, 제스처는 알아채기 어려운 정도, AI 화면은 대화의 시점, 화면 구성은 가려진 정도, 찾기와 거르기는 둘러보는 정도, 키보드와 구조는 화면에 보이는 정도, 그래프는 어림해서 읽는 정도 (src/lib/site.ts patternGroups)
     intrusiveness: z.number().int().min(1).max(9).optional(),
     emphasis: z.number().int().min(1).max(9).optional(),
     effort: z.number().int().min(1).max(9).optional(),
@@ -43,6 +43,8 @@ const patterns = defineCollection({
     browse: z.number().int().min(1).max(9).optional(),
     // 키보드와 구조: 화면에 보이는 정도(코드에만 있음 → 늘 보임)
     shown: z.number().int().min(1).max(9).optional(),
+    // 그래프: 어림해서 읽는 정도(값을 정확히 읽음 → 많고 적음만 느낌)
+    read: z.number().int().min(1).max(9).optional(),
     use_when: z.string(),
     avoid_when: z.string(),
     // 알림
@@ -92,8 +94,7 @@ const fonts = defineCollection({
     maker: z.string(),
     license: z.string(),
     weights: z.string(),
-    // 썼음: 예전 판의 양식에 썼고 지금은 쓰지 않음
-    status: z.enum(['쓰는 중', '썼음', '눈여겨봄']),
+    status: z.enum(['쓰는 중', '눈여겨봄']),
     used_in: z.array(z.object({ template: z.string(), role: z.string() })).default([]),
     traits: z.string(),
     url: z.url(),

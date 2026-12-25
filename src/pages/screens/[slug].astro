@@ -19,7 +19,7 @@ const themes = await loadThemes();
 const used = await Promise.all(s.uses.map(item));
 ---
 <Base title={`${s.name} · Regula`} description={s.concept} section="screen">
-  <article class="rg-page">
+  <article>
     <p class="rg-crumb"><a href={href('screens/')}>화면</a></p>
     <h1>{s.name}</h1>
     <p class="rg-line">{s.concept}</p>

@@ -3,7 +3,7 @@ export const version = 'v1.0';
 
 export type SectionKey = 'topic' | 'screen' | 'tool' | 'lib';
 export const nav: { key: SectionKey; title: string; path: string; blurb: string }[] = [
-  { key: 'topic', title: '주제', path: '', blurb: '원리와 패턴을 주제 20곳에 모은 전체 색인' },
+  { key: 'topic', title: '전체 색인', path: '', blurb: '원리와 패턴을 주제 20곳에 모은 전체 색인' },
   { key: 'screen', title: '화면', path: 'screens/', blurb: '로그인 · 결제 · 대시보드 같은 화면의 구성과 규칙' },
   { key: 'tool', title: '도구', path: 'tools/', blurb: '디자인 파일 만들기, 타입 스케일 · 명도 대비 · 간격 계산' },
   { key: 'lib', title: '자료실', path: 'library/', blurb: '책 · 디자인 시스템 · 서체 · 색 견본 · 사이트 DESIGN.md' },
@@ -12,7 +12,7 @@ export const nav: { key: SectionKey; title: string; path: string; blurb: string 
 // 패턴 카테고리. level은 카드를 줄 세우는 1–9 값의 필드, cols는 항목 페이지와 비교표에 보이는 그 카테고리만의 칸.
 // 어느 주제에 놓이는지는 src/lib/topics.ts의 categories.
 export const patternGroups: {
-  id: string; name: string; level: 'intrusiveness' | 'emphasis' | 'effort' | 'scope' | 'wait' | 'block' | 'discover' | 'stage' | 'hide' | 'browse' | 'shown'; levelName: string;
+  id: string; name: string; level: 'intrusiveness' | 'emphasis' | 'effort' | 'scope' | 'wait' | 'block' | 'discover' | 'stage' | 'hide' | 'browse' | 'shown' | 'read'; levelName: string;
   title: string; intro: string; ends: [string, string]; cols: { h: string; k: 'dismiss' | 'actions' | 'per_view' | 'fits' }[];
 }[] = [
   {
@@ -86,6 +86,13 @@ export const patternGroups: {
     cols: [{ h: '확인하는 법', k: 'fits' }],
   },
   {
+    id: 'chart', name: '그래프', level: 'read', levelName: '어림해서 읽는 정도',
+    title: '값을 그림으로 보이는 방법',
+    intro: '눈으로 값을 얼마나 정확히 읽을 수 있는지 순으로 놓았습니다. 왼쪽은 숫자와 위치 · 길이로 정확히 읽고, 오른쪽은 각도 · 넓이 · 진하기라 많고 적음만 느껴집니다. 길이 · 넓이 · 진하기의 순서는 Cleveland와 McGill의 실험을 따랐고, 숫자 카드와 스파크라인의 자리는 Regula가 정했습니다.',
+    ends: ['값을 정확히 읽음', '많고 적음만 느낌'],
+    cols: [{ h: '알맞은 양', k: 'fits' }],
+  },
+  {
     id: 'ai', name: 'AI 화면', level: 'stage', levelName: '대화의 시점',
     title: 'AI와 주고받는 화면',
     intro: '챗봇·AI 도우미 화면의 요소를 대화에서 쓰이는 시점 순으로 놓았습니다. 왼쪽은 묻기 전에 무엇을 할 수 있는지 알려 주고, 가운데는 기다리는 동안 무슨 일이 일어나는지, 오른쪽은 받은 답을 믿고 고치는 법을 줍니다.',
@@ -96,7 +103,8 @@ export const patternGroups: {
 
 // 작업 기록 — 위가 최신
 export const log: { date: string; text: string }[] = [
-  { date: '2026-12-25', text: 'v1.0 — 구조와 디자인을 새로 짬. 자료의 종류(공식 · 패턴 · 도구 · 양식)로 나누던 것을 주제 20곳으로 묶고, 공식 · 패턴 · 다크 패턴 201개가 저마다 자기 페이지를 갖게 함(/items/). 두 번 실리던 공식 목록과 긴 찾기 페이지를 없애고, 홈을 전체 색인으로, 찾기를 어디서나 여는 창(/ 키)으로 바꿈. 메뉴는 주제 · 화면 · 도구 · 자료실 네 개. 화면(페이지 양식)마다 쓰인 항목을 적어 양쪽으로 잇고, 레퍼런스 · 서체 · 색 견본 · 사이트 DESIGN.md를 자료실 한 목록으로 모음. 옛 주소는 항목 위치(#)까지 새 주소로 넘김. 디자인은 노란 자를 앞세워 새로 그리고 서체를 원티드 산스 하나로.' },
+  { date: '2026-12-25', text: '보충과 정리. 주제 "아이콘과 이미지" · "그래프"를 새로 만들고, 글자 · 색 · 입력 · 문구 · 속도(LCP · INP · CLS)를 채워 항목 69개를 더함(항목 265개). 원문은 하나씩 읽고 확인(출처 39차). 그래프 실습 "같은 숫자, 다른 그림". 레퍼런스에 Practical Typography · Fundamentals of Data Visualization · web.dev · klreq · ARIA APG. 겹치거나 웹과 먼 항목 5개와 레퍼런스 3개, 출처 기록의 파일 작성법은 뺌. 오류 문구 규칙의 저자를 바로잡음(Tim Neusesser · Evan Sunwall).' },
+  { date: '2026-12-25', text: 'v1.0 — 구조를 새로 짬. 디자인의 느낌(눈금 띠 · 함렛 · 형광펜 · 가는 선)은 그대로. 자료의 종류(공식 · 패턴 · 도구 · 양식)로 나누던 것을 주제로 묶고, 공식 · 패턴 · 다크 패턴 하나하나가 저마다 자기 페이지를 갖게 함(/items/). 두 번 실리던 공식 목록과 긴 찾기 페이지를 없애고, 홈을 전체 색인으로, 찾기를 어디서나 여는 창(/ 키)으로 바꿈. 왼쪽 목차는 모든 페이지에서 같음. 화면(페이지 양식)마다 쓰인 항목을 적어 양쪽으로 잇고, 레퍼런스 · 서체 · 색 견본 · 사이트 DESIGN.md를 자료실 한 목록으로 모음. 옛 주소는 항목 위치(#)까지 새 주소로 넘김.' },
   { date: '2026-11-04', text: 'UI 패턴 › 로딩과 빈 상태에 "인디케이터 이름" 섹션 추가. 로딩 막대처럼 생긴 9가지(프로그레스 바 · 스텝 · 페이지 · 스토리 바 · 스크롤 진행 바 · 원형 진행률 · 강도 표시기 · 탭 · 홈 인디케이터)를 흑백 도형으로 다시 그리고, 무엇을 말하는지 — 얼마나 됐나(progressbar) · 지금 어디인가(aria-current · aria-selected) · 값이 얼마인가(meter) · 어떻게 움직이나(OS가 그림) — 로 나눠 Regula에서 다룬 패턴으로 이음. 이름은 Apple HIG · UIKit · Material 3 · IBM Carbon · W3C APG · OWASP · MDN으로 확인했고, 스토리 바 · 스크롤 진행 바는 릴스 밖 출처를 찾지 못했다고 표시(출처 38차).' },
   { date: '2026-11-03', text: '사이트맵(/sitemap/)을 추가하고 사이드바 맨 아래 구석에 링크를 둠(내비게이션 밖, §12). 섹션마다 하위 페이지와 항목 수를 콘텐츠에서 바로 세어 보여 주고, 출처 줄이 레퍼런스 원문으로 모였다가 원문 쪽 "Regula에서"로 되돌아오는 흐름과, 공식 · 패턴 · 양식 · 색 · 도구 · 출처 기록 · 찾기가 서로 어디로 이어지는지 표로 정리. UI 패턴 소개 문구에 빠져 있던 "키보드와 구조"도 넣음.' },
   { date: '2026-11-03', text: 'UI 패턴 "영상과 소리"를 되돌림. 남은 WCAG 영상 · 음성 기준(1.2.1–1.2.5: 자막 · 음성 해설 · 대본)을 채우려고 만들었지만, 영상을 만드는 쪽의 일이라 웹디자인 아카이브 범위에 맞지 않아서. 1.4.2 자동 재생 소리는 랜딩 페이지 양식 규칙에 그대로 있음(출처 37차). WCAG A · AA 55개 중 Regula가 다루는 것은 50개.' },
@@ -171,6 +179,3 @@ export const log: { date: string; text: string }[] = [
   { date: '2026-10-30', text: 'v0.1 시작. 황금비·타입 스케일·간격·대비 공식, 알림 패턴 9가지, Cordovan 양식, 레퍼런스 목록 정리.' },
 ];
 
-export const next = [
-  { when: '다음', text: '미정 — 정보 아카이브 방향에 맞는 다음 주제 고르기' },
-];

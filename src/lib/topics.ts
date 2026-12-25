@@ -59,18 +59,23 @@ export const topics: Topic[] = [
   },
   {
     id: 'form', group: 'look', name: '형태와 배치', line: '눈은 묶어서 보고, 무거운 것부터 본다',
-    formulaTopics: ['게슈탈트', '조형'],
+    formulaTopics: ['게슈탈트', '시선', '조형'],
     leads: [
       { sub: '게슈탈트', html: '사람은 요소를 하나씩 세지 않고 묶음과 형태로 먼저 읽습니다. 1920년대 Wertheimer가 정리한 근접성 · 유사성 · 연속성 · 폐합에, 1992년 Palmer가 공통 영역을, 1994년 Palmer와 Rock이 균일 연결성을 더했어요. 여백을 얼마나 둘지, 상자를 칠지 말지 정할 때의 기준입니다.' },
-      { sub: '조형', html: '크기, 여백, 무게, 결, 형태, 반복. 화면 위 요소의 생김새로 시선의 순서를 정하는 원리입니다. 에이핫의 <a href="{base}references/design-gugudan/">『디자인 구구단』</a>이 나눈 순서를 따라 공식으로 옮겼어요. 책은 그래픽과 사진 중심이라 항목마다 "웹에서" 한 줄을 붙였고, 이 줄은 책의 내용이 아니라 Regula가 붙인 적용 예입니다.' },
+      { sub: '시선', html: '화면에 놓인 자리가 읽히는 순서를 바꿉니다. 사람들이 실제로 어디를 보는지 잰 결과와, 눈이 따라갈 선을 만드는 법이에요.' },
+      { sub: '조형', html: '크기, 여백, 무게, 결, 형태, 반복. 화면 위 요소의 생김새로 시선의 순서를 정하는 원리입니다. 에이핫의 <a href="{base}references/design-gugudan/">『디자인 구구단』</a>에서 웹 화면에 쓸 수 있는 것을 골라 공식으로 옮겼어요. 책은 그래픽과 사진 중심이라 항목마다 "웹에서" 한 줄을 붙였고, 이 줄은 책의 내용이 아니라 Regula가 붙인 적용 예입니다.' },
     ],
     demos: [
       { id: 'grouping', name: '무엇이 한 묶음으로 보이는가', text: '간격, 생김새, 테두리. 세 가지 모두 묶음을 만듭니다. 서로 부딪치면 대개 테두리가 가장 세고, 그다음이 간격이에요. 그래서 상자는 간격으로 안 될 때만 꺼냅니다.' },
       { id: 'joining', name: '끊긴 곳은 눈이 잇는다', text: '선이 가려지거나 윤곽이 끊겨도 가장 단순한 형태로 이어 봅니다. 덕분에 덜 그려도 되지만, 정렬이 어긋나면 그만큼 쉽게 들킵니다.' },
       { id: 'weight', name: '크기만이 무게는 아니다', text: '시선은 무거운 것에서 가벼운 것으로 흐릅니다. 크기, 색, 결을 따로 바꿔 보면 서로 상쇄되기도 하고 겹쳐 쌓이기도 해요.' },
       { id: 'rhythm', name: '반복 속의 한 가지 변화', text: '같은 것을 되풀이하면 질서가 생기고, 그 안에서 속성 하나만 규칙적으로 바꾸면 흐름이 생깁니다. 여럿을 동시에 바꾸면 반복이 사라져요.' },
-      { id: 'gugudan', name: '『디자인 구구단』 9단이 놓인 곳', text: '4단 색과 9단 서체는 색 · 글자 주제에 있습니다.' },
     ],
+  },
+  {
+    id: 'image', group: 'look', name: '아이콘과 이미지', line: '알려 주는 것이 없으면 뺀다',
+    formulaTopics: ['아이콘과 이미지'],
+    leads: [{ html: '그림은 글자보다 먼저 눈에 띄지만, 뜻이 없으면 건너뛰고 무거우면 화면을 늦춥니다. 앞쪽은 무엇을 고를지, 뒤쪽은 어떻게 가볍고 흔들림 없이 띄울지입니다. 화면 낭독기에 읽히는 글은 <a href="{base}items/text-alternative/">대체 텍스트</a>에 있어요.' }],
   },
   {
     id: 'motion', group: 'look', name: '움직임', line: '부드럽게 말고, 이름으로',
@@ -142,7 +147,7 @@ export const topics: Topic[] = [
   },
   {
     id: 'wait', group: 'parts', name: '로딩과 빈 상태', line: '걸리는 시간이 표시를 고른다',
-    categories: ['로딩', '빈 상태'], formulas: ['response-time'], rules: ['states'],
+    categories: ['로딩', '빈 상태'], formulaTopics: ['속도'], formulas: ['response-time'], rules: ['states'],
     leads: [{ html: '화면이 기다리는 중이거나 보여 줄 것이 없을 때, 사람들은 고장 났는지부터 의심합니다. 기다림은 시간에 맞는 표시로, 빈 화면은 이유와 다음 행동으로 채웁니다.' }],
     demos: [
       { id: 'waiting', name: '걸리는 시간에 맞는 표시', text: '시간을 정하고 표시를 골라 직접 불러와 보세요. 0.3초에 스피너를 띄우면 번쩍이고, 20초에 스피너만 돌리면 멈춘 것 같습니다.' },
@@ -159,6 +164,14 @@ export const topics: Topic[] = [
     ],
   },
   {
+    id: 'chart', group: 'parts', name: '그래프', line: '견줄 값일수록 위치와 길이로',
+    categories: ['그래프'], formulaTopics: ['그래프'],
+    leads: [{ html: '그래프는 꾸밈이 아니라 견주는 도구입니다. 무엇을 견주려는지부터 정하면 종류가 따라와요. 값을 하나씩 읽어야 하면 그래프 대신 <a href="{base}items/data-table/">표</a>를 씁니다.' }],
+    demos: [
+      { id: 'same-data', name: '같은 숫자, 다른 그림', text: '다섯 값을 막대, 원, 진하기로 바꿔 그려 봅니다. 가장 큰 것과 두 번째를 얼마나 빨리 짚을 수 있는지 견줘 보세요. 막대에서는 축을 0이 아닌 곳에서 시작해 볼 수도 있습니다.' },
+    ],
+  },
+  {
     id: 'ai', group: 'parts', name: 'AI 화면', line: '기다림을 보여 주고, 근거를 열어 준다',
     categories: ['AI 화면'], rules: ['ai'],
     leads: [{ html: 'AI의 답은 늦게 오고, 가끔 틀립니다. 그래서 AI 화면의 요소는 대부분 두 가지 일을 해요. 기다리는 동안 무슨 일이 일어나는지 보여 주고, 받은 답을 확인하고 고칠 길을 줍니다. 특정 서비스의 화면이 아니라 흔히 쓰이는 요소를 흑백으로 다시 그렸습니다.' }],
@@ -168,7 +181,7 @@ export const topics: Topic[] = [
   },
   {
     id: 'mind', group: 'people', name: '기억과 판단', line: '덜 외우게, 덜 고르게',
-    formulas: ['fitts-law', 'hicks-law', 'millers-law', 'jakobs-law', 'teslers-law', 'cognitive-load', 'mental-model', 'active-user'],
+    formulas: ['fitts-law', 'hicks-law', 'millers-law', 'jakobs-law', 'teslers-law', 'cognitive-load', 'mental-model', 'active-user', 'recognition-recall', 'progressive-disclosure', 'usability-heuristics'],
     leads: [{ html: '사람이 한 번에 기억하고, 고르고, 익히는 데에는 한계가 있습니다. <a href="{base}references/laws-of-ux/">Laws of UX</a>가 모은 법칙을 원문으로 확인해 옮겼어요. 기다림의 한계는 <a href="{base}items/response-time/">응답 시간 한계</a>에, 형식을 너그럽게 받는 법은 <a href="{base}items/postels-law/">포스텔의 법칙</a>에 있습니다.' }],
   },
   {
@@ -187,7 +200,7 @@ export const topics: Topic[] = [
   },
   {
     id: 'access', group: 'people', name: '접근성', line: '마우스 없이, 보지 않고도 쓰게',
-    categories: ['키보드와 구조'], formulas: ['focus-visible', 'focus-not-obscured', 'focus-order', 'text-alternative'], rules: ['keyboard'],
+    categories: ['키보드와 구조'], formulas: ['focus-visible', 'focus-not-obscured', 'focus-order', 'text-alternative', 'status-message'], rules: ['keyboard'],
     leads: [{ html: '손이 떨리는 사람, 키보드로만 움직이는 사람, 화면을 크게 키워 보는 사람, 화면 낭독기로 듣는 사람도 같은 화면을 씁니다. 여기 장치들은 대부분 눈에 잘 안 보여서, 빠뜨려도 마우스로 확인할 때는 티가 나지 않아요. 기준은 <a href="{base}references/wcag-22/">WCAG 2.2</a>의 성공 기준 번호와 수준(A · AA · AAA)으로 적었고, 보통 AA까지를 목표로 삼습니다. 모달 자체를 언제 쓸지는 <a href="{base}items/modal/">모달</a>에 있어요.' }],
     demos: [
       { id: 'tab-count', name: '본문 첫 버튼까지 몇 번 누르나', text: '건너뛰기 링크와 서식 도구의 이동 방식을 바꿔 보세요. 같은 페이지인데 "주문하기"까지 눌러야 하는 키의 수가 13번에서 3번까지 달라집니다.' },
@@ -196,7 +209,7 @@ export const topics: Topic[] = [
   },
   {
     id: 'words', group: 'people', name: '문구', line: '확인 말고 동사, 판정 말고 안내',
-    rules: ['writing'],
+    formulaTopics: ['문구'], rules: ['writing'],
     leads: [{ html: '컴포넌트를 잘 골라도 그 안의 말이 막혀 있으면 사람은 멈춥니다. 오류 문구는 다음에 할 일을, 버튼 문구는 누르면 일어날 일을 말하게 고쳐 봅니다. 예시 문장은 Regula가 지은 것이에요.' }],
     demos: [
       { id: 'error-copy', name: '오류 문구를 사람의 말로', text: '상황을 하나 고르고 기준을 하나씩 켜 보세요. 네 가지를 다 켜면 같은 오류가 막다른 길이 아니라 안내가 됩니다.' },

@@ -17,7 +17,7 @@ const { source, groups, strip, preview, doc, markdown } = loadTemplate(template)
 const tokenCount = groups.reduce((n, g) => n + g.tokens.length, 0);
 ---
 <Base title={`${t.name} · Regula`} description={t.concept} section="lib">
-  <article class="refdoc rg-page">
+  <article class="refdoc">
     <header class="ref-head">
       <p class="rg-crumb"><a href={href('library/?kind=system')}>자료실</a> · Regula 디자인 시스템</p>
       <h1>{t.name}</h1>

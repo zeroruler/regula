@@ -25,7 +25,7 @@ states:
   - { key: "error", label: "입력 오류" }
   - { key: "terms", label: "약관 동의" }
 preview_note: "미리보기 안에서 직접 입력해 볼 수 있어요. 빈 칸으로 계정 만들기를 누르면 위에 오류 요약, 칸 아래에 고칠 방법이 나옵니다. 비밀번호에 12345678이나 password를 넣어 보세요."
-uses: [text-input, checkbox, filled-button, inline-error, preselection, default-effect]
+uses: [text-input, checkbox, filled-button, inline-error, preselection, default-effect, password-input, one-time-code, error-summary]
 see:
   - { label: "입력 (라벨 위치 · 검증 시점)", path: "topics/input/" }
   - { label: "문구 (오류 문구)", path: "topics/words/" }

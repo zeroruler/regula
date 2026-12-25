@@ -4,12 +4,13 @@ import Topic from '../../layouts/Topic.astro';
 import Cite from '../../components/Cite.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import Rules from '../../components/Rules.astro';
+import Scale from '../../components/Scale.astro';
 import Shots from '../../components/Shots.astro';
 import Combos from '../../components/Combos.astro';
 import Fonts from '../../components/Fonts.astro';
 import { itemsOf, screens } from '../../lib/items';
 import { patternGroups } from '../../lib/site';
-import { topics, withBase, type Topic as T } from '../../lib/topics';
+import { topicGroups, topics, withBase, type Topic as T } from '../../lib/topics';
 import { rulesOf } from '../../lib/rules';
 import { href } from '../../lib/url';
 
@@ -27,7 +28,8 @@ const darks = items.filter((i) => i.kind === 'dark');
 const cats = (t.categories ?? []).map((c) => ({ g: patternGroups.find((g) => g.name === c)!, list: patterns.filter((p) => p.sub === c) }));
 // 공식 묶음: 이 주제의 묶음(formulaTopics)은 이름대로, 하나씩 데려온 공식은 "함께 알아 둘 원리"로
 const subs = [
-  ...(t.formulaTopics ?? []).map((s) => ({ name: s, list: formulas.filter((f) => f.sub === s) })),
+  // 패턴 카테고리와 이름이 같은 묶음(그래프)은 카드 아래에서 원리라고 밝힌다
+  ...(t.formulaTopics ?? []).map((s) => ({ name: cats.length && s === t.name ? '읽히게 하는 원리' : s, list: formulas.filter((f) => f.sub === s) })),
   { name: '함께 알아 둘 원리', list: formulas.filter((f) => !t.formulaTopics?.includes(f.sub)) },
 ].filter((s) => s.list.length);
 if (!t.formulaTopics && !t.categories && subs[0]) subs[0].name = '';
@@ -61,6 +63,7 @@ const css = t.id === 'type' ? fonts.map((f) => f.data.load.css).filter(Boolean) 
     {css.map((u) => <link rel="stylesheet" href={u}>)}
   </Fragment>
 
+  <p class="rg-crumb">{topicGroups.find((g) => g.id === t.group)!.name}</p>
   <h1>{t.name}</h1>
   <p class="rg-line">{t.line}</p>
   {lead() && <p class="rg-lead" set:html={withBase(lead()!)} />}
@@ -71,7 +74,7 @@ const css = t.id === 'type' ? fonts.map((f) => f.data.load.css).filter(Boolean) 
       {cats.map(({ g, list }) => (
         <>
           {headed && g.name !== t.name && <h2 class="rg-sub">{g.name}</h2>}
-          <div class="rg-scale"><span>{g.ends[0]}</span><span>{g.ends[1]}</span></div>
+          <Scale items={list} ends={g.ends} />
           <ul class="rg-cards">{list.map((i) => <ItemCard item={i} />)}</ul>
           <details class="rg-more">
             <summary>표로 견주기</summary>

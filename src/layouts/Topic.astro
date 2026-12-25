@@ -1,5 +1,5 @@
 ---
-// 주제 · 항목 페이지의 틀: 왼쪽에 늘 같은 주제 20개. 자료가 늘어도 이 목록은 펼쳐지거나 길어지지 않는다.
+// 주제 · 항목 페이지. 좁은 화면에서는 왼쪽 목차 대신 주제 고르기를 본문 위에 둔다.
 import Base from './Base.astro';
 import { topicGroups, topics } from '../lib/topics';
 import { href } from '../lib/url';
@@ -7,31 +7,19 @@ import { href } from '../lib/url';
 interface Props { title: string; description?: string; topic: string }
 const { title, description, topic } = Astro.props;
 ---
-<Base title={title} description={description} section="topic">
+<Base title={title} description={description} topic={topic}>
   <slot name="head" slot="head" />
-  <div class="rg-shell">
-    <nav class="rg-rail" aria-label="주제">
+  <div class="rg-pick">
+    <label class="rg-sr" for="topicPick">주제 바꾸기</label>
+    <select id="topicPick" autocomplete="off">
       {topicGroups.map((g) => (
-        <>
-          <b>{g.name}</b>
-          {topics.filter((t) => t.group === g.id).map((t) => <a href={href(`topics/${t.id}/`)} aria-current={t.id === topic ? 'page' : undefined}>{t.name}</a>)}
-        </>
+        <optgroup label={g.name}>
+          {topics.filter((t) => t.group === g.id).map((t) => <option value={href(`topics/${t.id}/`)} selected={t.id === topic}>{t.name}</option>)}
+        </optgroup>
       ))}
-    </nav>
-    <div>
-      <div class="rg-pick">
-        <label class="rg-sr" for="topicPick">주제 바꾸기</label>
-        <select id="topicPick" autocomplete="off">
-          {topicGroups.map((g) => (
-            <optgroup label={g.name}>
-              {topics.filter((t) => t.group === g.id).map((t) => <option value={href(`topics/${t.id}/`)} selected={t.id === topic}>{t.name}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </div>
-      <slot />
-    </div>
+    </select>
   </div>
+  <slot />
 </Base>
 
 <script>

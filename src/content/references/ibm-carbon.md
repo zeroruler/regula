@@ -12,4 +12,4 @@ imported: "carbon"
 ## 볼 것
 
 - 데이터 테이블, 폼, 알림(Notification) 패턴.
-- 토스트 알림 → §3 토스트.
+- 토스트 알림

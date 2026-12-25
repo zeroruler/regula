@@ -11,19 +11,20 @@ const items = await allItems();
 const pages = await screens();
 const index = href('search.json');
 ---
-<Base title="Regula" section="topic" home>
+<Base title="Regula" section="topic">
   <div class="rg-hero">
-    <h1>지금 무엇을 정하고 있나요?</h1>
-    <p>웹디자인의 원리와 패턴 {items.length}개를 주제 {topics.length}곳에 모았습니다. 모두 출처가 있습니다.</p>
+    <span class="label">웹디자인 아카이브</span>
+    <h1><em>Regula</em></h1>
+    <p>웹디자인의 원리와 패턴 {items.length}개를 주제 {topics.length}곳에 확인한 출처와 함께 모았습니다. 감으로 고르던 값을 이유가 있는 값으로. 공부할 때도, 화면을 만들 때도 꺼내 보세요.</p>
+    <div class="rg-etym"><span><b>regula</b> (라틴어)</span><span>① 자, 곧은 막대</span><span>② 규칙, 기준</span></div>
     <div class="rg-find" role="search">
       <label class="rg-sr" for="homeQ">색인 거르기</label>
-      <input id="homeQ" type="search" autocomplete="off" spellcheck="false" placeholder="예: 버튼, 대비, 로딩, 모달" data-index={index}>
+      <input id="homeQ" type="search" autocomplete="off" spellcheck="false" placeholder="무엇을 정하고 있나요? 예: 버튼, 대비, 로딩" data-index={index}>
       <output id="homeN" for="homeQ"></output>
     </div>
   </div>
-  <div class="rg-ticks" aria-hidden="true"></div>
 
-  <div class="rg-band" id="map">
+  <div class="rg-map" id="map">
     {topicGroups.map((g) => (
       <div class="rg-group">
         <header><h2>{g.name}</h2><p>{g.q}</p></header>
@@ -46,7 +47,7 @@ const index = href('search.json');
     ))}
   </div>
 
-  <div class="rg-band">
+  <div class="rg-group">
     <h2>만들 화면이 정해져 있다면</h2>
     <Shots screens={pages} />
   </div>

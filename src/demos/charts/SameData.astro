@@ -1,0 +1,81 @@
+---
+// 같은 다섯 값을 막대 · 원 · 진하기로 바꿔 그린다. 막대는 축의 시작을 0에서 옮겨 볼 수 있다. 값은 Regula가 지은 예시.
+---
+<div class="lab chlab" id="sameData">
+  <div><svg viewBox="0 0 320 220" role="img" aria-labelledby="sdRead"></svg></div>
+  <div class="lab-side">
+    <span class="label">실험 · 그래프 고르기</span>
+    <h3>1등과 2등을 짚어 보세요</h3>
+    <div class="chips" role="group" aria-label="그리는 방법">
+      <button class="chip" type="button" data-v="bar" aria-pressed="false">막대</button>
+      <button class="chip" type="button" data-v="pie" aria-pressed="true">원</button>
+      <button class="chip" type="button" data-v="heat" aria-pressed="false">진하기</button>
+    </div>
+    <div class="row" id="sdBase" hidden>
+      <label class="label" for="sdFrom">축의 시작</label>
+      <input type="range" id="sdFrom" min="0" max="16" value="0" style="flex:1">
+      <span class="mono" id="sdFromVal"></span>
+    </div>
+    <label class="row"><input type="checkbox" id="sdNum"> 값 적기</label>
+    <p class="g-read" id="sdRead" aria-live="polite"></p>
+    <p id="sdNote"></p>
+  </div>
+</div>
+
+<script>
+  const lab = document.querySelector<HTMLElement>('#sameData')!;
+  const svg = lab.querySelector('svg')!;
+  const from = lab.querySelector<HTMLInputElement>('#sdFrom')!;
+  const num = lab.querySelector<HTMLInputElement>('#sdNum')!;
+  const data = [['가', 18], ['나', 23], ['다', 21], ['라', 17], ['마', 21.8]] as const;
+  const total = data.reduce((n, d) => n + d[1], 0);
+  let kind = 'pie';
+
+  const text = (x: number, y: number, s: string, extra = '') => `<text x="${x}" y="${y}" font-size="12" fill="var(--ink-2)" ${extra}>${s}</text>`;
+  function bar() {
+    const base = +from.value;
+    const w = (v: number) => ((v - base) / (24 - base)) * 240;
+    return data.map(([n, v], i) => `<rect x="30" y="${14 + i * 40}" width="${w(v)}" height="24" fill="var(--ink)"/>${text(8, 31 + i * 40, n)}${num.checked ? text(36 + w(v), 31 + i * 40, String(v)) : ''}`).join('');
+  }
+  function pie() {
+    let a = -Math.PI / 2;
+    return data.map(([n, v], i) => {
+      const b = a + (v / total) * Math.PI * 2, m = (a + b) / 2;
+      const p = (r: number, t: number) => `${160 + r * Math.cos(t)} ${110 + r * Math.sin(t)}`;
+      const out = `<path d="M160 110L${p(88, a)}A88 88 0 0 1 ${p(88, b)}Z" fill="color-mix(in srgb,var(--ink) ${[92, 40, 70, 24, 56][i]}%,var(--surface))" stroke="var(--surface)" stroke-width="2"/>${text(160 + 102 * Math.cos(m), 114 + 102 * Math.sin(m), num.checked ? `${n} ${v}` : n, `text-anchor="${Math.cos(m) < 0 ? 'end' : 'start'}"`)}`;
+      a = b;
+      return out;
+    }).join('');
+  }
+  function heat() {
+    const min = 15, max = 24;
+    return data.map(([n, v], i) => `<rect x="${14 + i * 60}" y="76" width="54" height="54" fill="color-mix(in srgb,var(--ink) ${Math.round(((v - min) / (max - min)) * 100)}%,var(--surface))" stroke="var(--rule)"/>${text(41 + i * 60, 150, num.checked ? `${n} ${v}` : n, 'text-anchor="middle"')}`).join('');
+  }
+  const says: Record<string, [string, string]> = {
+    bar: ['길이로 바로 보인다', '"나"가 가장 길고 "마", "다"가 뒤를 잇습니다. 한 줄에서 시작하니 끝자리만 견주면 됩니다.'],
+    pie: ['비슷비슷해 보인다', '각도와 넓이로는 "나"와 "마" 가운데 어느 쪽이 큰지 짚기 어렵습니다. 값을 적어야 겨우 알 수 있다면 그림이 일을 못 하고 있는 거예요.'],
+    heat: ['진한 쪽이 많다는 것만', '진하기는 순서를 어림할 뿐, 얼마나 차이 나는지는 전하지 못합니다. 칸이 수십 개일 때 무늬를 보는 데 맞아요.'],
+  };
+  function render() {
+    svg.innerHTML = kind === 'bar' ? bar() : kind === 'pie' ? pie() : heat();
+    lab.querySelector<HTMLElement>('#sdBase')!.hidden = kind !== 'bar';
+    lab.querySelector('#sdFromVal')!.textContent = from.value;
+    let [read, note] = says[kind];
+    const base = +from.value;
+    if (kind === 'bar' && base > 0) {
+      const seen = (23 - base) / (17 - base);
+      read = `실제 1.4배가 ${seen.toFixed(1)}배로 보인다`;
+      note = `축을 ${base}에서 시작하니 "나"의 막대가 "라"보다 ${seen.toFixed(1)}배 깁니다. 값의 차이는 그대로인데 길이만 부풀었어요.`;
+    }
+    lab.querySelector('#sdRead')!.innerHTML = `읽히는 것: <mark>${read}</mark>`;
+    lab.querySelector('#sdNote')!.textContent = note;
+  }
+  lab.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    kind = b.dataset.v!;
+    lab.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  from.addEventListener('input', render);
+  num.addEventListener('change', render);
+  render();
+</script>

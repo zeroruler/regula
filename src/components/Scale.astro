@@ -1,0 +1,15 @@
+---
+// 카테고리의 눈금: 항목을 1–9 순서대로 자 위에 꽂는다. 항목이 많으면(11개부터) 이름표가 겹쳐 눈금과 양 끝 뜻만 남긴다.
+import type { Item } from '../lib/items';
+
+interface Props { items: Item[]; ends: [string, string] }
+const { items, ends } = Astro.props;
+const pins = items.length <= 10;
+const last = items.length - 1;
+const shift = (i: number) => (i === 0 ? 'none' : i === last ? 'translateX(-100%)' : 'translateX(-50%)');
+---
+<div class:list={['rg-scale', pins && 'pins']}>
+  {pins && items.map((it, i) => <a class="rg-pin" href={it.url} style={`left:${(i / last) * 100}%;transform:${shift(i)};top:${i % 2 ? 19 : 0}px`}>{it.name}</a>)}
+  <div class="rg-track"></div>
+  <div class="rg-ends"><span>{ends[0]}</span><span>{ends[1]}</span></div>
+</div>

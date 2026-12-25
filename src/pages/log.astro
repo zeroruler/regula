@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { log, next } from '../lib/site';
+import { log } from '../lib/site';
 import { href } from '../lib/url';
 ---
-<Base title="작업 기록 · Regula" current="log">
-  <PageHead current="log" title="쌓아 온 것, 쌓을 것">
-    <p>버전별로 무엇을 더했는지 남깁니다. 자료를 어디서 처음 봤는지는 <a href={href('notes/')}>출처 기록</a>에 날짜별로 있어요.</p>
-  </PageHead>
+<Base title="작업 기록 · Regula">
+  <div>
+  <h1>작업 기록</h1>
+  <p class="rg-lead" style="margin-bottom:28px">버전별로 무엇을 더했는지 남깁니다. 자료를 어디서 처음 봤는지는 <a href={href('notes/')}>출처 기록</a>에 날짜별로 있어요.</p>
   <div class="log">
-    {next.map((e) => <div class="e"><span>{e.when}</span><span>{e.text}</span></div>)}
     {log.map((e) => <div class="e"><span>{e.date}</span><span>{e.text}</span></div>)}
+  </div>
   </div>
 </Base>

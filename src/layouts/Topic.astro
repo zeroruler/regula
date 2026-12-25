@@ -1,0 +1,27 @@
+---
+// 주제 · 항목 페이지. 좁은 화면에서는 왼쪽 목차 대신 주제 고르기를 본문 위에 둔다.
+import Base from './Base.astro';
+import { topicGroups, topics } from '../lib/topics';
+import { href } from '../lib/url';
+
+interface Props { title: string; description?: string; topic: string }
+const { title, description, topic } = Astro.props;
+---
+<Base title={title} description={description} topic={topic}>
+  <slot name="head" slot="head" />
+  <div class="rg-pick">
+    <label class="rg-sr" for="topicPick">주제 바꾸기</label>
+    <select id="topicPick" autocomplete="off">
+      {topicGroups.map((g) => (
+        <optgroup label={g.name}>
+          {topics.filter((t) => t.group === g.id).map((t) => <option value={href(`topics/${t.id}/`)} selected={t.id === topic}>{t.name}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </div>
+  <slot />
+</Base>
+
+<script>
+  document.querySelector<HTMLSelectElement>('#topicPick')?.addEventListener('change', (e) => { location.href = (e.target as HTMLSelectElement).value; });
+</script>

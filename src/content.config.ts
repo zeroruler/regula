@@ -8,8 +8,8 @@ const formulas = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number(),
-    // 원리와 공식 페이지에서 묶는 단위. 실습 페이지가 있는 주제는 src/lib/site.ts의 topics에 등록
-    topic: z.enum(['비율과 간격', '타이포그래피', '색', '게슈탈트', '조형', '그리드', '사용성과 접근성', '심리와 편향', '움직임', '비주얼 스타일', '좋은 디자인']),
+    // 공식의 묶음. 어느 주제 페이지에 놓이는지는 src/lib/topics.ts가 정한다
+    topic: z.enum(['비율과 간격', '타이포그래피', '색', '게슈탈트', '조형', '그리드', '사용성과 접근성', '심리와 편향', '움직임', '비주얼 스타일', '좋은 디자인', '시선', '아이콘과 이미지', '속도', '문구', '그래프']),
     equation: z.string(),
     meaning: z.string(),
     source: z.string().min(1),
@@ -27,7 +27,7 @@ const patterns = defineCollection({
     name: z.string(),
     en: z.string(),
     category: z.string(),
-    // 카테고리마다 1–9 눈금 하나로 정렬한다. 알림은 방해 정도, 버튼은 시각적 무게, 입력은 입력 수고, 내비게이션은 다루는 범위, 로딩은 기다리는 시간, 빈 상태는 막힌 정도, 제스처는 알아채기 어려운 정도, AI 화면은 대화의 시점, 화면 구성은 가려진 정도, 찾기와 거르기는 둘러보는 정도, 키보드와 구조는 화면에 보이는 정도 (src/lib/site.ts patternGroups)
+    // 카테고리마다 1–9 눈금 하나로 정렬한다. 알림은 방해 정도, 버튼은 시각적 무게, 입력은 입력 수고, 내비게이션은 다루는 범위, 로딩은 기다리는 시간, 빈 상태는 막힌 정도, 제스처는 알아채기 어려운 정도, AI 화면은 대화의 시점, 화면 구성은 가려진 정도, 찾기와 거르기는 둘러보는 정도, 키보드와 구조는 화면에 보이는 정도, 그래프는 어림해서 읽는 정도 (src/lib/site.ts patternGroups)
     intrusiveness: z.number().int().min(1).max(9).optional(),
     emphasis: z.number().int().min(1).max(9).optional(),
     effort: z.number().int().min(1).max(9).optional(),
@@ -43,6 +43,8 @@ const patterns = defineCollection({
     browse: z.number().int().min(1).max(9).optional(),
     // 키보드와 구조: 화면에 보이는 정도(코드에만 있음 → 늘 보임)
     shown: z.number().int().min(1).max(9).optional(),
+    // 그래프: 어림해서 읽는 정도(값을 정확히 읽음 → 많고 적음만 느낌)
+    read: z.number().int().min(1).max(9).optional(),
     use_when: z.string(),
     avoid_when: z.string(),
     // 알림
@@ -60,7 +62,7 @@ const patterns = defineCollection({
 });
 
 // 다크 패턴: 피해야 할 화면. 속이는 화면(mock)과 정직한 화면(fix)을 나란히 둔다.
-// bias에는 그 속임이 기대는 심리 편향(공식 slug)을 넣어 원리 페이지와 잇는다.
+// bias에는 그 속임이 기대는 심리 편향(공식 slug)을 넣어 서로 잇는다.
 const darkpatterns = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/darkpatterns' }),
   schema: z.object({
@@ -78,7 +80,7 @@ const darkpatterns = defineCollection({
 });
 
 // 서체: 내가 쓰는 · 눈여겨본 서체. used_in에 양식 이름(templates의 id)과 역할을 적는다.
-// 견본은 load(google: Google Fonts 패밀리 / css: 서체를 내려받는 CSS 주소)로 서체 페이지에서만 불러온다.
+// 견본은 load(google: Google Fonts 패밀리 / css: 서체를 내려받는 CSS 주소)로 글자 주제 페이지에서만 불러온다.
 export const fontKinds = ['산세리프', '세리프', '디스플레이', '모노'] as const;
 
 const fonts = defineCollection({
@@ -175,6 +177,8 @@ const templates = defineCollection({
     rules: z.array(z.object({ text: z.string(), source: z.string().min(1) })).default([]),
     // 미리보기에서 고를 수 있는 상태 (?state=<key>). 첫 번째가 기본
     states: z.array(z.object({ key: z.string(), label: z.string() })).default([]),
+    // 이 화면에 쓰인 항목(공식 · 패턴 · 다크 패턴의 파일 이름). 항목 페이지의 "쓰인 화면"과 양쪽으로 이어진다
+    uses: z.array(z.string()).default([]),
     // 미리보기 아래 한 줄 안내
     preview_note: z.string().optional(),
     // 이 양식과 이어지는 사이트 안 페이지 (사이트 기준 경로)
@@ -210,7 +214,7 @@ const palettes = defineCollection({
 // 값은 hex로 적거나(from에 팔레트 · 단계), template의 토큰 이름(token)으로 적는다 — 토큰이면 빌드 때 DESIGN.md에서 읽는다.
 export const comboRoles = ['bg', 'surface', 'ink', 'key', 'accent', 'danger', 'success'] as const;
 export const comboBasis = ['자유 라이선스 팔레트', 'Regula 양식'] as const;
-// /colors/와 디자인 파일 만들기에서 조합을 묶는 결(느낌). 양식 조합은 따로 묶으므로 비워 둔다
+// 색 주제와 디자인 파일 만들기에서 조합을 묶는 결(느낌). 양식 조합은 따로 묶으므로 비워 둔다
 export const comboGroups = ['뉴트럴과 포인트 하나', '따뜻한 바탕', '옅은 색 바탕', '다크 우선', '선명한 두 색'] as const;
 const comboColor = z.object({
   role: z.enum(comboRoles),

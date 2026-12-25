@@ -22,12 +22,13 @@ states:
   - { key: "saved", label: "바로 적용" }
   - { key: "delete", label: "계정 삭제 확인" }
 preview_note: "미리보기 안에서 스위치를 직접 눌러 볼 수 있어요. 누르면 바로 적용되고, 광고성 정보 스위치는 처리 결과가 그 아래 나옵니다. 계정 삭제를 누르면 확인 대화상자가 열립니다."
+uses: [switch, list, common-region, destructive-button, modal, default-effect, confirmshaming, roach-motel, alignment]
 see:
-  - { label: "입력과 폼 (스위치 · 체크박스)", path: "patterns/forms/" }
-  - { label: "버튼 (위험 버튼)", path: "patterns/buttons/" }
-  - { label: "다크 패턴 (해지 방해 · 죄책감 버튼)", path: "patterns/dark/" }
-  - { label: "게슈탈트 (공통 영역)", path: "principles/gestalt/" }
-  - { label: "회원가입 양식", path: "templates/signup/" }
+  - { label: "입력 (스위치 · 체크박스)", path: "topics/input/" }
+  - { label: "버튼 (위험 버튼)", path: "topics/button/" }
+  - { label: "심리와 다크 패턴 (해지 방해 · 죄책감 버튼)", path: "topics/bias/" }
+  - { label: "형태와 배치 (공통 영역)", path: "topics/form/" }
+  - { label: "회원가입 화면", path: "screens/signup/" }
 rules:
   - text: "설정은 적게 둔다. 대부분에게 가장 좋은 값을 기본으로 정해 두면 사람들이 설정 화면에 올 일이 줄어든다."
     source: "Apple HIG · Settings"

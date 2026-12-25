@@ -25,12 +25,13 @@ states:
   - { key: "filtered", label: "필터 걸림" }
   - { key: "empty", label: "결과 없음" }
 preview_note: "미리보기 안에서 필터를 걸고 풀거나 정렬을 바꿔 볼 수 있어요. 폭이 좁으면 필터가 \"필터\" 버튼 뒤의 판으로 바뀝니다. 상점 이름 · 상품 · 가격은 모두 예시예요."
+uses: [search-field, sort, faceted-filters, applied-filters, filter-chips, no-results, pagination, infinite-scroll, status-message]
 see:
-  - { label: "찾기와 거르기 (검색창 · 필터 · 정렬)", path: "patterns/search/" }
-  - { label: "빈 상태 (결과 없음)", path: "patterns/states/" }
-  - { label: "화면 구성 (목록 · 카드 · 표)", path: "patterns/layout/" }
-  - { label: "내비게이션 (페이지 넘김 · 무한 스크롤)", path: "patterns/navigation/" }
-  - { label: "사용성과 접근성 (포스텔의 법칙 · 상태 메시지)", path: "principles/usability/" }
+  - { label: "찾기와 거르기 (검색창 · 필터 · 정렬)", path: "topics/find/" }
+  - { label: "로딩과 빈 상태 (결과 없음)", path: "topics/wait/" }
+  - { label: "목록 · 표 · 카드", path: "topics/list/" }
+  - { label: "내비게이션 (페이지 넘김 · 무한 스크롤)", path: "topics/nav/" }
+  - { label: "입력 (포스텔의 법칙)", path: "topics/input/" }
 rules:
   - text: "검색은 링크가 아니라 바로 칠 수 있는 입력칸으로 둔다. 돋보기 아이콘만 두면 검색을 찾기 어렵다."
     source: "Jakob Nielsen, 「Search: Visible and Simple」 (NN/g, 2001) · Katie Sherwin, 「The Magnifying-Glass Icon in Search Design」 (NN/g, 2014)"

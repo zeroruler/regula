@@ -27,12 +27,13 @@ states:
   - { key: "permission", label: "권한 요청" }
   - { key: "hint", label: "맥락 힌트" }
 preview_note: "소개 카드는 건너뛰기 · 이전 · 다음으로 오가고 저절로 넘어가지 않아요. 권한 요청에서는 허용 / 나중에 / 거절 뒤의 안내를 모두 볼 수 있습니다. 서비스 이름과 기능은 모두 예시예요."
+uses: [coach-mark, stepper, text-button, carousel, active-user, nagging, progressive-disclosure]
 see:
-  - { label: "빈 상태 (첫 사용)", path: "patterns/states/" }
-  - { label: "알림 (코치 마크 · 툴팁)", path: "patterns/feedback/" }
-  - { label: "다크 패턴 (권한 요청 위장 · 거절 어렵게 하기)", path: "patterns/dark/" }
-  - { label: "회원가입 양식", path: "templates/signup/" }
-  - { label: "설정 양식 (테마 같은 선택)", path: "templates/settings/" }
+  - { label: "로딩과 빈 상태 (첫 사용)", path: "topics/wait/" }
+  - { label: "알림 (코치 마크 · 툴팁)", path: "topics/notice/" }
+  - { label: "심리와 다크 패턴 (권한 요청 위장 · 거절 어렵게 하기)", path: "topics/bias/" }
+  - { label: "회원가입 화면", path: "screens/signup/" }
+  - { label: "설정 화면 (테마 같은 선택)", path: "screens/settings/" }
 rules:
   - text: "온보딩을 만들기 전에, 없이도 쓸 수 있게 화면을 고칠 수 있는지 먼저 본다. 온보딩은 사용자에게 외울 것과 넘길 것을 더한다."
     source: "Alita Kendrick, 「Mobile-App Onboarding: An Analysis of Components and Techniques」 (NN/g, 2020)"

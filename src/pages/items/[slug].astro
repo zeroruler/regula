@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import Topic from '../../layouts/Topic.astro';
+import Cite from '../../components/Cite.astro';
+import ItemNotes from '../../components/ItemNotes.astro';
+import Mock from '../../components/Mock.astro';
+import { allItems, relatedTo, rivalOf, screens, type Item } from '../../lib/items';
+import { combosFor } from '../../lib/combos';
+import { patternGroups } from '../../lib/site';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await allItems();
+  return all.map((item) => {
+    // 앞뒤로 넘길 때는 같은 묶음(눈금이 같은 카테고리 · 공식 묶음 · 다크 패턴) 안에서만
+    const row = all.filter((x) => x.topic.id === item.topic.id && x.kind === item.kind && x.sub === item.sub);
+    const at = row.findIndex((x) => x.id === item.id);
+    return { params: { slug: item.id }, props: { item, prev: row[at - 1], next: row[at + 1] } };
+  });
+}
+const { item: i, prev, next } = Astro.props as { item: Item; prev?: Item; next?: Item };
+const group = i.kind === 'pattern' ? patternGroups.find((g) => g.name === i.sub) : undefined;
+const rival = await rivalOf(i);
+const related = await relatedTo(i.id);
+const used = (await screens()).filter((s) => s.data.uses.includes(i.id));
+const combos = i.kind === 'formula' ? await combosFor(i.id) : [];
+const refs = (await getCollection('references')).filter((r) => i.refs.includes(r.id)).sort((a, b) => i.refs.indexOf(a.id) - i.refs.indexOf(b.id));
+---
+<Topic title={`${i.name} · Regula`} description={i.blurb} topic={i.topic.id}>
+  <article>
+    <p class="rg-crumb"><a href={href(`topics/${i.topic.id}/`)}>{i.topic.name}</a>{i.sub !== i.topic.name && ` · ${i.sub}`}</p>
+    <h1>{i.name}</h1>
+    {i.en && <p class="rg-line">{i.en}{group && i.kind === 'pattern' && ` · ${group.levelName} ${i.level}/9`}</p>}
+
+    <div class="rg-item">
+      {i.kind === 'formula' && (
+        <>
+          <div class="rg-eq">{i.data.equation}</div>
+          <dl class="rg-say">
+            <div><dt>뜻</dt><dd>{i.data.meaning}</dd></div>
+            {i.data.web && <div><dt>웹에서</dt><dd>{i.data.web}</dd></div>}
+            {i.data.note && <div><dt>덧붙임</dt><dd>{i.data.note}</dd></div>}
+          </dl>
+        </>
+      )}
+      {i.kind === 'pattern' && (
+        <>
+          <div class="rg-big"><Mock html={i.data.mock} /></div>
+          <dl class="rg-say">
+            <div class="y"><dt>쓸 때</dt><dd>{i.data.use_when}</dd></div>
+            <div class="n"><dt>피할 때</dt><dd>{i.data.avoid_when}</dd></div>
+            {group!.cols.filter((c) => i.data[c.k]).map((c) => <div><dt>{c.h}</dt><dd>{i.data[c.k]}</dd></div>)}
+          </dl>
+        </>
+      )}
+      {i.kind === 'dark' && (
+        <>
+          <div class="rg-pair">
+            <div><Mock html={i.data.mock} dark /><h2 class="rg-sub">속임</h2></div>
+            <div><Mock html={i.data.fix} dark /><h2 class="rg-sub">정직하게</h2></div>
+          </div>
+          <dl class="rg-say">
+            <div class="n"><dt>속이는 법</dt><dd>{i.data.trick}</dd></div>
+            <div class="y"><dt>정직하게</dt><dd>{i.data.honest}</dd></div>
+          </dl>
+        </>
+      )}
+    </div>
+
+    {rival && i.kind === 'pattern' && (
+      <section class="rg-part">
+        <h2>헷갈리는 짝</h2>
+        <div class="rg-pair">
+          {rival.other && <div><Mock html={i.data.mock} /><h3>{i.name}</h3></div>}
+          {rival.other && <div><Mock html={rival.other.data.mock} /><h3><a href={rival.other.url}>{rival.other.name}</a></h3></div>}
+          <p>{rival.text}</p>
+        </div>
+      </section>
+    )}
+    {combos.length > 0 && (
+      <section class="rg-part">
+        <h2>이 원리로 고른 조합</h2>
+        <ul class="rg-links">{combos.map((c) => <li><a href={href(`topics/color/#combo-${c.id}`)}><span class="rg-strip" aria-hidden="true">{c.option.strip.slice(0, 5).map((h) => <i style={`background:${h}`}></i>)}</span>{c.data.name}</a></li>)}</ul>
+      </section>
+    )}
+    {related.length > 0 && (
+      <section class="rg-part">
+        <h2>이어서 볼 것</h2>
+        <ul class="rg-links">{related.map((x) => <li><a href={x.url}>{x.name} <small>{x.topic.name}</small></a></li>)}</ul>
+      </section>
+    )}
+    {used.length > 0 && (
+      <section class="rg-part">
+        <h2>쓰인 화면</h2>
+        <ul class="rg-links">{used.map((s) => <li><a href={href(`screens/${s.id}/`)}>{s.data.name}</a></li>)}</ul>
+      </section>
+    )}
+    <section class="rg-part">
+      <h2>출처</h2>
+      <p class="rg-src"><Cite text={i.source} /></p>
+      {refs.length > 0 && <ul class="rg-links">{refs.map((r) => <li><a href={href(`references/${r.id}/`)}>{r.data.title}</a></li>)}</ul>}
+      <ItemNotes ref={i.ref} />
+    </section>
+
+    {(prev || next) && (
+      <nav class="rg-pn" aria-label="앞뒤 항목">
+        {prev ? <a href={prev.url}><small>이전</small>{prev.name}</a> : <span></span>}
+        {next && <a href={next.url}><small>다음</small>{next.name}</a>}
+      </nav>
+    )}
+  </article>
+</Topic>

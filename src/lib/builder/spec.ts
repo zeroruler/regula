@@ -30,12 +30,12 @@ export type Spec = {
   color: { light: Colors; dark: Colors; darkOn: boolean };
   space: { unit: 4 | 8; density: 'compact' | 'normal' | 'relaxed'; control: number };
   motion: { fast: number; base: number; slow: number; ease: string };
-  // 시작점으로 고른 색 조합(/colors/). 보조 색(accent)은 builder 색 키가 아니라 DESIGN.md에만 --accent-*로 들어간다(PLAN §7).
+  // 시작점으로 고른 색 조합(/topics/color/). 보조 색(accent)은 builder 색 키가 아니라 DESIGN.md에만 --accent-*로 들어간다(PLAN §7).
   combo: ComboPick | null;
 };
 export type ComboPick = { id: string; name: string; source: string; accent: { light: string[]; dark: string[] } };
 
-// /colors/의 조합을 builder에 넘기는 모양. 색 키는 src/lib/combos.ts가 빌드 때 채운다(없는 키는 지금 값 유지).
+// 색 주제의 조합을 builder에 넘기는 모양. 색 키는 src/lib/combos.ts가 빌드 때 채운다(없는 키는 지금 값 유지).
 export type ComboOption = {
   id: string; name: string; source: string; basis: string; group: string; strip: string[];
   light: Partial<Colors>; dark?: Partial<Colors>; accent: { light: string[]; dark: string[] };
@@ -85,7 +85,7 @@ export const DEFAULT: Spec = {
 };
 
 // ── 비주얼 스타일 프리셋 ─ 재료(그림자 · 테두리 · 투명도 · 질감)와 모서리만 정한다. 색과 서체는 건드리지 않는다(뉴모피즘만 예외).
-// 재료의 근거는 Regula 「비주얼 스타일」 페이지(/principles/styles/)의 9가지 정리. 값 자체는 그 정리를 CSS로 옮긴 근사다.
+// 재료의 근거는 Regula 「스타일」 주제(/topics/style/)의 9가지 정리. 값 자체는 그 정리를 CSS로 옮긴 근사다.
 type Effect = Spec['effect'];
 export type Preset = {
   id: string; name: string; note: string; prompt: string;

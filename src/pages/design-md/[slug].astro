@@ -4,24 +4,19 @@ import { dmSource, loadDesignMd, type DesignMd } from '../../lib/designmd';
 import { contrast } from '../../lib/color';
 import { hexToRgb } from '../../lib/builder/derive';
 import { href } from '../../lib/url';
-import { section } from '../../lib/site';
 
 export function getStaticPaths() {
   const all = loadDesignMd();
-  return all.map((d) => ({ params: { slug: d.slug }, props: { d, siblings: all.filter((x) => x.category === d.category) } }));
+  return all.map((d) => ({ params: { slug: d.slug }, props: { d, siblings: all.filter((x) => x.category === d.category && x !== d) } }));
 }
 const { d, siblings } = Astro.props as { d: DesignMd; siblings: DesignMd[] };
 const chipText = (hex: string) => (contrast(hexToRgb(hex), [255, 255, 255]) >= contrast(hexToRgb(hex), [0, 0, 0]) ? '#FFFFFF' : '#000000');
 const gh = `https://github.com/${dmSource.repo}/blob/${dmSource.commit}/design-md/${d.slug}/DESIGN.md`;
 ---
-<Base title={`${d.name} DESIGN.md · Regula`} description={d.blurb || `${d.name}의 디자인 언어를 정리한 DESIGN.md`} current="designmd">
-  <Fragment slot="sub">
-    {siblings.map((s) => <a href={href(`design-md/${s.slug}/`)} aria-current={s.slug === d.slug ? 'page' : undefined}>{s.name}</a>)}
-  </Fragment>
-
+<Base title={`${d.name} DESIGN.md · Regula`} description={d.blurb || `${d.name}의 디자인 언어를 정리한 DESIGN.md`} section="lib">
   <article class="refdoc dmdoc">
     <header class="ref-head">
-      <span class="label"><a href={href('design-md/')}>§ {section('designmd').no} 사이트 DESIGN.md</a> · {d.category}</span>
+      <p class="rg-crumb"><a href={href('library/?kind=site')}>자료실</a> · 사이트 DESIGN.md · {d.category}</p>
       <h1>{d.name}</h1>
       {d.blurb && <p class="lede" lang="en">{d.blurb}</p>}
       <div class="row">
@@ -60,6 +55,12 @@ const gh = `https://github.com/${dmSource.repo}/blob/${dmSource.commit}/design-m
       )}
       <div class="imported prose" lang="en" set:html={d.html} />
     </section>
+    {siblings.length > 0 && (
+      <section>
+        <h2 class="label">{d.category}의 다른 사이트</h2>
+        <ul class="rg-links">{siblings.map((s) => <li><a href={href(`design-md/${s.slug}/`)}>{s.name}</a></li>)}</ul>
+      </section>
+    )}
   </article>
   <script type="application/json" id="dmText" set:html={JSON.stringify(d.text).replace(/</g, '\\u003c')}></script>
 </Base>

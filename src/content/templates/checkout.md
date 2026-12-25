@@ -23,12 +23,13 @@ states:
   - { key: "hidden", label: "추가 비용 숨김 (피할 것)" }
   - { key: "done", label: "결제 완료" }
 preview_note: "\"변경\"을 누르면 그 항목만 고치고 확인 화면으로 돌아와요. \"추가 비용 숨김\"은 피해야 할 화면으로, 마지막에야 배송비가 더해지는 모습을 보여 줍니다. 상점 · 상품 · 금액 · 번호는 모두 예시예요."
+uses: [radio, filled-button, text-input, hidden-costs, sneaking, hidden-subscription, loading-button, summary-list, button-verb]
 see:
-  - { label: "입력과 폼 (라벨 · 검증 시점)", path: "patterns/forms/" }
-  - { label: "다크 패턴 (숨은 비용 · 미리 선택 · 숨은 정기결제)", path: "patterns/dark/" }
-  - { label: "문구 (버튼 문구)", path: "patterns/writing/" }
-  - { label: "회원가입 양식", path: "templates/signup/" }
-  - { label: "오류 페이지 양식 (결제 중 서비스 문제)", path: "templates/error-pages/" }
+  - { label: "입력 (라벨 · 검증 시점)", path: "topics/input/" }
+  - { label: "심리와 다크 패턴 (숨은 비용 · 미리 선택 · 숨은 정기결제)", path: "topics/bias/" }
+  - { label: "문구 (버튼 문구)", path: "topics/words/" }
+  - { label: "회원가입 화면", path: "screens/signup/" }
+  - { label: "오류 페이지 화면 (결제 중 서비스 문제)", path: "screens/error-pages/" }
 rules:
   - text: "결제 직전에 주문 내용을 한 화면에 모아 확인하게 한다. 작은 거래는 확인 화면 하나면 된다."
     source: "GOV.UK Design System · Check answers pattern"

@@ -36,7 +36,7 @@ export function initBuilder(host: HTMLElement, fonts: FontOption[], origin: { st
   <div class="bd-side">
     ${group(1, '시작점 · 비주얼 스타일', `<div class="chips" role="group" aria-label="비주얼 스타일">${PRESETS.map((p) => chip('preset', p.id, p.name)).join('')}</div>
       <p class="bd-note" id="bdPresetNote" aria-live="polite"></p>`,
-      `재료(그림자 · 테두리 · 투명도 · 질감)와 모서리만 바뀝니다. 색과 서체는 그대로예요. 스타일 이름과 재료는 <a href="${origin.styles}">비주얼 스타일</a>에서 설명합니다.`)}
+      `재료(그림자 · 테두리 · 투명도 · 질감)와 모서리만 바뀝니다. 색과 서체는 그대로예요. 스타일 이름과 재료는 <a href="${origin.styles}">스타일</a>에서 설명합니다.`)}
     ${group(2, '서체와 크기', `${select('fonts.display', '제목', fontOpts((f) => f.kind !== '모노'))}${select('fonts.body', '본문', fontOpts((f) => f.kind === '산세리프' || f.kind === '세리프'))}${select('fonts.mono', '숫자', fontOpts((f) => f.kind === '모노'))}
       ${range('type.base', '기본 크기', 14, 20, 1, 'px')}${select('type.ratio', '단계 비율', RATIOS.map((r) => [r, r === 1.618 ? '1.618 (황금비)' : String(r)] as [number, string]), 'n')}
       ${range('type.lhBody', '본문 행간', 1.3, 2, 0.05)}${range('type.lhHead', '제목 행간', 1, 1.5, 0.05)}${range('type.trackHead', '제목 자간', -0.05, 0.05, 0.005, 'em')}
@@ -58,7 +58,7 @@ export function initBuilder(host: HTMLElement, fonts: FontOption[], origin: { st
       `호버 · 눌림 · 부드러운 배경 · 강조색 위 글자는 위 색에서 계산합니다. 대비는 아래 "대비 검사"에서 바로 확인하세요. 조합은 <a href="${origin.colors}">색</a>에서 비교해 볼 수 있어요.`)}
     ${group(6, '간격', `<div class="chips" role="group" aria-label="기본 단위"><span class="label">기본 단위</span>${chip('space.unit', 4, '4px', 'n')}${chip('space.unit', 8, '8px', 'n')}</div>
       ${select('space.density', '밀도', [['compact', '촘촘'], ['normal', '보통'], ['relaxed', '여유']])}${select('space.control', '버튼 · 입력칸 높이', CONTROLS.map((c) => [c, `${c}px`] as [number, string]), 'n')}`,
-      `간격 규칙은 <a href="${origin.spacing}">비율과 간격</a>에서 다룹니다. 44px 이상이면 WCAG 2.5.5(AAA)의 44×44px을 채웁니다.`)}
+      `간격 규칙은 <a href="${origin.spacing}">간격과 그리드</a>에서 다룹니다. 44px 이상이면 WCAG 2.5.5(AAA)의 44×44px을 채웁니다.`)}
     ${group(7, '움직임', `<div class="chips" role="group" aria-label="시간 묶음">${MOTION_SETS.map((m) => `<button type="button" class="chip" data-motion="${m.id}">${m.label}</button>`).join('')}</div>
       ${range('motion.fast', 'fast (hover)', 0, 1000, 10, 'ms')}${range('motion.base', 'base (등장)', 0, 1000, 10, 'ms')}${range('motion.slow', 'slow (전환)', 0, 1000, 10, 'ms')}
       ${select('motion.ease', '곡선', EASES.map((e) => [e.id, e.label] as [string, string]))}`,
@@ -99,7 +99,7 @@ export function initBuilder(host: HTMLElement, fonts: FontOption[], origin: { st
   const fromHash = () => {
     const m = location.hash.match(/^#s=([\w-]+)$/);
     if (m) return decodeSpec(m[1], fontIds);
-    // /colors/에서 들어올 때: #combo=<id>. 적용한 뒤 주소는 최종 색값(#s=)으로 바뀐다
+    // 색 주제에서 들어올 때: #combo=<id>. 적용한 뒤 주소는 최종 색값(#s=)으로 바뀐다
     const c = location.hash.match(/^#combo=([a-z0-9-]+)$/);
     const pick = c && combos.find((x) => x.id === c[1]);
     return pick ? applyCombo(sanitize(DEFAULT, fontIds), pick) : null;

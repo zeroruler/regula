@@ -1,0 +1,17 @@
+---
+// 화면(페이지 양식) 목록. 그림은 npm run shoot-screens로 찍어 둔 public/img/screens/<id>.jpg
+import type { CollectionEntry } from 'astro:content';
+import { href } from '../lib/url';
+
+interface Props { screens: CollectionEntry<'templates'>[] }
+const { screens } = Astro.props;
+---
+<ul class="rg-shots">
+  {screens.map((s) => (
+    <li><a href={href(`screens/${s.id}/`)}>
+      <img src={href(`img/screens/${s.id}.jpg`)} alt="" loading="lazy" width="760" height="570">
+      <h3>{s.data.name}</h3>
+      <p>규칙 {s.data.rules.length} · 쓰인 항목 {s.data.uses.length}</p>
+    </a></li>
+  ))}
+</ul>

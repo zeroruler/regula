@@ -24,12 +24,12 @@ states:
   - { key: "twoprimary", label: "주 버튼 둘" }
   - { key: "stock", label: "꾸밈용 그림" }
 preview_note: "\"주 버튼 둘\"과 \"꾸밈용 그림\"은 피할 화면이에요. 제품 이름 · 문구 · 가격은 모두 예시입니다."
+uses: [filled-button, outlined-button, carousel, contrast, selective-attention, social-proof, fake-urgency, hidden-costs, above-the-fold, photo-purpose, text-over-image, site-footer, button-verb]
 see:
-  - { label: "버튼 (무게와 위계)", path: "patterns/buttons/" }
-  - { label: "다크 패턴 (가짜 긴박감 · 숨은 비용)", path: "patterns/dark/" }
-  - { label: "심리와 편향 (사회적 증거 · 희소성)", path: "principles/psychology/" }
-  - { label: "글 본문 양식", path: "templates/article/" }
-  - { label: "회원가입 양식", path: "templates/signup/" }
+  - { label: "버튼 (무게와 위계)", path: "topics/button/" }
+  - { label: "심리와 다크 패턴 (사회적 증거 · 가짜 긴박감 · 숨은 비용)", path: "topics/bias/" }
+  - { label: "글 본문 화면", path: "screens/article/" }
+  - { label: "회원가입 화면", path: "screens/signup/" }
 rules:
   - text: "첫 줄에서 무엇을 하는 곳인지 한 문장으로 말한다. 이름이 낯설수록, 표어가 이로움을 말하지 않을수록 더 필요하다."
     source: "Nielsen Norman Group 「Top 10 Guidelines for Homepage Usability」 (Jakob Nielsen, 2002) #1"

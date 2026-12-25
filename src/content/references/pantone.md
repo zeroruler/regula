@@ -20,4 +20,4 @@ url: "https://www.pantone.com/"
 ## Regula가 값을 싣지 않는 이유
 
 - 번호 · 이름 · 색값 체계는 Pantone이 권리를 주장하는 유료 자료다. 2022년부터 Adobe Creative Cloud 앱에서 팬톤 색 견본첩이 빠졌고, 지금은 Pantone Connect 라이선스를 사야 쓸 수 있다고 Adobe 도움말이 안내한다(「Pantone Color Books | Photoshop」, helpx.adobe.com).
-- Regula는 자유 라이선스 자료만 값 전체를 옮긴다. 화면용 색이 필요하면 [색](../../colors/)의 자유 라이선스 견본을 쓴다.
+- Regula는 자유 라이선스 자료만 값 전체를 옮긴다. 화면용 색이 필요하면 [자료실](../../library/?kind=color)의 자유 라이선스 견본을 쓴다.

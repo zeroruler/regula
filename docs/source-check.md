@@ -2,6 +2,46 @@
 
 사이트의 출처를 원문(또는 원문을 옮긴 믿을 만한 기록)과 대조한 결과. 새로 확인할 때마다 위에 덧붙인다.
 
+## 2026-12-25 — 39차 (보충 69개의 원문)
+
+방법: 웹 페이지를 내려받아 본문에서 해당 문장을 찾아 읽었다. w3.org는 자동 접근이 막혀 같은 문서의 공개 저장소(w3c/klreq · w3c/csswg-drafts · w3c/aria-practices · w3c/wcag)로, Apple HIG는 문서 사이트의 데이터 파일로 읽었다.
+
+### 확인한 원문
+
+| 주제 | 원문 | 확인한 내용 |
+|---|---|---|
+| 글자 | Practical Typography: Letterspacing · Mixing fonts · First-line indents · Space between paragraphs · Justified text | 대문자 자간 5–12%, 서체 둘까지, 들여쓰기 1–4배, 문단 사이 50–100%, 들여쓰기와 띄우기는 하나만, 브라우저 양끝 맞춤은 거칠다 |
+| 글자 | klreq · CSS Text 3 | 줄 나눔은 글자 또는 어절 단위, 한글 조판은 양끝 정렬이 기본, keep-all은 낱말 안에서 끊지 않음 |
+| 글자 | web.dev Best practices for fonts · MDN clamp() | WOFF2, unicode-range, CJK는 특히 어려움, font-display 값의 뜻, clamp는 200% 확대를 돕게 |
+| 색 | Apple HIG Color · Dark Mode · Radix Understanding the scale · Design Tokens Format Module 2025.10(초안) | 같은 색을 다른 뜻으로 쓰지 않기, 다크는 반전이 아님, 4.5:1 이상 · 7:1 권장, 12단계 쓰임, 별칭 |
+| 간격 · 배치 | MDN container queries · env() · Apple HIG Layout | 안전 영역, 정렬과 들여쓰기가 뜻하는 것 |
+| 배치 | NN/g F-Shaped Pattern(2017) · Scrolling and Attention(2018) | F자는 피해야 할 결과, 57% · 74%, 2010년 80% |
+| 이미지 | NN/g Icon Usability(2014) · Photos as Web Content(2010) · Text Over Images(2015) · Apple HIG Icons · web.dev CLS · 이미지 형식 · 지연 로딩 · MDN Responsive images | 두루 통하는 아이콘은 집 · 인쇄 · 돋보기 정도, 첫 화면 이미지는 미루지 않기 |
+| 속도 | web.dev Web Vitals · LCP · INP | 2.5초 · 200ms(500ms 넘으면 나쁨) · 0.1, 75백분위 |
+| 그래프 | Wilke 6 · 10 · 12 · 13 · 17 · 20 · 22 · 23장 · NN/g Dashboards(2017) · Choosing Chart Types(2022) · Apple HIG Charting data | 막대는 0에서, 크기순, 원 그래프는 쉬운 몫 · 적은 조각, 범례 대신 이름, 데이터 잉크는 "within reason" |
+| 입력 · 버튼 | GOV.UK Date input · Dates · Password input · File upload · Confirm a phone number · Error summary · Cookie banner · Summary list · Tag · Links, web.dev SMS OTP, NN/g Slider · Input steppers · Split buttons · Command links · Date-input, Apple HIG Segmented controls, APG Button · Slider | 오류가 하나여도 요약을 보임, 번호는 type="text" + one-time-code, 세그먼트 5–7개, 토글 버튼은 이름을 바꾸지 않음 |
+| 내비게이션 | NN/g Back-to-Top(2017) · Table of Contents(2023) · Mega Menus(2017) · Footers 101(2019) | 네 화면보다 길 때 · 오른쪽 아래 · 글자와 함께, 0.5초 뒤에 열기 |
+| 사람 · 문구 | NN/g Recognition and Recall(2024) · Progressive Disclosure(2006) · 10 Heuristics(1994) · Inverted Pyramid(2018) · Plain Language(2017) · Learn More(2015) · Better Link Labels(2019) · Error-Message Guidelines(2023) · Tone of Voice(2016), Apple HIG Alerts, WCAG Understanding 4.1.3 | 숨기는 층은 둘 넘게 두지 않기, "OK" 대신 결과를 말하는 동사, 말투 네 축 |
+
+### 고친 것
+
+| 어디 | 전 | 후 | 근거 |
+|---|---|---|---|
+| 문구 규칙 2줄 | Jakob Nielsen, 「Error-Message Guidelines」 | Tim Neusesser · Evan Sunwall (2023) | 기사 본문의 저자 표시 |
+
+### 아직 확인 못 한 것
+
+- Cleveland · McGill (1984): 논문 전체가 아니라 코넬 대학 강의 자료(INFO 3312)의 요약으로 순위를 확인했다. 항목에도 그렇게 적었다.
+- Tufte의 두 책(『The Visual Display of Quantitative Information』 · 『Beautiful Evidence』): 데이터 잉크는 Wilke 23장의 인용으로 확인, 스파크라인은 서지만 적었다.
+- 한글 자간을 숫자로 권한 출처는 찾지 못했다.
+- "(어림)"이라 적은 알맞은 개수, 가운데 맞춤 두세 줄, 그래프 눈금에서 숫자 카드 · 스파크라인의 자리는 Regula가 정한 것이다.
+
+### 뺀 것
+
+- 공식: 스케일은 비교로 · 공기 원근법 · 동세(사진 · 그림 구도라 웹에서 쓸 일이 적음), 비율 · 비례 · 규모(낱말 풀이. 이미지 자리 잡기로 이어짐)
+- 패턴: 스트리밍 텍스트(AI 화면의 스트리밍 답변과 같은 기법)
+- 레퍼런스: 이름과 쓰임이 같은 awesome-design-systems 두 곳(klaufel · cvega. alexpate는 남김), Steve Schoger(Refactoring UI에 합침)
+
 ## 2026-11-04 — 38차: 인디케이터 이름 9가지 (로딩 › 인디케이터 이름)
 
 ### 읽은 원문

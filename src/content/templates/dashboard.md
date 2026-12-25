@@ -22,12 +22,13 @@ states:
   - { key: "loading", label: "불러오는 중" }
   - { key: "empty", label: "데이터 없음" }
 preview_note: "미리보기 안에서 기간을 바꿔 볼 수 있어요. 그래프 아래 \"표로 보기\"를 열면 같은 데이터가 표로 나옵니다. 숫자는 모두 예시 데이터예요."
+uses: [data-table, skeleton, first-use, non-text-contrast, use-of-color, type-hierarchy, proximity, big-number, line-chart, bar-chart, chart-title, direct-label, tabular-nums]
 see:
-  - { label: "로딩 · 빈 상태 (스켈레톤 · 첫 사용)", path: "patterns/states/" }
-  - { label: "타이포그래피 (고정폭 숫자)", path: "principles/typography/" }
-  - { label: "색 (대비)", path: "principles/color/" }
-  - { label: "게슈탈트 (근접성 · 공통 영역)", path: "principles/gestalt/" }
-  - { label: "설정 양식", path: "templates/settings/" }
+  - { label: "로딩과 빈 상태 (스켈레톤 · 첫 사용)", path: "topics/wait/" }
+  - { label: "글자 (고정폭 숫자)", path: "topics/type/" }
+  - { label: "색 (대비)", path: "topics/color/" }
+  - { label: "형태와 배치 (근접성 · 공통 영역)", path: "topics/form/" }
+  - { label: "설정 화면", path: "screens/settings/" }
 rules:
   - text: "대시보드는 한 화면에서 한눈에 보고 바로 행동하는 곳이다. 이리저리 파고드는 분석은 다른 화면으로 보낸다."
     source: "Nielsen Norman Group 「Dashboards: Making Charts and Graphs Easier to Understand」 (Page Laubheimer, 2017)"

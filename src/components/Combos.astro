@@ -1,0 +1,157 @@
+---
+// 색 주제의 조합. 카드에는 써 본 모습과 색 띠만, 값 · 근거 · 대비는 "자세히"에.
+import { getCollection } from 'astro:content';
+import { ROLE_NAME, loadCombos, type ComboCheck, type Swatch } from '../lib/combos';
+import { contrast } from '../lib/color';
+import { hexToRgb } from '../lib/builder/derive';
+import { item } from '../lib/items';
+import { comboGroups } from '../content.config';
+import { href } from '../lib/url';
+import Cite from './Cite.astro';
+
+const combos = await loadCombos();
+for (const c of combos) if (c.data.basis !== 'Regula 양식' && !c.data.group) throw new Error(`색 조합 ${c.id}: group이 없으면 화면에 나오지 않음`);
+const basis = new Map(await Promise.all([...new Set(combos.flatMap((c) => c.data.principles))].map(async (p) => [p, await item(p)] as const)));
+const palettes = Object.fromEntries((await getCollection('palettes')).map((p) => [p.id, p.data.name]));
+const systems = Object.fromEntries((await getCollection('templates')).map((t) => [t.id, t.data.name]));
+
+// 묶음 설명 — Regula가 나눈 기준(출처 없음)
+const blurb: Record<string, string> = {
+  '뉴트럴과 포인트 하나': '흰색 · 회색 · 검정이 화면 대부분을 차지하고, 색은 버튼과 링크에 하나만. 가장 흔하고 실패가 적다.',
+  '따뜻한 바탕': '순백 대신 누런 흰색 · 모래색 바탕. 글이 많은 화면이나 브랜드 느낌을 낼 때.',
+  '옅은 색 바탕': '바탕부터 키와 같은 계열의 아주 옅은 색을 깔아 화면 전체를 한 톤으로 묶는다.',
+  '다크 우선': '어두운 화면을 먼저 생각하고 고른 조합. 라이트 값도 함께 있다.',
+  '선명한 두 색': '서로 멀리 떨어진 두 색을 함께 쓴다. 하나는 넓게, 다른 하나는 아주 작게.',
+  'Regula 양식': 'Regula가 만든 디자인 시스템 네 개의 색. 토큰 원본에서 바로 읽는다.',
+};
+const groups = [...comboGroups, 'Regula 양식'] as const;
+const groupOf = (c: (typeof combos)[number]) => (c.data.basis === 'Regula 양식' ? 'Regula 양식' : c.data.group!);
+const list = groups.flatMap((g) => combos.filter((c) => groupOf(c) === g));
+
+const get = (sw: Swatch[], r: Swatch['role']) => sw.find((x) => x.role === r)?.hex;
+const sample = (sw: Swatch[]) => {
+  const bg = get(sw, 'bg')!, surface = get(sw, 'surface') ?? bg, ink = get(sw, 'ink')!, key = get(sw, 'key') ?? ink;
+  const r = (a: string, b: string) => contrast(hexToRgb(a), hexToRgb(b));
+  // 주 강조 위 글자: 면과 글자색 중 대비가 큰 쪽 (디자인 파일 만들기와 같은 계산)
+  return { bg, ink, key, on: key === ink || r(surface, key) >= r(ink, key) ? surface : ink, accents: sw.filter((x) => x.role === 'accent').map((x) => x.hex) };
+};
+const fails = (l?: ComboCheck[]) => (l ?? []).filter((x) => !x.pass).length;
+const cut = (r: number) => (Math.floor(r * 100) / 100).toFixed(2);
+const FIRST = 8;
+---
+<section class="rg-part" id="combos">
+  <h2>같이 쓰기 좋은 조합</h2>
+  <p class="rg-subp">색 값은 모두 오픈 소스 팔레트나 Regula 양식에서 왔지만, <b>어떤 색을 함께 묶을지는 Regula가 고른 것</b>이고 따로 출처가 있는 배색이 아닙니다. 색 띠를 누르면 값이 복사됩니다.</p>
+  <div class="rg-tabs" id="comboGroups" role="group" aria-label="조합의 결">
+    <button type="button" data-g="" aria-pressed="true">전체 <small>{list.length}</small></button>
+    {groups.map((g) => <button type="button" data-g={g} data-blurb={blurb[g]} aria-pressed="false">{g} <small>{list.filter((c) => groupOf(c) === g).length}</small></button>)}
+  </div>
+  <p class="rg-subp" id="comboSay" role="status"></p>
+  <div class="rg-combos" id="comboList" data-first={FIRST}>
+    {list.map((c) => {
+      const d = c.data;
+      const sides = [sample(c.light), ...(c.dark ? [sample(c.dark)] : [])];
+      const bad = fails(c.checks.light) + fails(c.checks.dark);
+      return (
+        <article class="rg-combo" id={`combo-${c.id}`} data-g={groupOf(c)}>
+          <div class="rg-ui">
+            {sides.map((s, i) => (
+              <div style={`background:${s.bg};color:${s.ink}`}>
+                <b>{i ? '다크' : '라이트'}</b>
+                <span>본문 글자</span>
+                <span><em style={`background:${s.key};color:${s.on}`}>주 버튼</em>{s.accents.map((a) => <i style={`background:${a}`}></i>)}</span>
+              </div>
+            ))}
+          </div>
+          <div class="rg-sw">{c.light.map((s) => <button type="button" data-hex={s.hex} style={`background:${s.hex}`} title={`${ROLE_NAME[s.role]} ${s.hex}`} aria-label={`${ROLE_NAME[s.role]} ${s.hex} 복사`}></button>)}</div>
+          <div class="rg-combo-in">
+            <h3>{d.name}</h3>
+            <p>{[...d.mood, ...d.use].join(' · ')}</p>
+          </div>
+          <details>
+            <summary>자세히 · 대비 {bad ? `미달 ${bad}건` : '모두 통과'}</summary>
+            <div>
+              {d.note && <p class="cmb-note">{d.note}</p>}
+              <ul class="cmb-sw">
+                {c.light.map((s, i) => (
+                  <li><i style={`background:${s.hex}`}></i><span>{ROLE_NAME[s.role]}</span><code>{s.hex}</code><small>{s.label}{c.dark?.[i] && c.dark[i].hex !== s.hex ? ` · 다크 ${c.dark[i].hex}` : ''}</small></li>
+                ))}
+              </ul>
+              <p class="cmb-meta">
+                {c.hues.length > 1 && <>색상각(OKLCH) {c.hues.map((h, i) => <>{i ? ' · ' : ''}{h.label} {h.hue == null ? '무채색' : `${h.hue}°`}{h.delta != null && ` (키에서 +${h.delta}°)`}</>)}<br /></>}
+                {d.principles.length > 0 && <>근거 {d.principles.map((p, i) => <>{i ? ' · ' : ''}<a href={basis.get(p)!.url}>{basis.get(p)!.name}</a></>)}<br /></>}
+                값 {d.template ? <a href={href(`systems/${d.template}/`)}>{systems[d.template]}</a> : d.palette ? <a href={href(`palettes/${d.palette}/`)}>{palettes[d.palette]}</a> : null} — <Cite text={d.source} />
+              </p>
+              <div class="compare cmb-checks"><table>
+                <thead><tr><th>모드</th><th>짝</th><th>대비</th><th>기준</th><th></th></tr></thead>
+                <tbody>
+                  {(['light', 'dark'] as const).flatMap((m) => (c.checks[m] ?? []).map((k) => (
+                    <tr><td>{m === 'light' ? '라이트' : '다크'}</td><td>{k.label}</td><td class="mono">{cut(k.ratio)}:1</td><td class="mono">{k.need}:1 · {k.sc}</td><td class={k.pass ? 'ok' : 'bad'}>{k.pass ? '통과' : '미달'}</td></tr>
+                  )))}
+                </tbody>
+              </table></div>
+              <p class="cmb-small">미달인 짝은 그 용도로 쓰지 않습니다(예: 보조 색을 글자로 쓰지 않기). 기준은 WCAG 2.2 1.4.3(글자 4.5:1) · 1.4.11(그래프 · UI 경계 3:1).</p>
+              <p style="margin:0"><a class="rg-btn" href={href(`builder/#combo=${c.id}`)}>디자인 파일 만들기에서 열기</a></p>
+            </div>
+          </details>
+        </article>
+      );
+    })}
+  </div>
+  <button class="rg-btn" id="comboMore" type="button" style="margin-top:16px" hidden></button>
+
+  <details class="rg-more">
+    <summary>출처가 있는 것, Regula가 정한 것</summary>
+    <div class="compare">
+      <table>
+        <thead><tr><th>대상</th><th>내용</th><th>출처</th></tr></thead>
+        <tbody>
+          <tr><td>색 값</td><td>조합의 HEX는 <a href={href('library/?kind=color')}>색 견본</a>(Tailwind CSS v3 · Open Color · CSS 이름 색)의 값 그대로이거나 Regula 양식의 토큰. 빌드할 때 원본과 다시 맞춰 본다</td><td class="src-cell">각 팔레트 저장소 (MIT) · DESIGN/&lt;이름&gt;/DESIGN.md</td></tr>
+          <tr><td>배색 원리</td><td>보색 · 유사색 · 삼각 · 분할 보색은 색상환의 각도 규칙, 60-30-10은 면적 규칙</td><td class="src-cell">위 항목마다 적은 출처</td></tr>
+          <tr><td>대비</td><td>글자 4.5:1, 그래프 · UI 경계 3:1</td><td class="src-cell"><Cite text="WCAG 2.2 1.4.3 · 1.4.11" /></td></tr>
+          <tr><td>색 고르기</td><td>어느 색을 한 조합으로 묶을지, 몇 단계를 쓸지</td><td class="src-cell">Regula가 고름 (출처 없음)</td></tr>
+          <tr><td>결로 묶기</td><td>뉴트럴과 포인트 하나 · 따뜻한 바탕 · 옅은 색 바탕 · 다크 우선 · 선명한 두 색. "요즘 자주 보인다"는 조사한 통계가 아니라 Regula의 판단</td><td class="src-cell">Regula가 나눔 (출처 없음)</td></tr>
+          <tr><td>각도 차이</td><td>팔레트의 정해진 단계에서 고르기 때문에 규칙의 각도(180° · 120° 등)와 몇십 도 어긋난다. 조합마다 실제 값을 적었다</td><td class="src-cell">OKLCH 계산 (Björn Ottosson의 OKLab)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('#comboList')!;
+  const cards = [...list.querySelectorAll<HTMLElement>('.rg-combo')];
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('#comboGroups button')];
+  const more = document.querySelector<HTMLButtonElement>('#comboMore')!;
+  const say = document.querySelector<HTMLElement>('#comboSay')!;
+  const FIRST = Number(list.dataset.first);
+  let group = '';
+  let all = false;
+  const draw = () => {
+    const mine = cards.filter((c) => !group || c.dataset.g === group);
+    const shown = all || group ? mine : mine.slice(0, FIRST);
+    for (const c of cards) c.hidden = !shown.includes(c);
+    more.hidden = shown.length === mine.length;
+    more.textContent = `나머지 ${mine.length - shown.length}개 보기`;
+    for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.g === group));
+    say.textContent = btns.find((b) => b.dataset.g === group)?.dataset.blurb ?? '';
+  };
+  for (const b of btns) b.addEventListener('click', () => { group = b.dataset.g!; draw(); });
+  more.addEventListener('click', () => { all = true; draw(); cards[FIRST].querySelector<HTMLElement>('button')?.focus(); });
+  list.addEventListener('click', async (e) => {
+    const hex = (e.target as HTMLElement).dataset.hex;
+    if (!hex) return;
+    try { await navigator.clipboard.writeText(hex); say.textContent = `${hex} 복사했습니다`; } catch { say.textContent = `복사하지 못했습니다 — ${hex}`; }
+  });
+  // 주소가 가리키는 조합(#combo-…)은 숨어 있어도 연다
+  const follow = () => {
+    const c = cards.find((x) => `#${x.id}` === location.hash);
+    if (!c) return;
+    group = ''; all = true; draw();
+    c.querySelector('details')!.open = true;
+    c.scrollIntoView();
+  };
+  draw();
+  follow();
+  addEventListener('hashchange', follow);
+</script>

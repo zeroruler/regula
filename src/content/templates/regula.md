@@ -2,7 +2,7 @@
 name: "Regula"
 order: 4
 kind: "디자인 시스템"
-concept: "제도용 자. 상단 눈금 띠, 좌측 고정 목차, 가는 선으로 나눈 구획. 강조는 노란 형광펜 하나."
+concept: "제도용 자. 상단 눈금 띠, 왼쪽 고정 목차, 가는 선으로 나눈 구획. 강조는 노란 형광펜 하나."
 tokens_from: "src/styles/tokens.css"
 preview: "/"
 used_in: ["Regula (이 사이트)"]

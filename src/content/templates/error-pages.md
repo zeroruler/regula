@@ -22,11 +22,12 @@ states:
   - { key: "problem", label: "서비스 문제" }
   - { key: "unavailable", label: "서비스 중단" }
 preview_note: "세 가지 오류를 서로 다른 화면으로 나눴어요. 서비스 문제 화면에서 \"저장됨 / 저장 안 됨\"을 바꿔 볼 수 있습니다. 서비스 이름 · 날짜 · 전화번호는 모두 예시예요."
+uses: [error-state, search-field, breadcrumbs, error-text, plain-language]
 see:
-  - { label: "문구 (쉬운 말 · 탓하지 않기)", path: "patterns/writing/" }
-  - { label: "빈 상태 (다음 행동 주기)", path: "patterns/states/" }
-  - { label: "찾기와 거르기 (검색창)", path: "patterns/search/" }
-  - { label: "다크 패턴 (속이지 않는 문구)", path: "patterns/dark/" }
+  - { label: "문구 (쉬운 말 · 탓하지 않기)", path: "topics/words/" }
+  - { label: "로딩과 빈 상태 (다음 행동 주기)", path: "topics/wait/" }
+  - { label: "찾기와 거르기 (검색창)", path: "topics/find/" }
+  - { label: "심리와 다크 패턴 (속이지 않는 문구)", path: "topics/bias/" }
 rules:
   - text: "없는 페이지에는 \"페이지를 찾을 수 없어요\"처럼 한 줄로 말한다. 링크나 버튼이 없는 페이지로 이어졌을 때, 주소를 틀리게 쳤을 때 모두 같은 화면을 쓴다."
     source: "GOV.UK Design System · Page not found pages"

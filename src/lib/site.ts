@@ -1,5 +1,5 @@
 // 사이트의 메뉴 · 패턴 카테고리 · 작업 기록. 주제(공식 · 패턴이 놓이는 곳)는 src/lib/topics.ts.
-export const version = 'v1.0';
+export const version = 'v1.1';
 
 export type SectionKey = 'topic' | 'screen' | 'tool' | 'lib';
 export const nav: { key: SectionKey; title: string; path: string; blurb: string }[] = [
@@ -103,6 +103,7 @@ export const patternGroups: {
 
 // 작업 기록 — 위가 최신
 export const log: { date: string; text: string }[] = [
+  { date: '2026-12-25', text: 'v1.1 — 항목 265개를 모두 채움. 항목마다 좋은 예 · 나쁜 예를 진짜 글자가 든 화면으로 그려 넣고, 까닭 · 쓰는 법 · 흔한 실수 · 코드를 씀. 움직임은 재생 단추로 봄. 주제 페이지에만 있던 실습을 관련된 항목에도 보이고, 주제 페이지의 공식을 그림 카드로 바꿈.' },
   { date: '2026-12-25', text: '보충과 정리. 주제 "아이콘과 이미지" · "그래프"를 새로 만들고, 글자 · 색 · 입력 · 문구 · 속도(LCP · INP · CLS)를 채워 항목 69개를 더함(항목 265개). 원문은 하나씩 읽고 확인(출처 39차). 그래프 실습 "같은 숫자, 다른 그림". 레퍼런스에 Practical Typography · Fundamentals of Data Visualization · web.dev · klreq · ARIA APG. 겹치거나 웹과 먼 항목 5개와 레퍼런스 3개, 출처 기록의 파일 작성법은 뺌. 오류 문구 규칙의 저자를 바로잡음(Tim Neusesser · Evan Sunwall).' },
   { date: '2026-12-25', text: 'v1.0 — 구조를 새로 짬. 디자인의 느낌(눈금 띠 · 함렛 · 형광펜 · 가는 선)은 그대로. 자료의 종류(공식 · 패턴 · 도구 · 양식)로 나누던 것을 주제로 묶고, 공식 · 패턴 · 다크 패턴 하나하나가 저마다 자기 페이지를 갖게 함(/items/). 두 번 실리던 공식 목록과 긴 찾기 페이지를 없애고, 홈을 전체 색인으로, 찾기를 어디서나 여는 창(/ 키)으로 바꿈. 왼쪽 목차는 모든 페이지에서 같음. 화면(페이지 양식)마다 쓰인 항목을 적어 양쪽으로 잇고, 레퍼런스 · 서체 · 색 견본 · 사이트 DESIGN.md를 자료실 한 목록으로 모음. 옛 주소는 항목 위치(#)까지 새 주소로 넘김.' },
   { date: '2026-11-04', text: 'UI 패턴 › 로딩과 빈 상태에 "인디케이터 이름" 섹션 추가. 로딩 막대처럼 생긴 9가지(프로그레스 바 · 스텝 · 페이지 · 스토리 바 · 스크롤 진행 바 · 원형 진행률 · 강도 표시기 · 탭 · 홈 인디케이터)를 흑백 도형으로 다시 그리고, 무엇을 말하는지 — 얼마나 됐나(progressbar) · 지금 어디인가(aria-current · aria-selected) · 값이 얼마인가(meter) · 어떻게 움직이나(OS가 그림) — 로 나눠 Regula에서 다룬 패턴으로 이음. 이름은 Apple HIG · UIKit · Material 3 · IBM Carbon · W3C APG · OWASP · MDN으로 확인했고, 스토리 바 · 스크롤 진행 바는 릴스 밖 출처를 찾지 못했다고 표시(출처 38차).' },

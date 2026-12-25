@@ -2,6 +2,10 @@
 import Demo from '../components/Demo.astro';
 import TabCount from '../demos/keyboard/TabCount.astro';
 import Focus from '../demos/usability/Focus.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="tab-count"><TabCount /></Demo>
-<Demo id="focus"><Focus /></Demo>
+{show('tab-count') && <Demo id="tab-count"><TabCount /></Demo>}
+{show('focus') && <Demo id="focus"><Focus /></Demo>}

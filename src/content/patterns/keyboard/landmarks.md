@@ -10,4 +10,39 @@ confused_with: "건너뛰기 링크: 랜드마크는 보조 기술이 영역 사
 source: "WCAG 2.2 1.3.1 Info and Relationships (A) · 2.4.1 Bypass Blocks (A) · Technique ARIA11"
 refs: ["wcag-22"]
 mock: "<div class=\"kblm\"><span>header</span></div><div class=\"kblm-row\"><div class=\"kblm\"><span>nav</span></div><div class=\"kblm main\"><span>main</span></div></div><div class=\"kblm\"><span>footer</span></div>"
+examples:
+  - kind: good
+    cap: "큰 덩어리마다 이름표가 있다. 화면 낭독기로 본문에 한 번에 간다."
+    html: |
+      <div class="st" style="gap:6px;font-size:12.5px;font-family:var(--mono)"><div style="border:1.5px solid var(--ink);padding:8px 10px">header</div><div style="border:1.5px solid var(--ink);padding:8px 10px">nav <small>"주 메뉴"</small></div><div style="display:grid;grid-template-columns:2fr 1fr;gap:6px"><div style="border:2.5px solid var(--ink);padding:26px 10px">main</div><div style="border:1.5px solid var(--ink);padding:26px 10px">aside</div></div><div style="border:1.5px solid var(--ink);padding:8px 10px">footer</div></div>
+  - kind: bad
+    cap: "보기에는 똑같지만 모두 div. 낭독기에는 벽도 문도 없는 한 방이다."
+    html: |
+      <div class="st" style="gap:6px;font-size:12.5px;font-family:var(--mono);color:var(--ink-3)"><div style="border:1.5px dashed var(--ink-3);padding:8px 10px">div.header</div><div style="border:1.5px dashed var(--ink-3);padding:8px 10px">div.nav</div><div style="display:grid;grid-template-columns:2fr 1fr;gap:6px"><div style="border:1.5px dashed var(--ink-3);padding:26px 10px">div.main</div><div style="border:1.5px dashed var(--ink-3);padding:26px 10px">div.side</div></div><div style="border:1.5px dashed var(--ink-3);padding:8px 10px">div.footer</div></div>
 ---
+
+## 왜 필요한가
+
+눈으로 보는 사람은 메뉴를 건너뛰고 바로 본문을 본다. 화면 낭독기를 쓰는 사람에게는 이 이름표가 그 일을 해 준다. 단축키 하나로 "다음 영역", "본문"으로 뛴다. 태그 이름만 바꾸면 되는 일이라 가장 값싼 개선이다.
+
+## 이렇게 쓴다
+
+- `main`은 페이지에 하나. 그 페이지만의 내용이 들어간다.
+- `nav`는 주요 메뉴에. 링크 몇 개마다 달지 않는다.
+- 같은 종류가 둘이면 이름을 붙인다. `aria-label="주 메뉴"`, `"바닥 메뉴"`. "메뉴"라는 말은 낭독기가 읽어 주기도 하니 겹쳐도 짧게.
+- 모든 내용이 어느 한 영역 안에 들게 한다.
+- 찾기는 `<search>`나 `role="search"`로.
+
+## 흔한 실수
+
+- 영역이 열다섯 개다. 많으면 목록이 되어 다시 헤맨다.
+- `<section>`에 이름이 없다. 이름 없는 구역은 영역으로 잡히지 않는다.
+
+## 코드
+
+```html
+<header>…</header>
+<nav aria-label="주 메뉴">…</nav>
+<main id="main">…</main>
+<footer>…</footer>
+```

@@ -2,6 +2,10 @@
 import Demo from '../components/Demo.astro';
 import Hidden from '../demos/navigation/Hidden.astro';
 import ByWidth from '../demos/navigation/ByWidth.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="hidden-menu"><Hidden /></Demo>
-<Demo id="by-width"><ByWidth /></Demo>
+{show('hidden-menu') && <Demo id="hidden-menu"><Hidden /></Demo>}
+{show('by-width') && <Demo id="by-width"><ByWidth /></Demo>}

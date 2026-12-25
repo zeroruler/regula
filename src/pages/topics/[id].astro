@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Topic from '../../layouts/Topic.astro';
 import Cite from '../../components/Cite.astro';
+import FormulaCard from '../../components/FormulaCard.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import Rules from '../../components/Rules.astro';
 import Scale from '../../components/Scale.astro';
@@ -92,7 +93,7 @@ const css = t.id === 'type' ? fonts.map((f) => f.data.load.css).filter(Boolean) 
         <>
           {headed && s.name && s.name !== t.name && <h2 class="rg-sub">{s.name}</h2>}
           {lead(s.name) && <p class="rg-subp" set:html={withBase(lead(s.name)!)} />}
-          <ul class="rg-rows">{s.list.map((i) => <li><a class="rg-row" href={i.url}><b>{i.name}</b><span>{i.data.equation}</span><span>{i.blurb}</span></a></li>)}</ul>
+          <ul class="rg-cards wide">{s.list.map((i) => <FormulaCard item={i} />)}</ul>
         </>
       ))}
       {darks.length > 0 && (

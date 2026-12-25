@@ -1,5 +1,9 @@
 ---
 import Demo from '../components/Demo.astro';
 import Chat from '../demos/ai/Chat.astro';
+
+// only: 항목 페이지가 그 항목의 실습만 보일 때
+const { only } = Astro.props as { only?: string[] };
+const show = (id: string) => !only || only.includes(id);
 ---
-<Demo id="chat"><Chat /></Demo>
+{show('chat') && <Demo id="chat"><Chat /></Demo>}
